@@ -11,22 +11,11 @@ For a reconstruction, the reference film and full-frame captures are analysis in
 
 Treat the supplied film as the acceptance anchor. Reconstruct what it communicates and how its objects move; matching endpoint stills alone does not match a film. Preserve the requested duration, style and intentional holds. Typography, gradients and reconstructed interface artwork are valid when the reference calls for them; do not present reconstructed UI as a capture of a working product.
 
-## Required steps
-
-1. Inspect the reference: an overview of the whole film, then dense samples around each transformation.
-2. Inventory its sound before authoring (below).
-3. Start the reference ledger and keep it current through every pass.
-4. Prove the hardest motion with an early preview before building the rest.
-5. Compare each preview against the reference at the ledger's timestamps, with `compare_frames` when available, and fix the located mismatches.
-6. Deliver a CueFrame render when a finished film is requested, with the remaining gaps listed.
-
 ## Inspect before choosing the technique
 
 Use the current runtime's advertised source and motion-inspection capabilities. An overview finds the phrases; denser samples around a transformation reveal its path, overlap, masking, occlusion and settling. Increase coverage where adjacent observations do not explain the motion. Distinguish a visible cut from an inferred continuous morph.
 
 Before dependent authoring, the receiving author must inspect the actual reference media or delivered frames and relevant consecutive motion. An asset ID, path or prose description alone is not delivery. Recover missing evidence through supported tools; continue independent work while it is unavailable. Reference assets may remain analysis-only and need not appear in the output.
-
-Inventory the reference's sound before authoring. Use the available transcript or audio-inspection tools to separate narration, music and effects. Narration lines become a voice-over slot timed to their cues, with captions only if the reference shows them; never treat a narrated film as a music bed. Report sound you could not inspect.
 
 Keep a concise [reference ledger](references/measurement-and-comparison.md) linking observed timing, geometry, type, materials and sound events to evidence. Measure relevant landmarks and projected dimensions before guessing easing or camera behavior. Record unknown assets, fonts and audio separately from observations.
 
@@ -37,8 +26,6 @@ For a local file, `bash scripts/motion-grid.sh INPUT OUTPUT_DIR` creates overvie
 ## Author, compare and deliver
 
 Choose useful fidelity anchors and prove the difficult motion early through supported component or timeline previews. Use CueFrame tools for saved authoring, previews and rendering. Keep related motion and sound tied to the same timing decisions; preserve editable text and meaningful parameters. Native peers can help when separate authored work is useful, but continuity still needs integrated review. Hand off inspectable reference evidence and, once available, candidate evidence with their identities, timestamps and current findings, and verify that the receiver inspected it; coordinator inspection alone is insufficient. Share existing media even while a render slot is busy. See the [comparison handoff guidance](references/measurement-and-comparison.md#handoff-and-review-continuity).
-
-When the result is a reusable starter, editability outranks pixel match. Author motion as named durations, eases and offsets in card tokens, type as a token scale and colours as tokens, and put every copy run in its own element with a stable id or class that its copy parameter binds to. Do not bake per-frame keyframes fitted to the original's glyph widths; they break when the copy changes length. Prove reuse by swapping every copy parameter with text 30% shorter and 30% longer and every media slot, then previewing for collisions.
 
 Compare actual output at the reference's timestamps and inspect the intervening motion. When available, use `compare_frames` on an identified source frame and saved preview artifact; its unaligned pair/overlay exposes layout drift without rendering the composition again. Read the [worked comparison](references/measurement-and-comparison.md) for geometry, intentional retiming and evidence limits. Fix located mismatches in scale, pose, direction, timing, readability or material before decorative polish. A score or successful compile cannot approve a failed reference requirement. Separate measured audio properties from listening and reused audio from new sound design.
 
