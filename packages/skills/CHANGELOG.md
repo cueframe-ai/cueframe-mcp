@@ -1,5 +1,11 @@
 # @cueframe/skills
 
+## 0.4.8
+
+### Patch Changes
+
+- 9d02a3a: The reference-video skill now lists its required steps in the skill body, asks for a sound inventory before authoring, and explains how to keep a reusable starter editable.
+
 ## 0.4.7
 
 ### Patch Changes
