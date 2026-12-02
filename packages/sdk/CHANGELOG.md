@@ -1,5 +1,11 @@
 # @cueframe/sdk
 
+## 0.20.0
+
+### Minor Changes
+
+- b39affa: Breaking: API key creation names are limited to 32 characters in the public contract. The SDK's generated Zod validators now reject longer names locally, matching the existing server limit. The contract is synced from the private API with kernel 0.10.2, whose embedded components and scene schema are unchanged from 0.10.0.
+
 ## 0.19.0
 
 ### Minor Changes
