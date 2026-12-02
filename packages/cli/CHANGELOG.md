@@ -1,5 +1,37 @@
 # cueframe
 
+## 0.12.8
+
+### Patch Changes
+
+- 0682371: The reference-video skill returns to its previous text, without the numbered required steps.
+
+## 0.12.7
+
+### Patch Changes
+
+- 9d02a3a: The reference-video skill now lists its required steps in the skill body, asks for a sound inventory before authoring, and explains how to keep a reusable starter editable.
+
+## 0.12.6
+
+### Patch Changes
+
+- 09d3c53: Bump the CLI's `commander` dependency to `^15.1.0`.
+
+## 0.12.5
+
+### Patch Changes
+
+- 957c25c: Sync the contract against released kernel 0.10.0. Each `setCaptionStyle` style field now also accepts `null`, which clears that field. Captions gain `lingerMs`, which sets how long a caption page stays after its last word (0 to 2000 ms). The caption plate and the bounded caption style fields are now documented.
+
+## 0.12.4
+
+### Patch Changes
+
+- 351ba96: Describe the render status stream body as the raw `text/event-stream` string again (sync with private 885f60b6e). The per-event `progress`, `complete` and `error` schema moves to the `x-sse-events` extension on that response. `renders.streamRender()` returns `Promise<string>` again, and the `StreamRender200` type is removed. For parsed events, use `iterRenderEvents()`.
+
+  The same sync removes `getReviewPacket` (`GET /v1/review/{id}`) and `recordReviewDecision` (`POST /v1/review/{id}/decision`), with their `ReviewPacketResponse` and `ReviewDecisionResponse` types. A signed-in organization member now decides a hosted review gate on the console review page; API credentials cannot answer one.
+
 ## 0.12.3
 
 ### Patch Changes

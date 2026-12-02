@@ -1,5 +1,25 @@
 # @cueframe/api-contract
 
+## 9.0.0
+
+### Major Changes
+
+- 957c25c: Sync the contract against released kernel 0.10.0. Each `setCaptionStyle` style field now also accepts `null`, which clears that field. Captions gain `lingerMs`, which sets how long a caption page stays after its last word (0 to 2000 ms). The caption plate and the bounded caption style fields are now documented.
+
+## 8.0.1
+
+### Patch Changes
+
+- e4015c4: Record the merged private commit `3943f0e1e` as the contract's source. 8.0.0 named `885f60b6e`, a pull request head that was squashed before merging, so private builds could not prove the contract came from their own history. The API document, scene schema and scene examples are byte-identical to 8.0.0.
+
+## 8.0.0
+
+### Major Changes
+
+- 351ba96: Describe the render status stream body as the raw `text/event-stream` string again (sync with private 885f60b6e). The per-event `progress`, `complete` and `error` schema moves to the `x-sse-events` extension on that response. `renders.streamRender()` returns `Promise<string>` again, and the `StreamRender200` type is removed. For parsed events, use `iterRenderEvents()`.
+
+  The same sync removes `getReviewPacket` (`GET /v1/review/{id}`) and `recordReviewDecision` (`POST /v1/review/{id}/decision`), with their `ReviewPacketResponse` and `ReviewDecisionResponse` types. A signed-in organization member now decides a hosted review gate on the console review page; API credentials cannot answer one.
+
 ## 7.0.4
 
 ### Patch Changes

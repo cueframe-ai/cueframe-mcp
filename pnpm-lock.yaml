@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@cueframe/kernel': file:artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz
+  '@cueframe/kernel': file:artifacts/cueframe-kernel-0.10.2.tgz
   '@better-auth/sso': 1.6.22
   add-mcp>js-yaml: 4.3.2
   better-call: 1.3.7
@@ -43,8 +43,8 @@ importers:
   packages/api-contract:
     devDependencies:
       '@cueframe/kernel':
-        specifier: file:../../artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz
-        version: file:artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz
+        specifier: file:../../artifacts/cueframe-kernel-0.10.2.tgz
+        version: file:artifacts/cueframe-kernel-0.10.2.tgz
 
   packages/cli:
     dependencies:
@@ -55,8 +55,8 @@ importers:
         specifier: 1.7.14
         version: 1.7.14(vitest@5.0.5(@types/node@26.6.6)(vite@8.3.3(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       commander:
-        specifier: ^15.0.0
-        version: 15.0.0
+        specifier: ^15.1.0
+        version: 15.1.0
       open:
         specifier: ^11.0.4
         version: 11.0.4
@@ -267,9 +267,9 @@ packages:
     peerDependencies:
       commander: ~15.0.0
 
-  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz':
-    resolution: {integrity: sha512-bDled1csddaSlO+k22YcEglUyOUpm3qFOi+YqgFwOye/RZDs+Y8GY/qN3fkvDoLeFfajmsNssY27OUSAqnAqbA==, tarball: file:artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz}
-    version: 0.7.15-ea20261029.21
+  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.2.tgz':
+    resolution: {integrity: sha512-PAuSCNRGK4aVJmazI6LrSE5iUbSNPDz2/Ie6CP8Hew9ilLq/rOoOX3FSmO/Ded9f3qWmSol3GlzfRtK4Znm3EA==, tarball: file:artifacts/cueframe-kernel-0.10.2.tgz}
+    version: 0.10.2
     peerDependencies:
       '@ai-sdk/anthropic': ^4.0.39
       '@ai-sdk/openai': ^4.0.42
@@ -1324,6 +1324,10 @@ packages:
 
   commander@15.0.0:
     resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
+    engines: {node: '>=22.12.0'}
+
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
   commander@4.1.1:
@@ -2566,7 +2570,7 @@ snapshots:
     dependencies:
       commander: 15.0.0
 
-  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.7.15-ea20261029.21.tgz':
+  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.2.tgz':
     dependencies:
       '@cfworker/json-schema': 4.1.1
       '@noble/hashes': 1.8.0
@@ -3279,6 +3283,8 @@ snapshots:
   commander@13.1.0: {}
 
   commander@15.0.0: {}
+
+  commander@15.1.0: {}
 
   commander@4.1.1: {}
 
