@@ -1,5 +1,11 @@
 # @cueframe/skills
 
+## 0.4.9
+
+### Patch Changes
+
+- 0682371: The reference-video skill returns to its previous text, without the numbered required steps.
+
 ## 0.4.8
 
 ### Patch Changes
