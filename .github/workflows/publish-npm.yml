@@ -18,6 +18,10 @@ name: Publish npm packages
 # RELEASE_APP_PRIVATE_KEY), narrowed to the permissions each job needs. GitHub starts no workflow for a pull
 # request opened with GITHUB_TOKEN, so the App token is what gives the Version packages pull request its
 # normal pull_request CI. Both jobs fail if either secret is missing; nothing falls back to GITHUB_TOKEN.
+# Every job that reads a release or publishing secret (version-pr, tag, registry) runs in the `release`
+# environment, whose deployment policy admits only main, so the secrets live there and no other branch's
+# workflow can read them. publish reads no secret (npm trusted publishing) and stays outside an environment,
+# matching its trusted publisher configuration on npmjs.com.
 #
 # No loop: version-pr writes `changeset-release/main`, never main, and tags do not match this workflow's
 # `branches: [main]` filter. The skip-ci markers never appear in the Version packages commit, title or body:
@@ -43,6 +47,7 @@ jobs:
   version-pr:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha
     runs-on: ubuntu-latest
+    environment: release
     timeout-minutes: 15
     permissions:
       contents: read # the App token below does the writing
@@ -193,6 +198,7 @@ jobs:
   tag:
     needs: [release-plan, publish]
     runs-on: ubuntu-latest
+    environment: release
     timeout-minutes: 10
     permissions:
       contents: read # the App token below creates the tags
@@ -246,6 +252,7 @@ jobs:
     # only so one release publishes everything in a fixed order.
     needs: [release-plan, publish]
     runs-on: ubuntu-latest
+    environment: release
     timeout-minutes: 30
     permissions:
       contents: read
