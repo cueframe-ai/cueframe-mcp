@@ -131,7 +131,7 @@ test('version-pr opens the Version packages PR with pinned changesets/action v1 
   assert.equal(script, 'changeset version && node scripts/sync-contract-stamp.mjs && pnpm build:plugin');
 });
 
-test('the App token is minted from repository secrets, narrowed, and the job fails closed without them', () => {
+test('the App token is minted from release environment secrets, narrowed, and the job fails closed without them', () => {
   for (const [name, job, permissions] of [
     ['version-pr', versionPr, { 'permission-contents': 'write', 'permission-pull-requests': 'write' }],
     ['tag', tag, { 'permission-contents': 'write' }],
