@@ -2,7 +2,7 @@
 // or tarball source for any @cueframe/* dependency, and every pinned version exists on npm.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectPins, pinProblems, specProblem } from './check-cueframe-pins.mjs';
+import { collectPins, pinProblems, snapshotProblems, specProblem } from './check-cueframe-pins.mjs';
 
 test('local, tarball, git and URL sources are refused', () => {
   for (const spec of [
@@ -74,4 +74,17 @@ test('a pin npm does not have fails, one it has passes, an unreadable one fails'
 test('an own package version is not looked up on npm (it is published on merge, not before)', async () => {
   const resolve = async () => { throw new Error('should not be called'); };
   assert.deepEqual(await pinProblems([{ where: 'p', name: '@cueframe/sdk', spec: '9.9.9', kind: 'version' }], { resolve }), []);
+});
+
+test('--no-snapshot refuses only staging snapshot versions and pins', () => {
+  const pins = collectPins({ packageJsons: [
+    { path: 'package.json', json: { name: 'root', version: '0.0.0', pnpm: { overrides: { '@cueframe/kernel': 'file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz' } } } },
+    { path: 'packages/api-contract/package.json', json: { name: '@cueframe/api-contract', version: '11.0.0-staging-20261203061500', devDependencies: { '@cueframe/kernel': '0.10.7-staging-20261203051850' } } },
+    { path: 'packages/sdk/package.json', json: { name: '@cueframe/sdk', version: '0.20.0', devDependencies: { '@cueframe/kernel': 'file:artifacts/cueframe-kernel-0.10.2.tgz' } } },
+  ] });
+  const problems = snapshotProblems(pins).join('\n');
+  assert.equal(snapshotProblems(pins).length, 3);
+  assert.match(problems, /package\.json pnpm\.overrides: @cueframe\/kernel file:artifacts\/cueframe-kernel-0\.10\.7-staging-/);
+  assert.match(problems, /packages\/api-contract\/package\.json: @cueframe\/api-contract version 11\.0\.0-staging-\d+ is a staging snapshot; only the staging branch may carry one/);
+  assert.doesNotMatch(problems, /0\.10\.2/, 'the known kernel artifact pin is not a snapshot');
 });

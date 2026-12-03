@@ -8,6 +8,8 @@
 // before a consumer installs a new version from the registry.
 //
 // `--unpublished` instead prints the versions npm does not have yet (the release plan of publish-npm.yml).
+// `--snapshot` prints the staging snapshot versions `pnpm release:version:staging` wrote and fails on any other
+// prerelease; `--order` prints the package directories in publish order (each after the packages it depends on).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -69,14 +71,42 @@ export async function unpublishedPackages(packages, { fetch: fetchImpl = globalT
   return out;
 }
 
+// Publish order: the CLI bundles the SDK and the skills, so it comes after both.
+const PUBLISHED_DIRECTORIES = ['api-contract', 'sdk', 'skills', 'cli'];
+
 export function publishedPackages() {
-  return ['api-contract', 'sdk', 'skills', 'cli'].map((directory) => {
+  return PUBLISHED_DIRECTORIES.map((directory) => {
     const pkg = JSON.parse(readFileSync(new URL(`../packages/${directory}/package.json`, import.meta.url)));
-    return { name: pkg.name, version: pkg.version };
+    return { name: pkg.name, version: pkg.version, directory: `packages/${directory}` };
   });
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--unpublished') {
+/** Whether `version` is a staging snapshot (`<next>-staging-<datetime>`, `.changeset/config.json` `snapshot`). */
+export const isStagingSnapshot = (version) => /^\d+\.\d+\.\d+-staging-\d+$/.test(version);
+
+/**
+ * `{releasing, problems}`: `name@version` of each package at a staging snapshot, in publish order, and every
+ * package at any other prerelease, which the staging publish never ships.
+ */
+export function snapshotPlan(packages) {
+  const releasing = packages.filter((p) => isStagingSnapshot(p.version)).map((p) => `${p.name}@${p.version}`);
+  const problems = packages.filter((p) => !isStagingSnapshot(p.version) && p.version.includes('-'))
+    .map((p) => `${p.name}@${p.version} is a prerelease but not a staging snapshot`);
+  return { releasing, problems };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--order') {
+  console.log(publishedPackages().map((p) => p.directory).join('\n'));
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--snapshot') {
+  // Prints `name@version` for each staging snapshot, space-separated (empty when none).
+  const { releasing, problems } = snapshotPlan(publishedPackages());
+  if (problems.length) {
+    console.error(problems.map((p) => `::error::${p}`).join('\n'));
+    process.exitCode = 1;
+  } else {
+    console.log(releasing.join(' '));
+  }
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--unpublished') {
   // Prints `name@version` for each package npm does not have yet, space-separated (empty when none).
   const list = await unpublishedPackages(publishedPackages());
   console.log(list.map((p) => `${p.name}@${p.version}`).join(' '));

@@ -38,6 +38,10 @@ jobs:
         run: pnpm audit --prod
       - name: every change to a published package carries a changeset, and no version is edited by hand
         run: pnpm check:changesets
+      # Snapshot versions and pins live only on staging; main, and every pull request into it, carry none.
+      - name: no staging snapshot version or pin outside staging
+        if: github.base_ref != 'staging' && github.ref != 'refs/heads/staging'
+        run: node scripts/check-cueframe-pins.mjs --no-snapshot
       - run: pnpm check
       - name: generated API consumers are current
         run: pnpm check:api-consumer-drift
