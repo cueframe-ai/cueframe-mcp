@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@cueframe/kernel': file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz
+  '@cueframe/kernel': file:artifacts/cueframe-kernel-0.10.2.tgz
   '@better-auth/sso': 1.6.22
   add-mcp>js-yaml: 4.3.2
   better-call: 1.3.7
@@ -43,8 +43,8 @@ importers:
   packages/api-contract:
     devDependencies:
       '@cueframe/kernel':
-        specifier: file:../../artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz
-        version: file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz
+        specifier: file:../../artifacts/cueframe-kernel-0.10.2.tgz
+        version: file:artifacts/cueframe-kernel-0.10.2.tgz
 
   packages/cli:
     dependencies:
@@ -267,15 +267,15 @@ packages:
     peerDependencies:
       commander: ~15.0.0
 
-  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz':
-    resolution: {integrity: sha512-13Gbkqb2uFKhFLgPTUYYP6Hqo+rpxjOBFbBnT3ZKZ1smfDFrNPzDGDamejCtP185eo5wmkhCi4YiTf3bdNklog==, tarball: file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz}
-    version: 0.10.7-staging-20261203051850
+  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.2.tgz':
+    resolution: {integrity: sha512-PAuSCNRGK4aVJmazI6LrSE5iUbSNPDz2/Ie6CP8Hew9ilLq/rOoOX3FSmO/Ded9f3qWmSol3GlzfRtK4Znm3EA==, tarball: file:artifacts/cueframe-kernel-0.10.2.tgz}
+    version: 0.10.2
     peerDependencies:
       '@ai-sdk/anthropic': ^4.0.39
       '@ai-sdk/openai': ^4.0.42
       '@babel/parser': ^7.29.8
-      '@hyperframes/lint': 0.10.10
-      '@hyperframes/parsers': 0.10.10
+      '@hyperframes/lint': 0.8.145
+      '@hyperframes/parsers': 0.8.145
       '@react-three/fiber': ^9.5.0
       '@uppy/core': ^5.2.0
       '@uppy/react': ^5.2.0
@@ -2570,7 +2570,7 @@ snapshots:
     dependencies:
       commander: 15.0.0
 
-  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.7-staging-20261203051850.tgz':
+  '@cueframe/kernel@file:artifacts/cueframe-kernel-0.10.2.tgz':
     dependencies:
       '@cfworker/json-schema': 4.1.1
       '@noble/hashes': 1.8.0

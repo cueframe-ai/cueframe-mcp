@@ -207387,56 +207387,7 @@
                           "type": "number"
                         },
                         "ease": {
-                          "type": "string",
-                          "description": "Easing for the segment arriving at this keyframe. Omitted or \"none\" is linear.",
-                          "anyOf": [
-                            {
-                              "enum": [
-                                "none",
-                                "power1.in",
-                                "power1.out",
-                                "power1.inOut",
-                                "power2.in",
-                                "power2.out",
-                                "power2.inOut",
-                                "power3.in",
-                                "power3.out",
-                                "power3.inOut",
-                                "power4.in",
-                                "power4.out",
-                                "power4.inOut",
-                                "back.in",
-                                "back.out",
-                                "back.inOut",
-                                "elastic.in",
-                                "elastic.out",
-                                "elastic.inOut",
-                                "bounce.in",
-                                "bounce.out",
-                                "bounce.inOut",
-                                "circ.inOut",
-                                "expo.in",
-                                "expo.out",
-                                "expo.inOut",
-                                "elastic.out(1,0.3)",
-                                "elastic.inOut(1,0.3)",
-                                "spring-gentle",
-                                "spring-bouncy",
-                                "spring-stiff",
-                                "spring-wobbly",
-                                "spring-heavy",
-                                "hold",
-                                "steps(1)"
-                              ]
-                            },
-                            {
-                              "pattern": "^[cC][uU][sS][tT][oO][mM]\\(\\s*[Mm]\\s*0\\s*,\\s*0\\s+[Cc]\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+1\\s*,\\s*1\\s*\\)$",
-                              "description": "custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.",
-                              "examples": [
-                                "custom(M0,0 C0.42,0 0.58,1 1,1)"
-                              ]
-                            }
-                          ]
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -208345,56 +208296,7 @@
                                     }
                                   },
                                   "ease": {
-                                    "type": "string",
-                                    "description": "Easing for the segment arriving at this keyframe. Omitted or \"none\" is linear.",
-                                    "anyOf": [
-                                      {
-                                        "enum": [
-                                          "none",
-                                          "power1.in",
-                                          "power1.out",
-                                          "power1.inOut",
-                                          "power2.in",
-                                          "power2.out",
-                                          "power2.inOut",
-                                          "power3.in",
-                                          "power3.out",
-                                          "power3.inOut",
-                                          "power4.in",
-                                          "power4.out",
-                                          "power4.inOut",
-                                          "back.in",
-                                          "back.out",
-                                          "back.inOut",
-                                          "elastic.in",
-                                          "elastic.out",
-                                          "elastic.inOut",
-                                          "bounce.in",
-                                          "bounce.out",
-                                          "bounce.inOut",
-                                          "circ.inOut",
-                                          "expo.in",
-                                          "expo.out",
-                                          "expo.inOut",
-                                          "elastic.out(1,0.3)",
-                                          "elastic.inOut(1,0.3)",
-                                          "spring-gentle",
-                                          "spring-bouncy",
-                                          "spring-stiff",
-                                          "spring-wobbly",
-                                          "spring-heavy",
-                                          "hold",
-                                          "steps(1)"
-                                        ]
-                                      },
-                                      {
-                                        "pattern": "^[cC][uU][sS][tT][oO][mM]\\(\\s*[Mm]\\s*0\\s*,\\s*0\\s+[Cc]\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+1\\s*,\\s*1\\s*\\)$",
-                                        "description": "custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.",
-                                        "examples": [
-                                          "custom(M0,0 C0.42,0 0.58,1 1,1)"
-                                        ]
-                                      }
-                                    ]
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -212216,56 +212118,7 @@
                             }
                           },
                           "ease": {
-                            "type": "string",
-                            "description": "Easing for the segment arriving at this keyframe. Omitted or \"none\" is linear.",
-                            "anyOf": [
-                              {
-                                "enum": [
-                                  "none",
-                                  "power1.in",
-                                  "power1.out",
-                                  "power1.inOut",
-                                  "power2.in",
-                                  "power2.out",
-                                  "power2.inOut",
-                                  "power3.in",
-                                  "power3.out",
-                                  "power3.inOut",
-                                  "power4.in",
-                                  "power4.out",
-                                  "power4.inOut",
-                                  "back.in",
-                                  "back.out",
-                                  "back.inOut",
-                                  "elastic.in",
-                                  "elastic.out",
-                                  "elastic.inOut",
-                                  "bounce.in",
-                                  "bounce.out",
-                                  "bounce.inOut",
-                                  "circ.inOut",
-                                  "expo.in",
-                                  "expo.out",
-                                  "expo.inOut",
-                                  "elastic.out(1,0.3)",
-                                  "elastic.inOut(1,0.3)",
-                                  "spring-gentle",
-                                  "spring-bouncy",
-                                  "spring-stiff",
-                                  "spring-wobbly",
-                                  "spring-heavy",
-                                  "hold",
-                                  "steps(1)"
-                                ]
-                              },
-                              {
-                                "pattern": "^[cC][uU][sS][tT][oO][mM]\\(\\s*[Mm]\\s*0\\s*,\\s*0\\s+[Cc]\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*,\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s+1\\s*,\\s*1\\s*\\)$",
-                                "description": "custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.",
-                                "examples": [
-                                  "custom(M0,0 C0.42,0 0.58,1 1,1)"
-                                ]
-                              }
-                            ]
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -231946,7 +231799,8 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 32
           },
           "permissions": {
             "type": "object",
