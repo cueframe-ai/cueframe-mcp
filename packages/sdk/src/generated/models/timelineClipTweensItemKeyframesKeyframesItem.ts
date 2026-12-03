@@ -12,5 +12,6 @@ import type { TimelineClipTweensItemKeyframesKeyframesItemProperties } from './t
 export type TimelineClipTweensItemKeyframesKeyframesItem = {
   percentage: number;
   properties: TimelineClipTweensItemKeyframesKeyframesItemProperties;
+  /** Easing for the segment arriving at this keyframe. Omitted or "none" is linear. */
   ease?: string;
 };
