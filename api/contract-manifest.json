@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "kernelVersion": "0.10.7-staging-20261203051850",
-  "privateCommit": "6db680c7b70a1546c49fac170ccb3455c037285b",
+  "privateCommit": "d50ac50bc9e6d0b2709c1c686ce1b9ade6c38ecd",
   "privateSource": {
     "kind": "commit",
-    "baseCommit": "6db680c7b70a1546c49fac170ccb3455c037285b",
+    "baseCommit": "d50ac50bc9e6d0b2709c1c686ce1b9ade6c38ecd",
     "lockfileSha256": "8d7dcb2cd7610389f1a12add747b902c08ab14128fb10ae1eab70425872f2d11"
   },
   "kernelArtifact": {
