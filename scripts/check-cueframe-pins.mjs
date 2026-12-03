@@ -8,6 +8,9 @@
 // checked through the catalog entries they read. The registry lookup uses whatever npm credentials the
 // environment has (restricted packages need a read token); a lookup that cannot read the registry fails.
 // The same file runs in cueframe, cueframe-private and cueframe-mcp; keep the copies identical.
+
+// --no-snapshot checks only, offline, that no package version or @cueframe pin is a staging snapshot: CI runs it on
+// every branch but staging, so main never carries one.
 import { execFile, execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -106,21 +109,34 @@ export async function pinProblems(pins, { resolve = npmVersions } = {}) {
   return [...problems, ...results.filter(Boolean)];
 }
 
-async function main(root) {
+const SNAPSHOT = /\d+\.\d+\.\d+-staging-/;
+
+/** Staging snapshot versions and pins (`<version>-staging-<datetime>`), which only the staging branch may carry. */
+export function snapshotProblems(pins) {
+  return pins.filter((pin) => SNAPSHOT.test(pin.spec)).map((pin) => (pin.kind === 'version'
+    ? `${pin.where.replace(/ version$/, '')}: ${pin.name} version ${pin.spec} is a staging snapshot; only the staging branch may carry one`
+    : `${pin.where}: ${pin.name} ${pin.spec} is a staging snapshot; pin the normal version its promotion published`));
+}
+
+async function main(root, { noSnapshot = false } = {}) {
   const { parse } = await import('yaml');
   const tracked = execFileSync('git', ['ls-files', '-z', '--', '*package.json', 'pnpm-workspace.yaml'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
   const packageJsons = tracked.filter((p) => p.endsWith('package.json') && !p.includes('node_modules/')).map((path) => ({ path, json: JSON.parse(readFileSync(resolve(root, path), 'utf8')) }));
   const workspaces = tracked.filter((p) => p.endsWith('pnpm-workspace.yaml')).map((path) => ({ path, yaml: parse(readFileSync(resolve(root, path), 'utf8')) }));
   const pins = collectPins({ packageJsons, workspaces });
-  const problems = await pinProblems(pins);
+  const problems = noSnapshot ? snapshotProblems(pins) : await pinProblems(pins);
   if (problems.length) {
     console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
     process.exitCode = 1;
+    return;
+  }
+  if (noSnapshot) {
+    console.log(`ok   no package version or @cueframe pin is a staging snapshot (${pins.length} checked)`);
     return;
   }
   console.log(`ok   ${pins.filter((p) => p.kind !== 'version').length} @cueframe pins are published normal versions; no package declares a prerelease`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await main(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
+  await main(resolve(dirname(fileURLToPath(import.meta.url)), '..'), { noSnapshot: process.argv.includes('--no-snapshot') });
 }

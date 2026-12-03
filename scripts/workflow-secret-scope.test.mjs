@@ -50,8 +50,10 @@ test('only release jobs of publish-npm.yml hold the release App and registry pub
   }
 });
 
-test('the npm publish job reads no secret and stays outside an environment, as its npm trusted publisher names none', () => {
-  const publish = workflows['publish-npm.yml'].jobs.publish;
-  assert.equal(publish.environment, undefined);
-  assert.deepEqual(secretsIn(publish), []);
+test('the npm publish jobs read no secret and stay outside an environment, as their npm trusted publisher names none', () => {
+  for (const name of ['publish', 'staging-snapshot']) {
+    const job = workflows['publish-npm.yml'].jobs[name];
+    assert.equal(job.environment, undefined, name);
+    assert.deepEqual(secretsIn(job), [], name);
+  }
 });

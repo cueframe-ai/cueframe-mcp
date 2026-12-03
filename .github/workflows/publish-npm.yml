@@ -27,21 +27,38 @@ name: Publish npm packages
 # `branches: [main]` filter. The skip-ci markers never appear in the Version packages commit, title or body:
 # the commit and title are fixed below, and `pnpm check:changesets` refuses a changeset whose summary (which
 # becomes the body) carries one, so the merge commit that must publish is never skipped.
+#
+# Every push to staging publishes snapshot versions under the `staging` dist-tag only (staging-snapshot), without
+# waiting for CI: staging is where testing happens, and CI there still gates promotion to main.
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
     branches: [main]
+  push:
+    branches: [staging]
+  # A pull request that changes the snapshot path rehearses staging-snapshot with no secret and no write: no publish.
+  pull_request:
+    paths:
+      - .github/workflows/publish-npm.yml
+      - .changeset/config.json
+      - scripts/check-release-head.mjs
+      - scripts/check-release-head.test.mjs
+      - scripts/publish-workflow.test.mjs
+      - scripts/check-public-packages.mjs
 
 permissions:
   contents: read
 
 env:
-  RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+  # The commit CI passed on (a staging push or pull request rehearsal uses its own commit). Under workflow_run
+  # GITHUB_SHA is the tip of main when CI finished, which may be a newer commit CI has not passed.
+  RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
 
+# One queue per branch, so a staging run never replaces a main release waiting in the queue.
 concurrency:
-  group: publish-npm
-  cancel-in-progress: false
+  group: publish-npm-${{ github.event_name == 'workflow_run' && format('release-{0}', github.event.workflow_run.head_branch) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   version-pr:
@@ -339,3 +356,101 @@ jobs:
         run: |
           echo '::error::Release outcome incomplete or uncertain; retain evidence and open an owned recovery case.'
           exit 1
+
+  staging-snapshot:
+    # Every push to staging, still the tip: pending changesets become `<next>-staging-<datetime>` on this checkout only
+    # and publish under the `staging` dist-tag. It does not wait for CI; a package that fails to build fails this job.
+    # `latest` never moves; nothing is committed or tagged; main's jobs skip it. A release-path pull request rehearses it.
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/staging')
+    # npm trusted publishing accepts only GitHub-hosted runners; a private pull request rehearses on the org runners.
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.repository.private && fromJSON('["self-hosted","Linux","X64","cueframe-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC token exchange), used only by the publish step on a staging push
+    # The trusted publisher on npmjs.com names this repository and `publish-npm.yml` with no environment, so this job
+    # needs no new npm entry.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          # The changelog looks up the commit that added each changeset; in a shallow clone changesets retries an
+          # uncredentialed `git fetch --deepen` forever.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: runner.environment != 'self-hosted' || runner.os != 'Linux'
+        env:
+          npm_config_fetch_timeout: 30000
+        timeout-minutes: 3
+      - name: Verify baked pnpm against packageManager
+        if: runner.environment == 'self-hosted' && runner.os == 'Linux'
+        timeout-minutes: 3
+        working-directory: ${{ github.workspace }}
+        env:
+          npm_config_manage_package_manager_versions: 'false'
+          npm_config_package_manager_strict_version: 'true'
+        run: |
+          test "$(command -v pnpm)" = /opt/pnpm/bin/pnpm
+          expected="$(node -p "require('./package.json').packageManager")"
+          test "$expected" = "pnpm@$(/opt/pnpm/bin/pnpm --version)"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        timeout-minutes: 2
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: npm CLI for trusted publishing
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.21.1
+          npm_version="$(npm --version)"
+          echo "npm ${npm_version}"
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)" "${npm_version}" \
+            || { echo "::error::npm ${npm_version} is older than 11.5.1; trusted publishing would fail"; exit 1; }
+      - name: pnpm install
+        timeout-minutes: 6
+        run: pnpm install --frozen-lockfile
+      - name: verify the snapshot is still current staging
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: staging
+        run: node scripts/check-release-head.mjs
+      - name: snapshot versions on this checkout only
+        # `changeset version --snapshot staging`, then the contract stamp and the plugin manifests, as release:version.
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          pnpm release:version:staging
+          git status --short
+      - name: only staging snapshots
+        id: plan
+        run: |
+          set -euo pipefail
+          releasing="$(node scripts/check-public-packages.mjs --snapshot)"
+          echo "releasing: ${releasing:-none}"
+          echo "releasing=${releasing}" >> "${GITHUB_OUTPUT}"
+      - name: publish the snapshots under the staging dist-tag
+        # One at a time in dependency order, as publish does: prepublishOnly scripts rebuild the shared kernel dist, so
+        # `changeset publish --tag staging` (concurrent) would race. `--tag staging` keeps `latest` where it is.
+        if: github.event_name == 'push' && steps.plan.outputs.releasing != ''
+        id: publish
+        env:
+          RELEASING: ${{ steps.plan.outputs.releasing }}
+          RELEASE_BRANCH: staging
+          GH_TOKEN: ${{ github.token }}
+          NPM_CONFIG_PROVENANCE: ${{ github.event.repository.private == false }}
+        run: |
+          set -euo pipefail
+          published=""
+          # The snapshot versions and the commit they came from, for the consumer that pins them.
+          trap 'echo "published=${published# }" >> "${GITHUB_OUTPUT}"; echo "Staging snapshots from ${RELEASE_SHA}:${published:- none}" >> "${GITHUB_STEP_SUMMARY}"' EXIT
+          for package_dir in $(node scripts/check-public-packages.mjs --order); do
+            spec="$(node -p "const p = require('./${package_dir}/package.json'); p.name + '@' + p.version")"
+            case " ${RELEASING} " in *" ${spec} "*) ;; *) continue ;; esac
+            case "${spec}" in *-staging-*) ;; *) echo "::error::${spec} is not a staging snapshot"; exit 1 ;; esac
+            node scripts/check-release-head.mjs
+            (cd "${package_dir}" && pnpm publish --no-git-checks --tag staging)
+            published="${published} ${spec}"
+          done
