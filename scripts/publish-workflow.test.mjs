@@ -274,6 +274,12 @@ test('the snapshot versions only this checkout, under the staging tag, and write
   for (const s of staging.steps) if (s.if?.includes('github.event_name')) assert.match(s.if, /^github\.event_name == 'push'( |$)/, `${s.name ?? s.id}: guarded by the staging push`);
   assert.equal(staging.steps.at(-1), step);
   assert.ok(staging.steps.indexOf(version) < staging.steps.indexOf(guard));
+  // The loop skips a package with no snapshot, so its prepublishOnly never builds it; the CLI copies the built skills.
+  const build = staging.steps.find((s) => runOf(s).trim() === 'pnpm build');
+  assert.ok(build, 'the workspace builds before the publish loop, as publish does');
+  assert.equal(build.if, undefined, 'a pull request rehearses the build too');
+  assert.ok(staging.steps.indexOf(version) < staging.steps.indexOf(build), 'build the snapshot versions');
+  assert.ok(staging.steps.indexOf(build) < staging.steps.indexOf(step));
   assert.match(runOf(step), /for package_dir in \$\(node scripts\/check-public-packages\.mjs --order\)/);
   assert.match(runOf(step), /\*-staging-\*\) ;; \*\) echo "::error::\$\{spec\} is not a staging snapshot"; exit 1/);
   assert.match(runOf(step), /node scripts\/check-release-head\.mjs\n\s+\(cd "\$\{package_dir\}" && pnpm publish --no-git-checks --tag staging\)/);
