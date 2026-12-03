@@ -18,10 +18,11 @@ name: Publish npm packages
 # RELEASE_APP_PRIVATE_KEY), narrowed to the permissions each job needs. GitHub starts no workflow for a pull
 # request opened with GITHUB_TOKEN, so the App token is what gives the Version packages pull request its
 # normal pull_request CI. Both jobs fail if either secret is missing; nothing falls back to GITHUB_TOKEN.
-# Every job that reads a release or publishing secret (version-pr, tag, registry) runs in the `release`
-# environment, whose deployment policy admits only main, so the secrets live there and no other branch's
-# workflow can read them. publish reads no secret (npm trusted publishing) and stays outside an environment,
-# matching its trusted publisher configuration on npmjs.com.
+# Every job that reads a release or publishing secret (version-pr, tag, registry) or publishes to npm (publish,
+# and staging-snapshot on a staging push) runs in the `release` environment, whose deployment policy admits only
+# main and staging, so the secrets live there and no other branch's workflow can read them. The npm publish jobs
+# read no secret (npm trusted publishing), but each package's trusted publisher on npmjs.com names the `release`
+# environment, so npm issues a publish token only to a job GitHub admitted to it. A pull request never enters it.
 #
 # No loop: version-pr writes `changeset-release/main`, never main, and tags do not match this workflow's
 # `branches: [main]` filter. The skip-ci markers never appear in the Version packages commit, title or body:
@@ -154,6 +155,7 @@ jobs:
     needs: release-plan
     if: needs.release-plan.outputs.unpublished != ''
     runs-on: ubuntu-latest
+    environment: release
     timeout-minutes: 30
     permissions:
       contents: read
@@ -163,8 +165,8 @@ jobs:
     # npm trusted publishing (docs.npmjs.com/trusted-publishers): every package below is published with a
     # short-lived token that npm exchanges for this job's GitHub OIDC token; no npm token is stored here.
     # It needs npm CLI 11.5.1 or later, Node 22.14.0 or later and a GitHub-hosted runner (self-hosted
-    # runners are not supported). Each package's trusted publisher on npmjs.com names this repository and
-    # the workflow file `publish-npm.yml`, with no environment.
+    # runners are not supported). Each package's trusted publisher on npmjs.com names this repository, the
+    # workflow file `publish-npm.yml` and the `release` environment.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -364,12 +366,13 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/staging')
     # npm trusted publishing accepts only GitHub-hosted runners; a private pull request rehearses on the org runners.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.repository.private && fromJSON('["self-hosted","Linux","X64","cueframe-ci"]') || 'ubuntu-latest' }}
+    # Only the staging push, which publishes, enters `release`: the npm trusted publisher names that environment. The
+    # pull request rehearsal stays outside any environment (an empty name is none) and never runs the publish step.
+    environment: ${{ github.event_name == 'push' && 'release' || '' }}
     timeout-minutes: 45
     permissions:
       contents: read
       id-token: write # npm trusted publishing (OIDC token exchange), used only by the publish step on a staging push
-    # The trusted publisher on npmjs.com names this repository and `publish-npm.yml` with no environment, so this job
-    # needs no new npm entry.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

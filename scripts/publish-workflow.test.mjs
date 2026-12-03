@@ -242,7 +242,7 @@ test('a staging push snapshots, a snapshot-path pull request rehearses, and main
   for (const job of [versionPr, plan]) for (const event of ['stagingPush', 'pullRequest']) assert.equal(evaluate(job.if, EVENTS[event]), false);
   assert.match(workflow.jobs['release-evidence'].if, /^always\(\) && github\.event\.workflow_run\.conclusion == 'success'/);
   assert.equal(staging.needs, undefined, 'the snapshot depends on no main release job');
-  assert.equal(staging.environment, undefined, 'the npm trusted publisher names no environment');
+  assert.equal(staging.environment, "${{ github.event_name == 'push' && 'release' || '' }}", 'a staging push publishes from release; a rehearsal enters none');
   assert.deepEqual(staging.permissions, { contents: 'read', 'id-token': 'write' });
   assert.match(staging['runs-on'], /'ubuntu-latest' }}$/, 'trusted publishing needs a GitHub-hosted runner');
 });
