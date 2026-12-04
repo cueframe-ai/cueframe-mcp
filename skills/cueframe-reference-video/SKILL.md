@@ -1,13 +1,24 @@
 ---
 name: cueframe-reference-video
-description: Use when recreating a supplied video or matching its motion, camera, typography, transitions, visual identity or audiovisual timing in CueFrame.
+description: Use when copying, remaking, replicating or recreating a supplied video, or matching its motion, camera, typography, transitions, visual identity or audiovisual timing in CueFrame.
 ---
 
 # CueFrame reference-video reconstruction
 
 Use the [project and capability policy](../composing-video/references/project-policy.md) for scope, current state and metered work.
 
-For a reconstruction, the reference film and full-frame captures are analysis inputs, not finished reconstruction layers; source excerpts remain valid when the user requests an edit or remix.
+## What done means
+
+The result is an editable CueFrame project whose render matches the original. The original played whole is not a copy of it, because nothing in it can be edited. Whole-source placement is right when the user asks to edit, trim, caption or remix their own footage.
+
+| In the original | In the copy | Why |
+| --- | --- | --- |
+| Drawn text and graphics | Cards | Text, color and timing stay editable. |
+| Camera footage | Excerpts, each on its own region | Live action cannot be redrawn, and a region keeps it a layer you can move or replace. |
+| People and logos | Cut from the source, or the real mark | A redrawn face or logo is not the real one. |
+| The full original | Evidence for inspection and comparison | It is the acceptance anchor, not a layer of the result. |
+
+For a reconstruction, the reference film and full-frame captures are analysis inputs, not finished reconstruction layers. Source excerpts belong in edits and remixes the user asked for, and as camera footage cut on its own region.
 
 Treat the supplied film as the acceptance anchor. Reconstruct what it communicates and how its objects move; matching endpoint stills alone does not match a film. Preserve the requested duration, style and intentional holds. Typography, gradients and reconstructed interface artwork are valid when the reference calls for them; do not present reconstructed UI as a capture of a working product.
 
