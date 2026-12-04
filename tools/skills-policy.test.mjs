@@ -106,9 +106,9 @@ const toolVerbs = new Set([...catalogTools].map((name) => name.split('_')[0]));
 const namedTools = (text) => [...text.matchAll(/(?:`|\b)(?:[a-z][a-z0-9-]*__)*([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?=`|\s*\()/g)]
   .map(([, name]) => name).filter((name) => toolVerbs.has(name.split('_')[0]) && !vocabulary.has(name));
 
-test('the two-pass stop rule reaches every always-loaded surface and the shared policy', () => {
+test('the stop rule reaches every always-loaded surface and the shared policy', () => {
   for (const file of ['hooks/session-inject.md', 'rules/cueframe.mdc', 'skills/composing-video/references/project-policy.md']) {
-    assert.match(read(file), /two no-improvement passes/, file);
+    assert.match(read(file), /If passes stop improving, change the diagnosed cause or report the gap\./, file);
   }
 });
 
