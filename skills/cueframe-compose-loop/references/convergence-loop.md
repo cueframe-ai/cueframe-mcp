@@ -8,15 +8,15 @@ User intent and acceptance criteria override this recipe's aesthetic defaults. S
 
 Read available tools and current project; preserve the chosen local/hosted lane. Supported local work needs no hosted registration. Do not silently install, authenticate, switch projects or upload local content. Before metered hosted work, check `get_account`, entitlements, balance and quotes. Desktop setup: https://docs.cueframe.ai.
 
-For scoped revisions, preserve unrelated timing, media, audio and shared brand-kit state. Edit affected content; inspect relevant frames, continuous motion and affected audio. No restarted intake, new approval pause, paid judge or final export by default. Judge only when useful; scores never override acceptance failures. Stop/report after two no-improvement passes. See [preview workflow](../../cueframe-compose-loop/references/preview-workflow.md).
+For scoped revisions, preserve unrelated timing, media, audio and shared brand-kit state. Edit affected content; inspect relevant frames, continuous motion and affected audio. No new planning interview, approval pause, paid judge or final export by default. Judge only when useful; scores never override acceptance failures. If passes stop improving, change the diagnosed cause or report the gap. See [preview workflow](../../cueframe-compose-loop/references/preview-workflow.md).
 
 You are the director. CueFrame gives you hands (author), eyes (capture), and a
-judge (verify); you supply the taste and the iteration. The engine does NOT
+judge (verify); you supply the taste and the iteration. The engine does not
 auto-compose for you here — you drive the loop and decide when it's done. Drive
 the primitives with the `cueframe-cli` skill; this tells you *how to converge*.
 
-Before choosing a preview or export, read [preview-workflow.md](preview-workflow.md).
-It owns hosted/local routing, bounded motion evidence, and the distinction between a small edit
+[preview-workflow.md](preview-workflow.md) helps choose a preview or export:
+it covers hosted/local routing, bounded motion evidence, and the distinction between a small edit
 and final delivery. For a minor revision, keep the approved brief and inspect the changed behavior
 plus relevant regressions; do not restart the full planning/judging loop below.
 
@@ -45,8 +45,8 @@ to author well for a source:
 - **transcript** — utterances with per-word `start`/`end` (seconds). Use for
   caption timing and for placing overlays on the right beat.
 
-For a maintained builtin package, follow [exact builtin insertion](builtin-insertion.md)
-before authoring custom source.
+For a maintained builtin package, [exact builtin insertion](builtin-insertion.md) is usually
+faster than authoring custom source.
 
 ## 1. Author
 
@@ -108,13 +108,13 @@ thing** (re-author the relevant ops), then score again. One criterion per pass:
 chasing all four at once thrashes. Example: editorial 4 "two subjects off-center
 vs centered intent" → tighten the reframe onto face-0 → re-score. A layout critique
 ("cramped", "unbalanced", "text crowds the art") on a laid-out card or component is a
-change to its CSS grid tracks or flex basis. Re-author those; never nudge pixels (see
+change to its CSS grid tracks or flex basis. Re-author those rather than nudging pixels, which breaks on reflow (see
 `cueframe-component-authoring`).
 
-## 5. Stop — then render
+## 5. Stop, and render when delivery is requested
 
-For a whole-film review, check the brief's actual acceptance criteria; no fixed score threshold applies. Two no-improvement passes are a reason to stop spending and report what
-remains, not to declare a rejected result approved. Render with `create_render` only when a
+For a whole-film review, check the brief's actual acceptance criteria; no fixed score threshold applies. When passes stop improving, stop spending and report what
+remains rather than declaring a rejected result approved. Render with `create_render` only when a
 finished video is requested or the work reaches final delivery. A scoped revision can end with
 verified preview evidence and an explicit note that no new final export was made.
 

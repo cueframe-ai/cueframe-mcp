@@ -1,7 +1,7 @@
 ---
 name: extracting-brand-kits
 description: >-
-  Use when the user says "make my video look like THIS" with a reference video, screenshots, or a moodboard — build a CueFrame brand kit FROM that inspiration so every subsequent compose speaks its visual language. Owns the extraction step: sample the reference's graphics-bearing frames, upload them as exemplars, reproduce each recurring motif as an authored graphic verified against the reference, and upsert the kit with the full language payload. Triggers on "match this style", "like this reference", "use this video as inspiration", "extract a brand kit", "moodboard". Hand off to cueframe-storyboard/composing-video once the kit is bound.
+  Use when the user wants a brand kit from a video, screenshots or a moodboard: its colors and type, its look and recurring graphics, saved so later videos use them. Triggers on "extract a brand kit", "pull the colors and type from this", "use its look", "moodboard". To copy a whole video, see cueframe-reference-video.
 ---
 
 # Extracting brand kits: reference pixels → a kit the engine honors
@@ -27,7 +27,7 @@ they go straight to storage via presigned PUTs.
 
 - An API key with `projects:write`. `create_brand_kit` gates on the `brand_kits` entitlement, which EVERY plan grants including free, and it costs no credits — so brand kits are not a paywall to route around. (`get_account` confirms it; a 402 names the feature.)
 - `ffmpeg` locally, and the reference video file (download it first if it's a URL).
-- Know the org's IDENTITY kit if one exists (`get_profile` → brandKits). Inspiration NEVER overwrites identity: logo, brand fonts, and identity color slots come from the existing kit (or stay for the user to fill) — extraction contributes the LANGUAGE only.
+- Know the org's IDENTITY kit if one exists (`get_profile` → brandKits). Inspiration does not overwrite identity: logo, brand fonts, and identity color slots come from the existing kit (or stay for the user to fill) — extraction contributes the LANGUAGE only.
 
 ## 1. Sample the reference (local, ffmpeg)
 
@@ -73,7 +73,7 @@ reference). For each, write:
 - `evidence` — the exemplar indexes (0-based) it appears in.
 - `zone` — normalized `{x, y, w, h}` where it lives.
 - Behind-the-subject motifs (text the speaker occludes): record them with `coverage: "skipped"` and
-  `skipReason: "behind-subject — card graphics render front-only"`. Do NOT attempt them.
+  `skipReason: "behind-subject — card graphics render front-only"`. Skip them; cards cannot render behind the subject.
 
 Also read the CAPTION treatment off the frames (step 6 consumes it): plate or plateless? base/
 highlight colors? case? emphasis styling? entrance feel (~ms)?
@@ -97,7 +97,7 @@ verify it against the exemplar BY LOOKING:
 4. Record `diffScore` (your honest 0–1 same-language judgment) and `coverage`:
    `"reproduced"` (≥0.8) or `"approximated"`.
 
-Prefer a catalog primitive (`list_catalog`) over a card ONLY if it genuinely matches closer —
+Prefer a catalog primitive (`list_catalog`) over a card only if it genuinely matches closer —
 record it as `{ "kind": "overlay", "primitiveId": "…", "params": { … } }`. A custom component
 (`{ "kind": "component", "componentId": "…" }`) only for motifs with internal motion (counters).
 
@@ -118,8 +118,8 @@ Watch each motif's entrance burst and map it:
   `exitMs`, `emphasisColor/Scale/FontWeight/FontStyle`, `emphasisPlate` knobs, `textTransform`.
 - `density` — `{ "graphicsPerMin": <count/duration*60>, "maxSimultaneous": <max overlapping> }`.
 - Palette → `extraColors` entries `{ "hex", "label": "inspiration accent N", "usage": "swappable" }`.
-  NEVER write the identity `colors.*` slots, `headingFont`/`bodyFont`, or `logo` from the
-  reference — copy those from the base identity kit, or leave them for the user.
+  Do not write the identity `colors.*` slots, `headingFont`/`bodyFont`, or `logo` from the
+  reference; they belong to the org's identity. Copy those from the base identity kit, or leave them for the user.
 - `styleRubric` — 2–4 sentences the JUDGE will grade with: name the motif language, the caption
   treatment, and what disqualifies a frame ("filled chips or plated captions are off-language").
 
@@ -147,8 +147,9 @@ One `create_brand_kit` call (it's an upsert — re-POST the same `kitId` to cura
 The door validates loudly: exemplar keys must come from step 2's batch, motif roles/presets must be
 in-vocabulary, evidence indexes must be in range. A 422 names exactly what to fix.
 
-Then bind: `update_project { "brandKitId": "acme-launchfilm" }`. Show the human the contact sheet
-("right vibe?") before composing. From here, hand off to **cueframe-storyboard** — every compose
+Then bind: `update_project { "brandKitId": "acme-launchfilm" }`. Showing the human the contact sheet
+("right vibe?") lets them correct the language before anything composes against it. **cueframe-storyboard**
+and **composing-video** cover the film itself; every compose
 against the project now plans, designs, and JUDGES in the reference's language, and refuses to
 ship house style if any part of the kit fails to resolve.
 

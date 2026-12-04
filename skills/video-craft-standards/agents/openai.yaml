@@ -1,6 +1,6 @@
 interface:
   display_name: "Video craft review"
-  short_description: "Use when judging whether a CueFrame video's idea, visual form, motion, timing…"
+  short_description: "Use when judging whether a CueFrame video's idea, look, motion, timing and…"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $video-craft-standards when judging whether a CueFrame video's idea, visual form, motion, timing and sound meet its brief or reference (social reel, launch film, brand reel, talking-head clip)."
+  default_prompt: "Use $video-craft-standards when judging whether a CueFrame video's idea, look, motion, timing and sound meet its brief or reference."

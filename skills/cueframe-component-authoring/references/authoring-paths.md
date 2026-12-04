@@ -8,7 +8,7 @@ User intent and acceptance criteria override this recipe's aesthetic defaults. S
 
 Read available tools and current project; preserve the chosen local/hosted lane. Supported local work needs no hosted registration. Do not silently install, authenticate, switch projects or upload local content. Before metered hosted work, check `get_account`, entitlements, balance and quotes. Desktop setup: https://docs.cueframe.ai.
 
-For scoped revisions, preserve unrelated timing, media, audio and shared brand-kit state. Edit affected content; inspect relevant frames, continuous motion and affected audio. No restarted intake, new approval pause, paid judge or final export by default. Judge only when useful; scores never override acceptance failures. Stop/report after two no-improvement passes. See [preview workflow](../../cueframe-compose-loop/references/preview-workflow.md).
+For scoped revisions, preserve unrelated timing, media, audio and shared brand-kit state. Edit affected content; inspect relevant frames, continuous motion and affected audio. No new planning interview, approval pause, paid judge or final export by default. Judge only when useful; scores never override acceptance failures. If passes stop improving, change the diagnosed cause or report the gap. See [preview workflow](../../cueframe-compose-loop/references/preview-workflow.md).
 
 Use `cueframe-compose-loop`'s [preview workflow](../../cueframe-compose-loop/references/preview-workflow.md)
 to select hosted or local evidence and separate iteration from final delivery.
