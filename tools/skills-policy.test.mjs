@@ -12,7 +12,7 @@ test('all skill entry points resolve the canonical project policy', () => {
   assert.equal(skills.length, 19);
   const policy = new URL('skills/composing-video/references/project-policy.md', root);
   const text = readFileSync(policy, 'utf8');
-  for (const phrase of ['User intent and acceptance criteria override', 'current source revisions remain mandatory', 'preserve the chosen local/hosted lane', 'Do not silently install, authenticate, switch projects or upload local content', 'check `get_account`, entitlements, balance and quotes', 'preserve unrelated timing, media, audio and shared brand-kit state', 'No restarted intake, new approval pause, paid judge or final export by default', 'scores never override acceptance failures']) assert.ok(text.includes(phrase), `policy: missing ${phrase}`);
+  for (const phrase of ['User intent and acceptance criteria override', 'current source revisions remain mandatory', 'preserve the chosen local/hosted lane', 'Do not silently install, authenticate, switch projects or upload local content', 'check `get_account`, entitlements, balance and quotes', 'preserve unrelated timing, media, audio and shared brand-kit state', 'No new planning interview, approval pause, paid judge or final export by default', 'scores never override acceptance failures']) assert.ok(text.includes(phrase), `policy: missing ${phrase}`);
   for (const skill of skills) {
     const entry = new URL(`skills/${skill}/SKILL.md`, root);
     const body = readFileSync(entry, 'utf8');
