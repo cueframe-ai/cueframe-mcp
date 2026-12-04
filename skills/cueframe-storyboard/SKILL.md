@@ -1,23 +1,23 @@
 ---
 name: cueframe-storyboard
 description: >-
-  Use BEFORE composing when starting a NEW video from scratch and you need to plan its structure — turning a rough ask ("make a launch video", "30s promo", "an explainer for our API") into a concrete beat flow. Owns the intake + storyboard step: interview the user for the brief, resolve the format from the platform, and plan beats from the leading material and requested format. Triggers on "plan a video", "storyboard", "structure this video", "outline the video", "where do I start", or any new-video ask that has no structure yet. Hand off to composing-video for per-beat craft.
+  Use when starting a new video from scratch and it needs a planned structure: turning a rough ask ("make a launch video", "30s promo", "an explainer for our API") into a concrete beat flow. Covers the brief and storyboard: what to ask the user, resolving the format from the platform, and planning beats from the leading material and requested format. Triggers on "plan a video", "storyboard", "structure this video", "outline the video", "where do I start", or any new-video ask that has no structure yet. composing-video covers per-beat craft.
 ---
 
 # CueFrame Storyboard: brief → flow
 
 Use the [project and capability policy](../composing-video/references/project-policy.md) for scope, current state and metered work.
 
-This is a new-video planning workflow. For revisions to an approved plan, preserve its structure
+This skill plans new videos. For revisions to an approved plan, preserve its structure
 and use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/references/preview-workflow.md)
-to verify the requested change; do not restart intake, Director authoring, or final export by default.
+to verify the requested change; a revision needs no new interview, Director authoring or final export unless requested.
 
 Plan here from the user's context. Direct authoring uses the available composition/component tools; hosted Director authoring is an optional execution lane when `create_brief` and `compose` are actually exposed. Neither lane substitutes for deciding the user's acceptance criteria.
 
 ## 1. Interview for the brief — ask only what you can't infer
 
 Fill the brief from the conversation first; ask the user **only for the 1–2 things you genuinely cannot
-infer**, and STATE what you assume for the rest. Never wall them with a form.
+infer**, and state what you assume for the rest. A long form of questions stalls the user.
 
 - **Goal / intent** *(required)* — what is this video FOR? launch, promo, explainer, demo, teaser, recap.
 - **Platform** *(sets the format)* — reels / tiktok / shorts → **9:16, ~20s** · youtube → **16:9, ~45s** ·
@@ -49,14 +49,14 @@ Give a concise outline when useful. Continue within existing authorization; requ
 
 **Hosted Director, when available and selected:** check `get_account` and current quotes before metered imports, generation or composition. Persist the accepted plan with `create_brief`, including only supported fields. Pin recorded moments with `source: {mediaId, startSec, endSec}` where supported. Relay its compose/render quote before `compose {briefId}`. Use `holdAt` only for a requested gate and `autoApprove` only when authorized and supported. Do not silently upload local content or move to a different project to obtain this lane.
 
-Review with stills plus motion/audio evidence appropriate to the affected content. Cards can animate; a still alone cannot verify their motion. Use `score_composition` for broader review only when useful; export with `create_render` when final delivery is requested. Then load **composing-video** for applicable craft guidance.
+Review with stills plus motion/audio evidence appropriate to the affected content. Cards can animate; a still alone cannot verify their motion. Use `score_composition` for broader review only when useful; export with `create_render` when final delivery is requested. **composing-video** has the craft guidance for each beat.
 
 ## Related skills & positioning
 
-This skill owns **structure/intake**; its siblings own execution and craft — defer to them:
+This skill covers **structure and the brief**; related skills cover execution and craft:
 
 - **composing-video** — the craft/quality layer (grounded specificity vs. slop, the vision → rubric →
-  verify loop). Load it *after* you have a flow; it makes each beat good.
+  verify loop). Most useful once you have a flow; it makes each beat good.
 - **cueframe-compose-loop** — the author → render → verify → fix convergence loop + the ship bar.
 - **cueframe-product-video** — click-points → auto-zoom tiling + PiP for screen demos.
 - **cueframe-brand-demo** — brand-token vocabulary + auto intro/outro/logo for branded launches.

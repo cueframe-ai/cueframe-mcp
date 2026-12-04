@@ -1,6 +1,6 @@
 interface:
   display_name: "CueFrame Storyboard: brief → flow"
-  short_description: "Use BEFORE composing when starting a NEW video from scratch and you need to…"
+  short_description: "Use when starting a new video from scratch and it needs a planned structure…"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $cueframe-storyboard before composing when starting a NEW video from scratch and you need to plan its structure — turning a rough ask (\"make a launch video\", \"30s promo\", \"an explainer for our API\") into a concrete beat flow."
+  default_prompt: "Use $cueframe-storyboard when starting a new video from scratch and it needs a planned structure: turning a rough ask (\"make a launch video\", \"30s promo\", \"an explainer for our API\") into a concrete beat flow."

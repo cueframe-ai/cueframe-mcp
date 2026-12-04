@@ -14,8 +14,8 @@ beat, tagline lockup — where every graphic could belong to this brand and no o
 ## Before you start
 
 Talk brand first — palette, type, the one line they'd put on a poster — before any setup. When
-the first tool call approaches and CueFrame isn't connected, load **`cueframe-connect`** and
-follow it once.
+the first tool call approaches and CueFrame isn't connected, **`cueframe-connect`** has
+the one-time setup.
 
 Then pick the brand conversation back up where it paused — connection is the smallest step in
 this job.
@@ -34,7 +34,7 @@ Use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/refere
 for stills and motion windows. For a small revision, preserve the approved arc and inspect the
 affected behavior and regressions; reserve full-film judging and export for the relevant review/delivery.
 
-0. **Find the claim (before anything else).** Interrogate the brand/material
+0. **Find the claim (it shapes everything after).** Interrogate the brand/material
    for its tension — what it believes that its category doesn't — and write
    the claim in one sentence. Derive the shot list, the bed's mood/tempo, the
    pacing, and every card's copy FROM that sentence. For a visual identity study, the desired visual experience can be the intent; no factual claim is required.
@@ -49,8 +49,8 @@ affected behavior and regressions; reserve full-film judging and export for the 
    color and brand palette must agree.
 3. **Plan the requested arc.** A three-beat example: Opening brand moment (a wordmark treatment, not a logo dump) →
    middle craft/proof beat (the subject's world plus one editorial device: a numbered chapter, a
-   pull-quote, a stat with a source) → closing tagline lockup. Write one line of intent per beat
-   before authoring.
+   pull-quote, a stat with a source) → closing tagline lockup. A one-line intent per beat
+   gives each card its job.
 4. **Seed and author.** `new_composition` at 9:16 → `apply_composition` with the footage beats
    and `setCropIntents` segments tiling each clip (subject-focused, motivated zooms).
 5. **Author every graphic as a bespoke card.** `kind:"card"` HTML using the brand's type and its
@@ -72,7 +72,7 @@ Use the relevant [craft review questions](../video-craft-standards/SKILL.md) and
 
 ## Delivering
 
-The last message is the handoff, never "done":
+The last message is the handoff rather than a bare "done":
 
 - The render link and where it lives (project + composition id), plus the kit id the reel is
   bound to — edit the kit later and a re-render re-themes the whole piece.

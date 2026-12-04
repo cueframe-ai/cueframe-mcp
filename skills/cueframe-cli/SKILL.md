@@ -42,11 +42,11 @@ the documented path.
 **Core principle — discover, don't guess.** Never author a composition from the
 examples below alone. The live contract is `npx -y cueframe@0.12 schema composition` (prints
 the real wire schema the server enforces); confirm any draft with
-`npx -y cueframe@0.12 composition validate -b @file.json` BEFORE you render. Validation is
+`npx -y cueframe@0.12 composition validate -b @file.json` before you render. Validation is
 free and instant; a render is neither. The examples here are orientation — the
 schema is the source of truth.
 
-**Core principle:** once you are ON this path, drive everything through `cueframe` — never `curl` the v1 API around it, which invalidates the work and hides CLI bugs. (Choosing MCP over the CLI in the first place is not "going around it"; see the banner above.)
+**Core principle:** once you are ON this path, drive everything through `cueframe` rather than `curl`ing the v1 API around it; raw calls skip the CLI's contract handling and hide CLI bugs. (Choosing MCP over the CLI in the first place is not "going around it"; see the banner above.)
 
 ## Framework workflow (upload → compose → render)
 

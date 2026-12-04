@@ -14,7 +14,7 @@ doing the real thing, builds under a bed or narration, and lands on a single CTA
 ## Before you start
 
 Nail the payoff sentence and collect the captures before any setup. When the first tool call
-approaches and CueFrame isn't connected, load **`cueframe-connect`** and follow it once.
+approaches and CueFrame isn't connected, **`cueframe-connect`** has the one-time setup.
 
 Keep the momentum — the video plan is the hard part, the connection is not.
 
@@ -22,7 +22,7 @@ Keep the momentum — the video plan is the hard part, the connection is not.
 
 - **Real captures** (required): screen recordings, product footage, real output. CueFrame does
   not screen-record — the user records (or uses a capture client) and you `import_media` the
-  file. Never mock what's missing; ask for the real capture.
+  file. A mock presented as the product misrepresents it, so ask for the real capture when one is missing.
 - **The payoff**: the outcome in the user's words ("close the books two days faster"), plus the
   CTA (one action) and launch date if any.
 - **Brand kit**: project kit if present; ask for wordmark + accent color otherwise.
@@ -70,7 +70,7 @@ Use the relevant [craft review questions](../video-craft-standards/SKILL.md) and
 
 ## Delivering
 
-Close with the handoff, never "done":
+Close with the handoff rather than a bare "done":
 
 - The render link and where it lives (project + composition id).
 - Attribution for the bed and any licensed asset (provider, id, author).

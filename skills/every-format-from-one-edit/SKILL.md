@@ -15,7 +15,7 @@ are made once; the formats are a job, not a re-edit.
 ## Before you start
 
 Confirm which master and which target platforms before setup. When the first tool call
-approaches and CueFrame isn't connected, load **`cueframe-connect`** and follow it once.
+approaches and CueFrame isn't connected, **`cueframe-connect`** has the one-time setup.
 
 Then straight to deriving — this whole job is minutes when the master is good.
 
@@ -35,13 +35,14 @@ Use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/refere
 for each affected sibling. Check motion as well as layout where the new crop changes visibility.
 A correction to one sibling does not require rendering the master or the other unchanged siblings.
 
-1. **Verify the master is actually done.** It passed its class checklist, its audio was
-   decided, its render was approved. Deriving from a draft ships the draft's flaws four times.
+1. **Check the master is finished.** Deriving from a draft ships the draft's flaws four times,
+   so look for a decided audio track and the user's approval of the edit.
 2. **Derive each sibling.** `derive_composition` per target aspect — the reframe is
    content-aware: it tracks the subject into the new frame instead of letterboxing. Each
    sibling is a real composition you can edit independently afterward; the master is never
    touched.
-3. **Audit every sibling on real pixels — required, not optional.** `preview_frame` each
+3. **Audit every sibling on real pixels.** A tighter crop can lose what a beat exists to show,
+   and only the frame reveals it. `preview_frame` each
    sibling at t=0, hook-end, and each card's midpoint; describe each still. What to look for
    per aspect: the subject's head fully in the vertical frame; cards and captions inside the
    safe area (no critical copy in the outer ~8%); no beat where the tighter crop lost the thing
@@ -67,7 +68,7 @@ Use the relevant [craft review questions](../video-craft-standards/SKILL.md) and
 
 ## Delivering
 
-The last message is a manifest, never "done":
+The last message is a manifest rather than a bare "done":
 
 - Every sibling's render link, labeled by aspect and platform, and where each lives (project +
   composition id — the master's id too, since it stays the source of truth).

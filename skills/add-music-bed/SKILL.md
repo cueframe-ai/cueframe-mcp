@@ -21,8 +21,8 @@ cuts moved onto its beat grid. Attribution included, levels disciplined, one re-
 ## Before you start
 
 Listen first — identify what audio the composition already has before proposing anything. When
-the first tool call approaches and CueFrame isn't connected, load **`cueframe-connect`** and
-follow it once.
+the first tool call approaches and CueFrame isn't connected, **`cueframe-connect`** has
+the one-time setup.
 
 Then back to the soundtrack — this is usually a one-sitting job.
 

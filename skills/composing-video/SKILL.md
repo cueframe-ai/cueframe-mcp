@@ -25,7 +25,7 @@ For motion relationships read [motion design](references/motion-design.md). For 
 
 ## Keep the creative decisions inspectable
 
-For substantial new work, retain the intended outcome, useful reference/source IDs, timing landmarks, visual language and what must survive revision in the existing brief or project context. A concise description can be enough. Do not restart intake for an already clear request.
+For substantial new work, retain the intended outcome, useful reference/source IDs, timing landmarks, visual language and what must survive revision in the existing brief or project context. A concise description can be enough. An already clear request needs no new planning interview.
 
 Choose an early preview that resolves the largest uncertainty: the difficult handoff, a readable product action, a physical pose, an unfamiliar material, or a timed visual idea. Prove that behavior before decorating every beat. Keep real captures and factual claims tied to their sources; reconstructed UI and generated scenes are valid authored media when described honestly.
 

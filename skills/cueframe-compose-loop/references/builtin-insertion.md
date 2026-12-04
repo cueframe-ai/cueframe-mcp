@@ -1,6 +1,7 @@
 # Discover and insert an exact builtin
 
-Use the hosted MCP tools in this order. The CLI reaches the same REST operations
+The hosted MCP steps below follow their data dependencies: each call needs an identity
+the previous one returns. The CLI reaches the same REST operations
 through `cueframe api ... --json`; read `cueframe describe --json` for its current
 request options. Use the selected environment consistently.
 
@@ -22,13 +23,13 @@ request options. Use the selected environment consistently.
    are refused; samples are never selected implicitly.
 5. Read back the composition. Check that existing clips remain, every package
    placement exists at its intended offset, and exact source pins are retained.
-6. Preview the affected interval, then use `create_render` and wait for the actual
-   artifact. Inspect the produced video; a successful request alone is not render
-   evidence.
+6. Preview the affected interval. For a requested finished video, use `create_render`
+   and wait for the actual artifact, then inspect it; a successful request alone is not
+   render evidence.
 
-Never replace a selected revision with the latest, switch its scope, refresh a
+Do not replace a selected revision with the latest, switch its scope, refresh a
 stale concurrency witness silently, synthesize replacement wrapper source, or
-use a thumbnail as the package. A pinned sample failure identifies the slot;
+use a thumbnail as the package: each silently changes what the user selected. A pinned sample failure identifies the slot;
 report it or bind an explicit replacement instead of accepting changed bytes.
 
 The executable request examples beside this guide are validated against the

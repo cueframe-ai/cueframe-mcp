@@ -14,8 +14,8 @@ on a deliberate beat — with a download link, not a "done".
 ## Before you start
 
 Don't stall the conversation on setup — get the footage, the hook, and the tone agreed first.
-When the first real tool call is imminent and CueFrame isn't connected:
-load **`cueframe-connect`** and follow it once.
+When the first real tool call is imminent and CueFrame isn't connected,
+**`cueframe-connect`** has the one-time setup.
 
 Thirty seconds, then straight back to the reel — treat it as a detour, never a gate.
 
@@ -34,7 +34,7 @@ Use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/refere
 for layout and motion evidence. A follow-up tweak preserves the approved brief; inspect the
 affected window and regressions without automatically rerunning the full-film judge or export.
 
-0. **Find the claim (before anything else).** Interrogate the brand/material
+0. **Find the claim (it shapes everything after).** Interrogate the brand/material
    for its tension — what it believes that its category doesn't — and write
    the claim in one sentence. Derive the shot list, the bed's mood/tempo, the
    pacing, and every card's copy FROM that sentence. Use the requested visual experience as intent when the piece makes no factual claim.
@@ -81,7 +81,7 @@ Use the relevant [craft review questions](../video-craft-standards/SKILL.md) and
 
 ## Delivering
 
-Never end with "done". The last message carries:
+End with a handoff rather than a bare "done". The last message carries:
 
 - The render's download URL and where it lives (the project, by composition id).
 - Attribution for every stock asset used (provider, id, author) — the provenance you recorded at

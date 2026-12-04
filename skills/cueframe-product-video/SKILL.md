@@ -91,8 +91,8 @@ Simultaneous overlays go on **separate tracks** — clips on one track can't ove
 
 ## 5. Render
 
-First use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/references/preview-workflow.md):
-check framing with `preview_frame` and click/zoom timing with an affected-window `preview_clip`.
+Previews are cheaper than a render. `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/references/preview-workflow.md)
+covers checking framing with `preview_frame` and click/zoom timing with an affected-window `preview_clip`.
 For a small revision, verify that change and relevant regressions without exporting the whole film.
 When delivering the finished video:
 

@@ -15,7 +15,7 @@ not the whole video.
 ## Before you start
 
 Collect the new brand's facts first — the swap itself is fast. When the first tool call
-approaches and CueFrame isn't connected, load **`cueframe-connect`** and follow it once.
+approaches and CueFrame isn't connected, **`cueframe-connect`** has the one-time setup.
 
 Then back to the brand — most of this job is a kit definition and an audit.
 
@@ -35,15 +35,15 @@ Use `cueframe-compose-loop`'s [preview workflow](../cueframe-compose-loop/refere
 for affected graphics and saved-composition checks. Inspect motion if the kit changes timing;
 keep the final re-render separate from previews used to resolve individual styling corrections.
 
-1. **For an explicit project-wide brand change, pin the new brand as a kit.** `extract_brand_kit` or `create_brand_kit`; show the kit and
-   get sign-off — it is the contract. Then bind it: upsert in place (same kit id) to restyle,
+1. **For an explicit project-wide brand change, pin the new brand as a kit.** `extract_brand_kit` or `create_brand_kit`; show the kit so the
+   user can correct it before anything renders against it; it is the contract. Then bind it: upsert in place (same kit id) to restyle,
    or point the project at the new kit for a white-label. The kit lives on the PROJECT, not on
    a composition op.
 2. **Know what re-themes for free.** Everything resolved at render: `$brand:` color/font/motion
    tokens on overlays and cards, the kit's intro/outro bumpers, the logo corner mark, the
    caption profile, the motion identity. Edit the kit, re-render, these all follow — that is
    the whole "one line" story.
-3. **Hunt what does NOT re-theme.** Anything that hardcoded the old brand: literal hexes or
+3. **Hunt what does not re-theme.** Anything that hardcoded the old brand: literal hexes or
    font names inside `kind:"card"` HTML, an old wordmark imported as media, footage graded
    toward the old palette, baked stock choices that lived in the old world. Walk the
    composition's overlay and card clips and list every literal value — this audit is the real
@@ -70,7 +70,7 @@ Use the relevant [craft review questions](../video-craft-standards/SKILL.md) and
 
 ## Delivering
 
-The last message closes the loop, never "done":
+The last message closes the loop rather than a bare "done":
 
 - The re-rendered link and where it lives (project + composition id), plus the kit id now bound
   — and the one-line promise made true: next time, edit the kit and re-render.

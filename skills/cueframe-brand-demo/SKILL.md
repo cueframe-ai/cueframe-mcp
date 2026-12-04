@@ -89,8 +89,8 @@ carries full brand identity, not just colors/fonts):
 
 `colors{primary,secondary,accent,background,text}`, `headingFont`, `bodyFont`,
 `name`, `kitId` are required; everything else is optional. The response returns the
-kit `id` — that's the `brandKitId` you'll reference. **Show the founder the
-synthesized kit and let them override** before composing; the kit is the brand
+kit `id` — that's the `brandKitId` you'll reference. **Show the user the
+synthesized kit so they can override it** before anything composes against it; the kit is the brand
 contract for every clip.
 
 ## 2. Capture → one clean MP4
