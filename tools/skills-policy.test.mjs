@@ -62,11 +62,20 @@ test('review owns the fixed caption judge limitation and craft points to review'
 
 test('evaluation fixtures cover creative intent, scope and capability routes with real skills', () => {
   const cases = JSON.parse(read('tools/fixtures/skill-routing-cases.json'));
-  assert.deepEqual(cases.map((x) => x.id), ['narrated-explainer', 'silent-brand-study', 'recorded-interview', 'one-title-change', 'local-only', 'hosted-director', 'two-dimensional', 'three-dimensional', 'missing-capability']);
+  assert.deepEqual(cases.map((x) => x.id), ['narrated-explainer', 'silent-brand-study', 'recorded-interview', 'one-title-change', 'local-only', 'hosted-director', 'two-dimensional', 'three-dimensional', 'missing-capability', 'copy-a-video', 'brand-kit-from-reference']);
   for (const scenario of cases) {
     assert.ok(scenario.request && scenario.expect.length && scenario.reject.length);
     for (const skill of scenario.skills) assert.ok(existsSync(new URL(`skills/${skill}/SKILL.md`, root)), `${scenario.id}: unknown skill ${skill}`);
   }
+});
+
+test('a video to copy routes to the reference skill, and a brand kit request does not', () => {
+  const description = (skill) => /^---\n[\s\S]*?\ndescription:([\s\S]*?)\n---\n/.exec(read(`skills/${skill}/SKILL.md`))[1];
+  const brandKit = description('extracting-brand-kits');
+  assert.doesNotMatch(brandKit, /like this reference|use this video as inspiration/i);
+  assert.match(brandKit, /cueframe-reference-video/);
+  assert.match(description('cueframe-reference-video'), /\bcopy/i);
+  assert.match(router.split('\n').find((line) => line.startsWith('- ')), /^- a video to copy or remake\b.*`cueframe-reference-video`/);
 });
 
 test('skills name only composition ops the shipped contract defines', () => {
