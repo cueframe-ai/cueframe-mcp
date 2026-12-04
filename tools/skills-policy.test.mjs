@@ -101,7 +101,9 @@ test('skill code blocks hold no version-3 component code', () => {
 const catalogTools = new Set(JSON.parse(read('catalog/tool-reference.json')).tools.map((tool) => tool.name));
 const { CLI_EVENTS } = await import(new URL('packages/cli/src/remote/events.ts', root).href);
 const vocabulary = new Set([...JSON.parse(read('catalog/error-codes.json')).codes, ...CLI_EVENTS]);
-const toolVerbs = new Set([...catalogTools].map((name) => name.split('_')[0]));
+// Catalog verbs, plus workflow verbs no served tool starts with, so an invented or retired tool such
+// as `begin_editor_workflow` is still read as a tool name and reported.
+const toolVerbs = new Set([...[...catalogTools].map((name) => name.split('_')[0]), 'begin', 'end', 'finish', 'load', 'run', 'stop']);
 // A backticked or called snake_case name, with any `<connection>__` prefix removed, led by a tool verb.
 const namedTools = (text) => [...text.matchAll(/(?:`|\b)(?:[a-z][a-z0-9-]*__)*([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?=`|\s*\()/g)]
   .map(([, name]) => name).filter((name) => toolVerbs.has(name.split('_')[0]) && !vocabulary.has(name));
@@ -119,8 +121,8 @@ test('format recipes reach the standards file directly, not through another skil
 });
 
 test('the tool-name check tells tools from events and error codes', () => {
-  const text = '`get_account`, `mcp__cueframe__apply_composition`, `cueframe-read__get_composition`, wait_job(…), `render_progress`, `render_unknown_primitive`, `get_bogus_tool`, `verify_composition`';
-  assert.deepEqual(namedTools(text).filter((name) => !catalogTools.has(name)), ['get_bogus_tool', 'verify_composition']);
+  const text = '`get_account`, `mcp__cueframe__apply_composition`, `cueframe-read__get_composition`, wait_job(…), `render_progress`, `render_unknown_primitive`, `get_bogus_tool`, `verify_composition`, `begin_editor_workflow`';
+  assert.deepEqual(namedTools(text).filter((name) => !catalogTools.has(name)), ['get_bogus_tool', 'verify_composition', 'begin_editor_workflow']);
 });
 
 test('skills name only tools the catalog serves', () => {
