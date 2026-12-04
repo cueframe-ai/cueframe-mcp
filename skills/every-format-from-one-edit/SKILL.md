@@ -1,6 +1,7 @@
 ---
 name: every-format-from-one-edit
-description: Derives content-aware 9:16, 1:1, and 4:5 siblings from one finished composition — same edit, every platform, no re-editing. Triggers on "make this vertical too", "I need this for TikTok and LinkedIn", "every aspect ratio", "square version of this", "resize for Reels", "one video, all platforms", "port this edit to Shorts".
+description: >-
+  Use when one finished video needs 9:16, 1:1 and 4:5 versions that keep the same edit. Triggers on "make this vertical too", "I need this for TikTok and LinkedIn", "every aspect ratio", "square version of this", "resize for Reels", "port this edit to Shorts".
 ---
 
 # Every format from one edit

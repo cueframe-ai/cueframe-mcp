@@ -1,7 +1,7 @@
 ---
 name: cueframe-storyboard
 description: >-
-  Use when starting a new video from scratch and it needs a planned structure: turning a rough ask ("make a launch video", "30s promo", "an explainer for our API") into a concrete beat flow. Covers the brief and storyboard: what to ask the user, resolving the format from the platform, and planning beats from the leading material and requested format. Triggers on "plan a video", "storyboard", "structure this video", "outline the video", "where do I start", or any new-video ask that has no structure yet. composing-video covers per-beat craft.
+  Use when starting a new video that needs a planned structure: turning a rough ask such as "a 30s promo" into a brief and a beat flow, with the format set by the platform. Triggers on "plan a video", "storyboard", "outline the video", "where do I start". composing-video covers each beat's craft.
 ---
 
 # CueFrame Storyboard: brief → flow

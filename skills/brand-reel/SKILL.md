@@ -1,6 +1,7 @@
 ---
 name: brand-reel
-description: Produces a 12–20 second 9:16 brand-identity reel — three-beat arc, bespoke cards in the brand's own type and palette, footage graded into the palette. Triggers on "brand video", "identity reel", "make our brand a video", "turn our brand into a reel", "a video that feels like us", "showcase our brand", "anthem video for our launch".
+description: >-
+  Use when making a 12 to 20 second 9:16 brand identity reel in the brand's own type and palette, with footage graded to match. Triggers on "brand video", "identity reel", "turn our brand into a reel", "a video that feels like us", "showcase our brand", "anthem video for our launch".
 ---
 
 # Brand reel

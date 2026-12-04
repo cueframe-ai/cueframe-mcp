@@ -1,6 +1,7 @@
 ---
 name: make-a-social-reel
-description: Turns footage into a finished 9:16 social reel — hook inside 2 seconds, poster-grade type, a decided music bed, one final render. Triggers on "make me a reel from this", "turn this into a short", "cut a clip for TikTok / Reels / Shorts", "make this vertical", "make a social clip from this video", "the opening is boring", "can you make this pop for Instagram".
+description: >-
+  Use when turning footage into a finished 9:16 social reel with a hook in the first 2 seconds, bold type, music and one final render. Triggers on "make me a reel from this", "cut a clip for TikTok, Reels or Shorts", "make a social clip from this video", "the opening is boring", "make this pop for Instagram".
 ---
 
 # Make a social reel

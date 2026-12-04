@@ -1,6 +1,7 @@
 ---
 name: launch-video
-description: Turns screen recordings and product footage into a 30–90 second 16:9 launch film — payoff-first hook, real product surface punched in, a building bed or narration, one CTA end card. Triggers on "make a launch video", "announcement video for this feature", "turn this screen recording into a demo film", "product video from these captures", "we're shipping Friday and need a video", "feature announcement".
+description: >-
+  Use when turning screen recordings and product footage into a 30 to 90 second 16:9 launch film: the payoff first, the real product up close, music or narration, one call to action. Triggers on "make a launch video", "announcement video for this feature", "we're shipping Friday and need a video".
 ---
 
 # Launch video

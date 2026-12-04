@@ -1,6 +1,7 @@
 ---
 name: cueframe-brand-demo
-description: Use when turning a local app into a brand-consistent product demo with CueFrame — extract the brand straight from the repo (colors/fonts/logo/motion), capture a Playwright walkthrough of the running app, and author a branded, auto-zoomed demo whose intro/outro/logo/colors/fonts/motion are frozen by CueFrame's engine — e.g. "make an on-brand demo of my app", "record my localhost and produce a branded launch video". This is the end-to-end brand pipeline over the CueFrame curated tools.
+description: >-
+  Use when turning a local app into an on-brand product demo: take the brand from the repo, record a walkthrough of the running app, and build a branded, auto-zoomed demo. Triggers on "make an on-brand demo of my app", "record my localhost and produce a branded launch video".
 ---
 
 # CueFrame — Brand demo recipe

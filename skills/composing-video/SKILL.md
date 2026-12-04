@@ -1,6 +1,7 @@
 ---
 name: composing-video
-description: "Use when choosing how to author or assemble a CueFrame video from footage, product actions, typography, diagrams, original motion or mixed media. For a supplied film use cueframe-reference-video; for a narrow existing edit use cueframe-compose-loop. Also use when an agent is asked to make any video with CueFrame: a product launch, announcement, promo, teaser, social clip, reel, short, explainer, animated explainer, concept video, product or dev-tool demo, walkthrough, or founder/talking-head piece. Triggers on \"make a video\", \"launch video\", \"promo\", \"teaser\", \"reel\", \"short\", \"explainer\", \"demo video\", \"talking-head\", or turning long-form footage into clips."
+description: >-
+  Use when making a new video with CueFrame from footage, product actions, type, diagrams, original motion or mixed media: a launch, promo, teaser, reel, explainer, demo or talking-head piece. To copy a supplied video use cueframe-reference-video; for a small change to an existing project use cueframe-compose-loop.
 ---
 
 # Composing video

@@ -1,7 +1,7 @@
 ---
 name: extracting-brand-kits
 description: >-
-  Use when the user says "make my video look like THIS" with a reference video, screenshots, or a moodboard — build a CueFrame brand kit FROM that inspiration so every subsequent compose speaks its visual language. Owns the extraction step: sample the reference's graphics-bearing frames, upload them as exemplars, reproduce each recurring motif as an authored graphic verified against the reference, and upsert the kit with the full language payload. Triggers on "match this style", "like this reference", "use this video as inspiration", "extract a brand kit", "moodboard". cueframe-storyboard and composing-video cover the film once the kit is bound.
+  Use when the user wants a brand kit from a video, screenshots or a moodboard: its colors and type, its look and recurring graphics, saved so later videos use them. Triggers on "extract a brand kit", "pull the colors and type from this", "use its look", "moodboard". To copy a whole video, see cueframe-reference-video.
 ---
 
 # Extracting brand kits: reference pixels → a kit the engine honors

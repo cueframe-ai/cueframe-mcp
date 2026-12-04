@@ -1,6 +1,7 @@
 ---
 name: cueframe-product-video
-description: Use when turning a screen recording (with cursor/click events) into a polished, auto-zooming product video or demo reel via CueFrame — e.g. "make a product demo from this Browserbase capture", "auto-zoom this screen recording to where the user clicked", "turn this walkthrough into a social demo". This is a USE-CASE recipe over the CueFrame primitives in the `cueframe-cli` skill.
+description: >-
+  Use when turning a screen recording with cursor and click events into a polished, auto-zooming product video or demo reel. Triggers on "auto-zoom this screen recording to where the user clicked", "make a product demo from this capture", "turn this walkthrough into a social demo".
 ---
 
 # CueFrame — Product Video recipe

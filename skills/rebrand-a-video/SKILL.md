@@ -1,6 +1,7 @@
 ---
 name: rebrand-a-video
-description: Swaps the brand kit under an existing video and re-renders — tokens, bumpers, logo, captions, and motion re-theme automatically; hardcoded card values get surgical edits. Triggers on "rebrand this video", "swap the brand", "we changed our colors", "new logo, same video", "make this video match the new brand", "re-theme our launch video", "white-label this for a client".
+description: >-
+  Use when putting a new brand kit under an existing video and rendering it again: colors, logo, captions and motion follow the kit, and fixed card values get targeted edits. Triggers on "rebrand this video", "we changed our colors", "new logo, same video", "white-label this for a client".
 ---
 
 # Rebrand a video

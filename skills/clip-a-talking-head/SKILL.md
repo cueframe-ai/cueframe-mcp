@@ -1,6 +1,7 @@
 ---
 name: clip-a-talking-head
-description: Cuts a podcast, talk, or interview into shorts that open on the strongest sentence, reframe to the active speaker, and carry transcript-timed captions. Triggers on "clip this podcast", "pull the best moments out of this talk", "make shorts from this interview", "cut this down for social", "find the viral moment", "turn this recording into clips", "the good part is buried".
+description: >-
+  Use when cutting a podcast, talk or interview into shorts that open on the strongest line, frame the active speaker and carry transcript-timed captions. Triggers on "clip this podcast", "make shorts from this interview", "pull the best moments out of this talk", "turn this recording into clips".
 ---
 
 # Clip a talking head
