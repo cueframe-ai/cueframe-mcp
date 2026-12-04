@@ -215638,7 +215638,8 @@
                       "pexels",
                       "pixabay",
                       "freesound",
-                      "klipy"
+                      "klipy",
+                      "cueframe-pack"
                     ]
                   },
                   "externalId": {
@@ -215658,13 +215659,21 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "author": {
+                    "description": "Creator credit, recorded for built-in catalog sounds and music.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "provider",
                   "externalId",
                   "assetUrl",
-                  "license"
+                  "license",
+                  "author"
                 ],
                 "additionalProperties": false
               },
