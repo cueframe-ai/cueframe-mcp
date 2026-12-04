@@ -78,7 +78,7 @@ Each playbook is an illustrative format default; explicit intent and scope gover
 **Quality bar:** every UI/terminal on screen is a real capture; the actual action is visibly punched-in, not lost in a wide frame.
 
 ### 5 — Founder / talking-head (CueFrame's home turf)
-**When:** a real person speaking to camera — founder update, announcement, testimonial. The format CueFrame composes best, and the one that agent walked past.
+**When:** a real person speaking to camera — founder update, announcement, testimonial. The format CueFrame composes best.
 **Beat sheet (75s, 16:9 for web; 9:16 cutdown for social):**
 | Beat | Time | Content |
 |---|---|---|
