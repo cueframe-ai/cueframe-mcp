@@ -16,4 +16,5 @@ export const MediaResponseAttributionProvider = {
   pixabay: 'pixabay',
   freesound: 'freesound',
   klipy: 'klipy',
+  'cueframe-pack': 'cueframe-pack',
 } as const;

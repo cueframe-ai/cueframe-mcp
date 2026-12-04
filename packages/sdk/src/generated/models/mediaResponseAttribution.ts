@@ -17,4 +17,9 @@ export type MediaResponseAttribution = {
   assetUrl: string | null;
   /** @nullable */
   license: string | null;
+  /**
+     * Creator credit, recorded for built-in catalog sounds and music.
+     * @nullable
+     */
+  author: string | null;
 } | null;
