@@ -26,7 +26,13 @@ export const brandKitCreateRequestSecondaryTaglineMax = 500;
 
 
 
+export const brandKitCreateRequestHeadingFontFontFamilyMax = 255;
 
+export const brandKitCreateRequestHeadingFontFontWeightMax = 1000;
+
+export const brandKitCreateRequestBodyFontFontFamilyMax = 255;
+
+export const brandKitCreateRequestBodyFontFontWeightMax = 1000;
 
 export const brandKitCreateRequestVoiceGuidelinesMax = 5000;
 
@@ -118,12 +124,12 @@ export const BrandKitCreateRequest = zod.strictObject({
   "usage": zod.string().optional()
 })).optional(),
   "headingFont": zod.strictObject({
-  "fontFamily": zod.string().min(1),
-  "fontWeight": zod.number()
+  "fontFamily": zod.string().min(1).max(brandKitCreateRequestHeadingFontFontFamilyMax),
+  "fontWeight": zod.int().min(1).max(brandKitCreateRequestHeadingFontFontWeightMax)
 }),
   "bodyFont": zod.strictObject({
-  "fontFamily": zod.string().min(1),
-  "fontWeight": zod.number()
+  "fontFamily": zod.string().min(1).max(brandKitCreateRequestBodyFontFontFamilyMax),
+  "fontWeight": zod.int().min(1).max(brandKitCreateRequestBodyFontFontWeightMax)
 }),
   "voiceGuidelines": zod.string().max(brandKitCreateRequestVoiceGuidelinesMax).optional(),
   "syncCaptions": zod.boolean().optional(),

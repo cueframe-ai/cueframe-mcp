@@ -9,7 +9,14 @@
  */
 
 export type BrandKitCreateRequestBodyFont = {
-  /** @minLength 1 */
+  /**
+     * @minLength 1
+     * @maxLength 255
+     */
   fontFamily: string;
+  /**
+     * @minimum 1
+     * @maximum 1000
+     */
   fontWeight: number;
 };
