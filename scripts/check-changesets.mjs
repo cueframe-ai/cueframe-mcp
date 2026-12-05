@@ -126,13 +126,15 @@ function resolveBase(root, requested) {
 
 /**
  * `main`'s commit when this branch syncs it into another base (a main → staging sync PR): HEAD contains
- * `main` and the base does not. Otherwise null.
+ * `main` and the base does not, and HEAD is not `main` itself (a push to main keeps the full check).
+ * Otherwise null.
  */
 function syncedMain(root, baseSha, main) {
   let mainSha;
   try { mainSha = git(root, ['rev-parse', '--verify', '--quiet', `${main}^{commit}`]).trim(); } catch { return null; }
   const isAncestor = (a, b) => { try { git(root, ['merge-base', '--is-ancestor', a, b]); return true; } catch { return false; } };
-  return isAncestor(mainSha, 'HEAD') && !isAncestor(mainSha, baseSha) ? mainSha : null;
+  const head = git(root, ['rev-parse', 'HEAD']).trim();
+  return mainSha !== head && isAncestor(mainSha, 'HEAD') && !isAncestor(mainSha, baseSha) ? mainSha : null;
 }
 
 /**

@@ -125,6 +125,22 @@ test('against a real git history: a main → staging sync passes on main\'s rele
   }
 });
 
+// A push to main runs with main at HEAD and the push's `before` as base: that is not a sync, and the full
+// check still applies (publish-npm.yml releases only after this push run succeeds).
+test('against a real git history: a push to main with main at HEAD still needs a changeset and refuses a hand bump', async () => {
+  const repo = scratch();
+  try {
+    repo.write('packages/sdk/src/client.ts', 'export const a = 2;\n');
+    repo.write('packages/sdk/package.json', `${JSON.stringify({ name: '@cueframe/sdk', version: '1.0.1' }, null, 2)}\n`);
+    repo.git('commit', '--quiet', '-am', 'push to main without a changeset');
+    const problems = (await checkChangesets(repo.root, { base: repo.base, main: 'main' })).problems.join('\n');
+    assert.match(problems, /@cueframe\/sdk has no changeset/);
+    assert.match(problems, /version 1\.0\.0 -> 1\.0\.1 edited by hand/);
+  } finally {
+    repo.dispose();
+  }
+});
+
 // Releases go through the Changesets "Version packages" pull
 // request. That branch is the one place a `version` changes: it is accepted when it is exactly what the
 // base's pending changesets plan, for every planned package.
