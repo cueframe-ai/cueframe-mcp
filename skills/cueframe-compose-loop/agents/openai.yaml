@@ -1,6 +1,6 @@
 interface:
   display_name: "CueFrame preview and revision"
-  short_description: "Use when previewing, reviewing or revising a CueFrame composition, including a…"
+  short_description: "Use when previewing, reviewing or revising a CueFrame composition: a small…"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $cueframe-compose-loop when previewing, reviewing or revising a CueFrame composition, including a scoped correction, reference comparison or final-delivery check."
+  default_prompt: "Use $cueframe-compose-loop when previewing, reviewing or revising a CueFrame composition: a small fix, a comparison with a reference, a final delivery check, or improving a clip by looking at rendered frames and fixing the weakest part."

@@ -9,14 +9,16 @@
  */
 import * as zod from 'zod';
 
+export const tasteCreateRequestTextMin = 1;
 
+export const tasteCreateRequestSourceMin = 1;
 export const tasteCreateRequestSourceMax = 256;
 
 
 
 export const TasteCreateRequest = zod.strictObject({
-  "text": zod.string().min(1).describe('One durable style preference, at most 2048 bytes. An org\'s entries together hold at most 4000 characters.'),
-  "source": zod.string().min(1).max(tasteCreateRequestSourceMax).describe('Where it came from: the job, checkpoint or chat, plus a date.')
+  "text": zod.string().min(tasteCreateRequestTextMin).describe('One durable style preference, at most 2048 bytes. An org\'s entries together hold at most 4000 characters.'),
+  "source": zod.string().min(tasteCreateRequestSourceMin).max(tasteCreateRequestSourceMax).describe('Where it came from: the job, checkpoint or chat, plus a date.')
 }).describe('Remember a style preference for the org. Saving text the org already holds changes nothing.');
 
 export type TasteCreateRequest = zod.input<typeof TasteCreateRequest>;

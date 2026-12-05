@@ -14,13 +14,14 @@ export const getMediaTranscriptParamsAfterMin = 0;
 export const getMediaTranscriptParamsBeforeMin = 0;
 
 export const getMediaTranscriptParamsLimitDefault = 20;
+export const getMediaTranscriptParamsLimitMin = 1;
 export const getMediaTranscriptParamsLimitMax = 100;
 
 
 export const GetMediaTranscriptParams = zod.strictObject({
   "after": zod.int().min(getMediaTranscriptParamsAfterMin).optional(),
   "before": zod.int().min(getMediaTranscriptParamsBeforeMin).optional(),
-  "limit": zod.int().min(1).max(getMediaTranscriptParamsLimitMax).default(getMediaTranscriptParamsLimitDefault)
+  "limit": zod.int().min(getMediaTranscriptParamsLimitMin).max(getMediaTranscriptParamsLimitMax).default(getMediaTranscriptParamsLimitDefault)
 })
 
 export type GetMediaTranscriptParams = zod.input<typeof GetMediaTranscriptParams>;

@@ -9,17 +9,20 @@
  */
 import * as zod from 'zod';
 
+export const tasteEntryIdMin = 1;
 
+export const tasteEntryTextMin = 1;
 
+export const tasteEntrySourceMin = 1;
 
 export const tasteEntryCreatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$');
 export const tasteEntryUpdatedAtRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$');
 
 
 export const TasteEntry = zod.strictObject({
-  "id": zod.string().min(1),
-  "text": zod.string().min(1),
-  "source": zod.string().min(1),
+  "id": zod.string().min(tasteEntryIdMin),
+  "text": zod.string().min(tasteEntryTextMin),
+  "source": zod.string().min(tasteEntrySourceMin),
   "createdAt": zod.iso.datetime({"offset":true}).regex(tasteEntryCreatedAtRegExp),
   "updatedAt": zod.iso.datetime({"offset":true}).regex(tasteEntryUpdatedAtRegExp)
 }).describe('One learned style preference: advice for agents, never enforcement.');

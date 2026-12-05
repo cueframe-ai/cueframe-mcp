@@ -12,12 +12,13 @@ import * as zod from 'zod';
 export const muxJobRequestOffsetsSecondsMinOne = -3600;
 export const muxJobRequestOffsetsSecondsMaxOne = 3600;
 
+export const muxJobRequestRetryOfMin = 1;
 
 
 
 export const MuxJobRequest = zod.strictObject({
   "offsetsSeconds": zod.record(zod.string(), zod.number().min(muxJobRequestOffsetsSecondsMinOne).max(muxJobRequestOffsetsSecondsMaxOne)),
-  "retryOf": zod.string().min(1).optional()
+  "retryOf": zod.string().min(muxJobRequestRetryOfMin).optional()
 }).describe('Per-video signed alignment in seconds: positive skips video, negative skips audio. Zero is explicit. A failed/cancelled job may be retried by naming its jobId in retryOf; active or unknown attempts cannot be retried.');
 
 export type MuxJobRequest = zod.input<typeof MuxJobRequest>;

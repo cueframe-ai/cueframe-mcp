@@ -9,8 +9,10 @@
  */
 import * as zod from 'zod';
 
+export const brandKitCreateRequestKitIdMin = 1;
 export const brandKitCreateRequestKitIdMax = 200;
 
+export const brandKitCreateRequestNameMin = 1;
 export const brandKitCreateRequestNameMax = 200;
 
 export const brandKitCreateRequestDescriptionMax = 2000;
@@ -19,57 +21,89 @@ export const brandKitCreateRequestTaglineMax = 500;
 
 export const brandKitCreateRequestSecondaryTaglineMax = 500;
 
+export const brandKitCreateRequestColorsPrimaryMin = 1;
 
+export const brandKitCreateRequestColorsSecondaryMin = 1;
 
+export const brandKitCreateRequestColorsAccentMin = 1;
 
+export const brandKitCreateRequestColorsBackgroundMin = 1;
 
+export const brandKitCreateRequestColorsTextMin = 1;
 
+export const brandKitCreateRequestExtraColorsItemHexMin = 1;
 
+export const brandKitCreateRequestExtraColorsItemLabelMin = 1;
 
+export const brandKitCreateRequestHeadingFontFontFamilyMin = 1;
 export const brandKitCreateRequestHeadingFontFontFamilyMax = 255;
 
+export const brandKitCreateRequestHeadingFontFontWeightMin = 1;
 export const brandKitCreateRequestHeadingFontFontWeightMax = 1000;
 
+export const brandKitCreateRequestBodyFontFontFamilyMin = 1;
 export const brandKitCreateRequestBodyFontFontFamilyMax = 255;
 
+export const brandKitCreateRequestBodyFontFontWeightMin = 1;
 export const brandKitCreateRequestBodyFontFontWeightMax = 1000;
 
 export const brandKitCreateRequestVoiceGuidelinesMax = 5000;
 
+export const brandKitCreateRequestLogoSrcMin = 1;
 
+export const brandKitCreateRequestIntroSrcMin = 1;
 
+export const brandKitCreateRequestOutroSrcMin = 1;
 
+export const brandKitCreateRequestWatermarkSrcMin = 1;
 
 export const brandKitCreateRequestWatermarkOpacityMin = 0;
 export const brandKitCreateRequestWatermarkOpacityMax = 1;
 
 export const brandKitCreateRequestAudioMusicMoodMax = 300;
 
+export const brandKitCreateRequestAudioSonicLogoRefMin = 1;
 
 export const brandKitCreateRequestAudioSonicLogoOffsetMsMin = 0;
 export const brandKitCreateRequestAudioSonicLogoOffsetMsMax = 10000;
 
+export const brandKitCreateRequestAudioUiSoundSetTickMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetPopMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetImpactMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetConfirmMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetErrorMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetWhooshMin = 1;
 
+export const brandKitCreateRequestAudioUiSoundSetRiserMin = 1;
 
+export const brandKitCreateRequestAudioBedStyleBedIdMin = 1;
 
 export const brandKitCreateRequestAudioBedStyleGenreMax = 120;
 
+export const brandKitCreateRequestAudioAmbiencePreferenceOneRefMin = 1;
 
+export const brandKitCreateRequestExemplarKeysItemMin = 1;
 
 export const brandKitCreateRequestExemplarKeysMax = 24;
 
+export const brandKitCreateRequestContactSheetKeyMin = 1;
 
+export const brandKitCreateRequestMotifsItemIdMin = 1;
 export const brandKitCreateRequestMotifsItemIdMax = 40;
 
+export const brandKitCreateRequestMotifsItemObservedMin = 1;
 export const brandKitCreateRequestMotifsItemObservedMax = 500;
 
+export const brandKitCreateRequestMotifsItemBodyOneHtmlMin = 1;
 
+export const brandKitCreateRequestMotifsItemBodyTwoPrimitiveIdMin = 1;
 
+export const brandKitCreateRequestMotifsItemBodyThreeComponentIdMin = 1;
 
 export const brandKitCreateRequestMotifsItemMotionEnterMsMin = 0;
 export const brandKitCreateRequestMotifsItemMotionEnterMsMax = 5000;
@@ -97,39 +131,42 @@ export const brandKitCreateRequestStyleRubricMax = 4000;
 export const brandKitCreateRequestDensityGraphicsPerMinMin = 0;
 export const brandKitCreateRequestDensityGraphicsPerMinMax = 60;
 
+export const brandKitCreateRequestDensityMaxSimultaneousMin = 1;
 export const brandKitCreateRequestDensityMaxSimultaneousMax = 6;
 
+export const brandKitCreateRequestInspirationSourcesMin = 1;
 export const brandKitCreateRequestInspirationSourcesMax = 24;
 
+export const brandKitCreateRequestInspirationExtractionVersionMin = 1;
 export const brandKitCreateRequestInspirationExtractionVersionMax = 60;
 
 
 
 export const BrandKitCreateRequest = zod.strictObject({
-  "kitId": zod.string().min(1).max(brandKitCreateRequestKitIdMax),
-  "name": zod.string().min(1).max(brandKitCreateRequestNameMax),
+  "kitId": zod.string().min(brandKitCreateRequestKitIdMin).max(brandKitCreateRequestKitIdMax),
+  "name": zod.string().min(brandKitCreateRequestNameMin).max(brandKitCreateRequestNameMax),
   "description": zod.string().max(brandKitCreateRequestDescriptionMax).optional(),
   "tagline": zod.string().max(brandKitCreateRequestTaglineMax).optional(),
   "secondaryTagline": zod.string().max(brandKitCreateRequestSecondaryTaglineMax).optional(),
   "colors": zod.strictObject({
-  "primary": zod.string().min(1),
-  "secondary": zod.string().min(1),
-  "accent": zod.string().min(1),
-  "background": zod.string().min(1),
-  "text": zod.string().min(1)
+  "primary": zod.string().min(brandKitCreateRequestColorsPrimaryMin),
+  "secondary": zod.string().min(brandKitCreateRequestColorsSecondaryMin),
+  "accent": zod.string().min(brandKitCreateRequestColorsAccentMin),
+  "background": zod.string().min(brandKitCreateRequestColorsBackgroundMin),
+  "text": zod.string().min(brandKitCreateRequestColorsTextMin)
 }),
   "extraColors": zod.array(zod.strictObject({
-  "hex": zod.string().min(1),
-  "label": zod.string().min(1),
+  "hex": zod.string().min(brandKitCreateRequestExtraColorsItemHexMin),
+  "label": zod.string().min(brandKitCreateRequestExtraColorsItemLabelMin),
   "usage": zod.string().optional()
 })).optional(),
   "headingFont": zod.strictObject({
-  "fontFamily": zod.string().min(1).max(brandKitCreateRequestHeadingFontFontFamilyMax),
-  "fontWeight": zod.int().min(1).max(brandKitCreateRequestHeadingFontFontWeightMax)
+  "fontFamily": zod.string().min(brandKitCreateRequestHeadingFontFontFamilyMin).max(brandKitCreateRequestHeadingFontFontFamilyMax),
+  "fontWeight": zod.int().min(brandKitCreateRequestHeadingFontFontWeightMin).max(brandKitCreateRequestHeadingFontFontWeightMax)
 }),
   "bodyFont": zod.strictObject({
-  "fontFamily": zod.string().min(1).max(brandKitCreateRequestBodyFontFontFamilyMax),
-  "fontWeight": zod.int().min(1).max(brandKitCreateRequestBodyFontFontWeightMax)
+  "fontFamily": zod.string().min(brandKitCreateRequestBodyFontFontFamilyMin).max(brandKitCreateRequestBodyFontFontFamilyMax),
+  "fontWeight": zod.int().min(brandKitCreateRequestBodyFontFontWeightMin).max(brandKitCreateRequestBodyFontFontWeightMax)
 }),
   "voiceGuidelines": zod.string().max(brandKitCreateRequestVoiceGuidelinesMax).optional(),
   "syncCaptions": zod.boolean().optional(),
@@ -172,27 +209,27 @@ export const BrandKitCreateRequest = zod.strictObject({
   "exitMs": zod.number().optional()
 }).optional(),
   "logo": zod.strictObject({
-  "src": zod.string().min(1),
+  "src": zod.string().min(brandKitCreateRequestLogoSrcMin),
   "alt": zod.string().optional(),
   "placement": zod.enum(['tl', 'tr', 'bl', 'br']).optional(),
   "sizePct": zod.number().optional()
 }).optional(),
   "intro": zod.strictObject({
   "kind": zod.enum(['card', 'video']),
-  "src": zod.string().min(1).optional(),
+  "src": zod.string().min(brandKitCreateRequestIntroSrcMin).optional(),
   "title": zod.string().optional(),
   "subtitle": zod.string().optional(),
   "durationMs": zod.number().optional()
 }).optional(),
   "outro": zod.strictObject({
   "kind": zod.enum(['card', 'video']),
-  "src": zod.string().min(1).optional(),
+  "src": zod.string().min(brandKitCreateRequestOutroSrcMin).optional(),
   "title": zod.string().optional(),
   "subtitle": zod.string().optional(),
   "durationMs": zod.number().optional()
 }).optional(),
   "watermark": zod.strictObject({
-  "src": zod.string().min(1),
+  "src": zod.string().min(brandKitCreateRequestWatermarkSrcMin),
   "opacity": zod.number().min(brandKitCreateRequestWatermarkOpacityMin).max(brandKitCreateRequestWatermarkOpacityMax).optional(),
   "placement": zod.enum(['tl', 'tr', 'bl', 'br']).optional()
 }).optional(),
@@ -212,21 +249,21 @@ export const BrandKitCreateRequest = zod.strictObject({
   "musicEnabled": zod.boolean().optional(),
   "musicMood": zod.string().max(brandKitCreateRequestAudioMusicMoodMax).optional(),
   "sonicLogo": zod.strictObject({
-  "ref": zod.string().min(1),
+  "ref": zod.string().min(brandKitCreateRequestAudioSonicLogoRefMin),
   "placement": zod.enum(['intro', 'outro', 'both']),
   "offsetMs": zod.int().min(brandKitCreateRequestAudioSonicLogoOffsetMsMin).max(brandKitCreateRequestAudioSonicLogoOffsetMsMax).optional()
 }).optional().describe('A brand sound signature bound to the intro/outro bookend. `ref` = a palette reference; bound only when the kit carries the matching bumper (intro/outro), else a non-blocking advisory.'),
   "uiSoundSet": zod.strictObject({
-  "tick": zod.string().min(1).optional(),
-  "pop": zod.string().min(1).optional(),
-  "impact": zod.string().min(1).optional(),
-  "confirm": zod.string().min(1).optional(),
-  "error": zod.string().min(1).optional(),
-  "whoosh": zod.string().min(1).optional(),
-  "riser": zod.string().min(1).optional()
+  "tick": zod.string().min(brandKitCreateRequestAudioUiSoundSetTickMin).optional(),
+  "pop": zod.string().min(brandKitCreateRequestAudioUiSoundSetPopMin).optional(),
+  "impact": zod.string().min(brandKitCreateRequestAudioUiSoundSetImpactMin).optional(),
+  "confirm": zod.string().min(brandKitCreateRequestAudioUiSoundSetConfirmMin).optional(),
+  "error": zod.string().min(brandKitCreateRequestAudioUiSoundSetErrorMin).optional(),
+  "whoosh": zod.string().min(brandKitCreateRequestAudioUiSoundSetWhooshMin).optional(),
+  "riser": zod.string().min(brandKitCreateRequestAudioUiSoundSetRiserMin).optional()
 }).optional().describe('Per-family SFX overrides (the brand\'s own tick/pop/…). Highest-priority tier over the org palette + pack default in the compose SFX draw.'),
   "bedStyle": zod.strictObject({
-  "bedId": zod.string().min(1).optional(),
+  "bedId": zod.string().min(brandKitCreateRequestAudioBedStyleBedIdMin).optional(),
   "genre": zod.string().max(brandKitCreateRequestAudioBedStyleGenreMax).optional(),
   "bpmRange": zod.strictObject({
   "min": zod.number(),
@@ -234,25 +271,25 @@ export const BrandKitCreateRequest = zod.strictObject({
 }).optional()
 }).optional().describe('Preferred music bed (`bedId`) or a style hint (`genre` / `bpmRange`). Surfaced for driving agents; compose does not auto-select a pack bed.'),
   "ambiencePreference": zod.union([zod.strictObject({
-  "ref": zod.string().min(1)
+  "ref": zod.string().min(brandKitCreateRequestAudioAmbiencePreferenceOneRefMin)
 }),zod.null()]).optional().describe('Preferred ambience bed (`{ref}`) or explicit null (opt-out). Surfaced for driving agents; compose has no ambience auto-placement.')
 }).optional(),
-  "exemplarKeys": zod.array(zod.string().min(1)).max(brandKitCreateRequestExemplarKeysMax).optional(),
-  "contactSheetKey": zod.string().min(1).optional(),
+  "exemplarKeys": zod.array(zod.string().min(brandKitCreateRequestExemplarKeysItemMin)).max(brandKitCreateRequestExemplarKeysMax).optional(),
+  "contactSheetKey": zod.string().min(brandKitCreateRequestContactSheetKeyMin).optional(),
   "motifs": zod.array(zod.strictObject({
-  "id": zod.string().min(1).max(brandKitCreateRequestMotifsItemIdMax),
-  "observed": zod.string().min(1).max(brandKitCreateRequestMotifsItemObservedMax),
+  "id": zod.string().min(brandKitCreateRequestMotifsItemIdMin).max(brandKitCreateRequestMotifsItemIdMax),
+  "observed": zod.string().min(brandKitCreateRequestMotifsItemObservedMin).max(brandKitCreateRequestMotifsItemObservedMax),
   "body": zod.union([zod.strictObject({
   "kind": zod.literal("card"),
-  "html": zod.string().min(1),
+  "html": zod.string().min(brandKitCreateRequestMotifsItemBodyOneHtmlMin),
   "tokens": zod.record(zod.string(), zod.string()).optional()
 }),zod.strictObject({
   "kind": zod.literal("overlay"),
-  "primitiveId": zod.string().min(1),
+  "primitiveId": zod.string().min(brandKitCreateRequestMotifsItemBodyTwoPrimitiveIdMin),
   "params": zod.record(zod.string(), zod.unknown()).optional()
 }),zod.strictObject({
   "kind": zod.literal("component"),
-  "componentId": zod.string().min(1),
+  "componentId": zod.string().min(brandKitCreateRequestMotifsItemBodyThreeComponentIdMin),
   "props": zod.record(zod.string(), zod.unknown()).optional()
 })]),
   "motion": zod.strictObject({
@@ -277,12 +314,12 @@ export const BrandKitCreateRequest = zod.strictObject({
   "styleRubric": zod.string().max(brandKitCreateRequestStyleRubricMax).optional(),
   "density": zod.strictObject({
   "graphicsPerMin": zod.number().min(brandKitCreateRequestDensityGraphicsPerMinMin).max(brandKitCreateRequestDensityGraphicsPerMinMax),
-  "maxSimultaneous": zod.int().min(1).max(brandKitCreateRequestDensityMaxSimultaneousMax)
+  "maxSimultaneous": zod.int().min(brandKitCreateRequestDensityMaxSimultaneousMin).max(brandKitCreateRequestDensityMaxSimultaneousMax)
 }).optional(),
   "inspiration": zod.strictObject({
-  "sources": zod.array(zod.string()).min(1).max(brandKitCreateRequestInspirationSourcesMax),
+  "sources": zod.array(zod.string()).min(brandKitCreateRequestInspirationSourcesMin).max(brandKitCreateRequestInspirationSourcesMax),
   "extractedAt": zod.number(),
-  "extractionVersion": zod.string().min(1).max(brandKitCreateRequestInspirationExtractionVersionMax)
+  "extractionVersion": zod.string().min(brandKitCreateRequestInspirationExtractionVersionMin).max(brandKitCreateRequestInspirationExtractionVersionMax)
 }).optional()
 }).describe('POST /brand-kits body. Org/user are server-resolved; never accepted from the body.');
 

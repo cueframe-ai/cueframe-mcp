@@ -10,12 +10,13 @@
 import * as zod from 'zod';
 import { Format } from './format.zod';
 
+export const compositionCreateRequestNameMin = 1;
 export const compositionCreateRequestNameMax = 200;
 
 
 
 export const CompositionCreateRequest = zod.strictObject({
-  "name": zod.string().min(1).max(compositionCreateRequestNameMax).optional(),
+  "name": zod.string().min(compositionCreateRequestNameMin).max(compositionCreateRequestNameMax).optional(),
   "format": Format.optional()
 }).describe('POST /projects/:id/compositions body — create a new video (composition) in the project. `format` defaults to the project\'s compositionFormat when omitted.');
 

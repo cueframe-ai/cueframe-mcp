@@ -1,6 +1,7 @@
 ---
 name: add-music-bed
-description: Retrofits a music bed (and ambience or SFX) onto an existing composition — license-aware search, correct mix hierarchy, ducking under speech, cuts moved onto the beat. Triggers on "add music to this", "this video feels dead", "put a bed under it", "it needs sound", "add background music", "make the cuts hit the beat", "add some sfx", "the audio is just silence".
+description: >-
+  Use when adding a music bed, ambience or sound effects to an existing video: licensed search, a clear mix, ducking under speech and cuts on the beat. Triggers on "add music to this", "it needs sound", "add background music", "make the cuts hit the beat", "add some sfx", "the audio is just silence".
 ---
 
 # Add a music bed
@@ -21,8 +22,8 @@ cuts moved onto its beat grid. Attribution included, levels disciplined, one re-
 ## Before you start
 
 Listen first — identify what audio the composition already has before proposing anything. When
-the first tool call approaches and CueFrame isn't connected, load **`cueframe-connect`** and
-follow it once.
+the first tool call approaches and CueFrame isn't connected, **`cueframe-connect`** has
+the one-time setup.
 
 Then back to the soundtrack — this is usually a one-sitting job.
 

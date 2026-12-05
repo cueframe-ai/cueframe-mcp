@@ -7,12 +7,13 @@
 // those are checked here.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { resolve, dirname, join } from 'node:path';
+import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { renderCard, icon } from './sync-openai-yaml.mjs';
 import { STAMPED_MANIFESTS, VERSION_SOURCE } from './sync-versions.mjs';
 import { validateMcp } from './host-config.mjs';
+import { checkSkillFile } from './skill-checks.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
 const errors = [];
@@ -48,7 +49,11 @@ for (const name of skills) {
   if (!existsSync(skillIcon) || !readFileSync(skillIcon).equals(readFileSync(icon))) errors.push(`${name}: assets/icon.svg missing or not a copy of assets/icon.svg; run pnpm build:plugin`);
 }
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
-for (const f of walk(skillsDir)) if (statSync(f).size > 1_048_576) errors.push(`${f}: over 1 MiB`);
+// Every file under skills/ ships to users: size cap, description cap, SKILL.md budget, no internal references.
+for (const f of walk(skillsDir)) {
+  if (statSync(f).size > 1_048_576) { errors.push(`${f}: over 1 MiB`); continue; }
+  errors.push(...checkSkillFile(relative(ROOT, f), readFileSync(f, 'utf8')));
+}
 const pkgVersion = JSON.parse(readFileSync(resolve(ROOT, VERSION_SOURCE), 'utf8')).version;
 for (const rel of STAMPED_MANIFESTS) {
   const v = JSON.parse(readFileSync(resolve(ROOT, rel), 'utf8')).version;

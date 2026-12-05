@@ -1,6 +1,6 @@
 interface:
   display_name: "Every format from one edit"
-  short_description: "Derives content-aware 9:16, 1:1, and 4:5 siblings from one finished…"
+  short_description: "Use when one finished video needs 9:16, 1:1 and 4:5 versions that keep the…"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $every-format-from-one-edit to derive content-aware 9:16, 1:1, and 4:5 siblings from one finished composition — same edit, every platform, no re-editing."
+  default_prompt: "Use $every-format-from-one-edit when one finished video needs 9:16, 1:1 and 4:5 versions that keep the same edit."

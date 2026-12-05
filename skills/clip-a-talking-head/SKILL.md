@@ -1,6 +1,7 @@
 ---
 name: clip-a-talking-head
-description: Cuts a podcast, talk, or interview into shorts that open on the strongest sentence, reframe to the active speaker, and carry transcript-timed captions. Triggers on "clip this podcast", "pull the best moments out of this talk", "make shorts from this interview", "cut this down for social", "find the viral moment", "turn this recording into clips", "the good part is buried".
+description: >-
+  Use when cutting a podcast, talk or interview into shorts that open on the strongest line, frame the active speaker and carry transcript-timed captions. Triggers on "clip this podcast", "make shorts from this interview", "pull the best moments out of this talk", "turn this recording into clips".
 ---
 
 # Clip a talking head
@@ -14,8 +15,8 @@ dead air, and caption every word from the real transcript.
 ## Before you start
 
 Get the source URL and what "best moment" means to the user before any setup ceremony. When the
-first tool call is close and CueFrame isn't connected, load **`cueframe-connect`** and follow it
-once.
+first tool call is close and CueFrame isn't connected, **`cueframe-connect`** has the one-time
+setup.
 
 Then straight back to hunting the moment — setup is a footnote, not a phase.
 
@@ -61,7 +62,7 @@ correction, retain the approved edit and check relevant regressions without auto
    clip at `zPlane:"behind-subject"` — the focused signature depth move. If the user explicitly
    wants every running caption behind the speaker, set the caption layer's own
    `zPlane:"behind-subject"`; that choice resolves cutouts across every captioned source window.
-7. **Decide the audio — required.** Speech is the spine here, but decide the rest: a subtle bed
+7. **Decide the audio.** Speech is the spine here, but decide the rest: a subtle bed
    from `search_resources` honoring the brand kit's `musicMood`, ducked under the voice — or
    intentional speech-only, recorded with its reason in the delivery note. Either is fine;
    defaulted silence is not.
@@ -70,9 +71,9 @@ correction, retain the approved edit and check relevant regressions without auto
    edit has `zPlane:"behind-subject"`, prepare `kind:"matte"` for that same window. Poll
    `get_media_facts` with kind + startSec + endSec until `exact.state:"ready"`. A flattened
    depth title or ignored speaker crop is not preview evidence.
-9. **Preview, judge, render once per clip.** `preview_frame` at t=0 and each cut; describe each
+9. **Preview, judge when useful, render once per clip.** `preview_frame` at t=0 and each cut; describe each
    still (is the framed person the one talking? is the top of the head in frame?).
-   `score_composition` with the clip's claim as `editorialIntent`; fix relevant acceptance failures,
+   Use `score_composition` with the clip's claim as `editorialIntent` when broader critique is useful and within budget; fix relevant acceptance failures,
    then `create_render` → `wait_job (kind:"render")`.
 
 ## What good looks like

@@ -9,12 +9,14 @@
  */
 import * as zod from 'zod';
 
+export const nativeUpgradeRequestClipIdsItemMin = 1;
 
+export const nativeUpgradeRequestClipIdsMin = 1;
 
 
 
 export const NativeUpgradeRequest = zod.strictObject({
-  "clip_ids": zod.array(zod.string().min(1)).min(1).optional().describe('The clips (component placements) to move. Omit to move every clip that has a native successor.'),
+  "clip_ids": zod.array(zod.string().min(nativeUpgradeRequestClipIdsItemMin)).min(nativeUpgradeRequestClipIdsMin).optional().describe('The clips (component placements) to move. Omit to move every clip that has a native successor.'),
   "composition_id": zod.string().optional().describe('The composition to update; the project\'s active one when omitted.')
 });
 

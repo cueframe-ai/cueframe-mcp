@@ -9,16 +9,20 @@
  */
 import * as zod from 'zod';
 
+export const compareFramesRequestReferenceMediaItemIdMin = 1;
 export const compareFramesRequestReferenceMediaItemIdMax = 128;
 
 export const compareFramesRequestReferenceRepresentationIdentityRegExp = new RegExp('^sha256:[0-9a-f]{64}$');
 export const compareFramesRequestReferenceFrameMin = 0;
 export const compareFramesRequestReferenceFrameMax = 9007199254740991;
 
+export const compareFramesRequestCandidateJobIdMin = 1;
 export const compareFramesRequestCandidateJobIdMax = 128;
 
+export const compareFramesRequestCandidateArtifactIdMin = 1;
 export const compareFramesRequestCandidateArtifactIdMax = 128;
 
+export const compareFramesRequestViewsMin = 1;
 export const compareFramesRequestViewsMax = 3;
 
 export const compareFramesRequestCropXMin = 0;
@@ -37,15 +41,15 @@ export const compareFramesRequestCropHeightMax = 9007199254740991;
 
 export const CompareFramesRequest = zod.strictObject({
   "reference": zod.strictObject({
-  "mediaItemId": zod.string().min(1).max(compareFramesRequestReferenceMediaItemIdMax),
+  "mediaItemId": zod.string().min(compareFramesRequestReferenceMediaItemIdMin).max(compareFramesRequestReferenceMediaItemIdMax),
   "representationIdentity": zod.string().regex(compareFramesRequestReferenceRepresentationIdentityRegExp),
   "frame": zod.int().min(compareFramesRequestReferenceFrameMin).max(compareFramesRequestReferenceFrameMax)
 }),
   "candidate": zod.strictObject({
-  "jobId": zod.string().min(1).max(compareFramesRequestCandidateJobIdMax),
-  "artifactId": zod.string().min(1).max(compareFramesRequestCandidateArtifactIdMax)
+  "jobId": zod.string().min(compareFramesRequestCandidateJobIdMin).max(compareFramesRequestCandidateJobIdMax),
+  "artifactId": zod.string().min(compareFramesRequestCandidateArtifactIdMin).max(compareFramesRequestCandidateArtifactIdMax)
 }),
-  "views": zod.array(zod.enum(['side_by_side', 'overlay', 'difference'])).min(1).max(compareFramesRequestViewsMax).optional(),
+  "views": zod.array(zod.enum(['side_by_side', 'overlay', 'difference'])).min(compareFramesRequestViewsMin).max(compareFramesRequestViewsMax).optional(),
   "crop": zod.strictObject({
   "x": zod.int().min(compareFramesRequestCropXMin).max(compareFramesRequestCropXMax),
   "y": zod.int().min(compareFramesRequestCropYMin).max(compareFramesRequestCropYMax),

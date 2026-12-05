@@ -9,11 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const previewFrameRequestTimestampsMin = 1;
 export const previewFrameRequestTimestampsMax = 18;
 
 export const previewFrameRequestScaleMin = 0.1;
 export const previewFrameRequestScaleMax = 1;
 
+export const previewFrameRequestJpegQualityMin = 1;
 export const previewFrameRequestJpegQualityMax = 100;
 
 
@@ -22,10 +24,10 @@ export const PreviewFrameRequest = zod.strictObject({
   "composition": zod.unknown().optional().describe('The composition to render. Absent ⇒ the project\'s ACTIVE composition — what create_render will encode. The response\'s `previewed.source` names what was rendered.'),
   "compositionId": zod.string().optional().describe('Preview a SPECIFIC persisted composition of this project (create_render parity). Absent ⇒ the active one. A stale/foreign id is a 404 — never a silent fall-through.'),
   "session_id": zod.string().optional().describe('Compose-session id: render that session\'s SCRATCH composition (what the session has been editing) instead of the active row. Ignored when `composition` is passed.'),
-  "timestamps": zod.array(zod.number()).min(1).max(previewFrameRequestTimestampsMax).describe('Composition seconds to capture, 18 per request. The batch renders as ONE unit of work — one warm container, one source decode, N seeks — and that unit has a fixed time budget, so a larger batch is refused here rather than accepted and timed out minutes later. For a denser sweep, split it across calls; identical beats are served from the still cache, so overlapping batches are cheap.'),
+  "timestamps": zod.array(zod.number()).min(previewFrameRequestTimestampsMin).max(previewFrameRequestTimestampsMax).describe('Composition seconds to capture, 18 per request. The batch renders as ONE unit of work — one warm container, one source decode, N seeks — and that unit has a fixed time budget, so a larger batch is refused here rather than accepted and timed out minutes later. For a denser sweep, split it across calls; identical beats are served from the still cache, so overlapping batches are cheap.'),
   "imageFormat": zod.enum(['png', 'jpeg']).optional().describe('Still format. Default jpeg — these pixels go to a vision model, where jpeg is equivalent and png costs multiples in bytes to store and move. Pass png only when you need full fidelity.'),
   "scale": zod.number().min(previewFrameRequestScaleMin).max(previewFrameRequestScaleMax).optional().describe('Render scale 0.1–1. Default 0.5, which is what this schema has always recommended for vision-bound looks. Pass 1 when judging fine detail — it costs ~4x the vision tokens.'),
-  "jpegQuality": zod.int().min(1).max(previewFrameRequestJpegQualityMax).optional().describe('JPEG quality (jpeg only). Default 70 — the quality the eval panel grades at.')
+  "jpegQuality": zod.int().min(previewFrameRequestJpegQualityMin).max(previewFrameRequestJpegQualityMax).optional().describe('JPEG quality (jpeg only). Default 70 — the quality the eval panel grades at.')
 });
 
 export type PreviewFrameRequest = zod.input<typeof PreviewFrameRequest>;

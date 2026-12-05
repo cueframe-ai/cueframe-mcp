@@ -9,12 +9,16 @@
  */
 import * as zod from 'zod';
 
+export const editorialInspectRangeRequestCommandIdMin = 1;
 export const editorialInspectRangeRequestCommandIdMax = 128;
 
+export const editorialInspectRangeRequestRangeMediaIdMin = 1;
 export const editorialInspectRangeRequestRangeMediaIdMax = 128;
 
+export const editorialInspectRangeRequestRangeRepresentationIdentityMin = 1;
 export const editorialInspectRangeRequestRangeRepresentationIdentityMax = 128;
 
+export const editorialInspectRangeRequestRangeRepresentationRevisionMin = 1;
 export const editorialInspectRangeRequestRangeRepresentationRevisionMax = 128;
 
 export const editorialInspectRangeRequestRangeFrames0ItemMin = 0;
@@ -32,11 +36,11 @@ export const editorialInspectRangeRequestRangeTimebaseDenMax = 9007199254740991;
 
 
 export const EditorialInspectRangeRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialInspectRangeRequestCommandIdMax),
+  "commandId": zod.string().min(editorialInspectRangeRequestCommandIdMin).max(editorialInspectRangeRequestCommandIdMax),
   "range": zod.strictObject({
-  "mediaId": zod.string().min(1).max(editorialInspectRangeRequestRangeMediaIdMax),
-  "representationIdentity": zod.string().min(1).max(editorialInspectRangeRequestRangeRepresentationIdentityMax),
-  "representationRevision": zod.string().min(1).max(editorialInspectRangeRequestRangeRepresentationRevisionMax),
+  "mediaId": zod.string().min(editorialInspectRangeRequestRangeMediaIdMin).max(editorialInspectRangeRequestRangeMediaIdMax),
+  "representationIdentity": zod.string().min(editorialInspectRangeRequestRangeRepresentationIdentityMin).max(editorialInspectRangeRequestRangeRepresentationIdentityMax),
+  "representationRevision": zod.string().min(editorialInspectRangeRequestRangeRepresentationRevisionMin).max(editorialInspectRangeRequestRangeRepresentationRevisionMax),
   "frames": zod.tuple([zod.int().min(editorialInspectRangeRequestRangeFrames0ItemMin).max(editorialInspectRangeRequestRangeFrames0ItemMax),
 zod.int().min(editorialInspectRangeRequestRangeFrames1ItemMin).max(editorialInspectRangeRequestRangeFrames1ItemMax)]),
   "timebaseNum": zod.int().gt(editorialInspectRangeRequestRangeTimebaseNumExclusiveMin).max(editorialInspectRangeRequestRangeTimebaseNumMax),

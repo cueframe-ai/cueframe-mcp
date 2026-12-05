@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const fontSearchRequestQueryMin = 1;
 export const fontSearchRequestQueryMax = 200;
 
 export const fontSearchRequestPerPageExclusiveMin = 0;
@@ -17,7 +18,7 @@ export const fontSearchRequestPerPageMax = 50;
 
 
 export const FontSearchRequest = zod.strictObject({
-  "query": zod.string().min(1).max(fontSearchRequestQueryMax),
+  "query": zod.string().min(fontSearchRequestQueryMin).max(fontSearchRequestQueryMax),
   "perPage": zod.int().gt(fontSearchRequestPerPageExclusiveMin).max(fontSearchRequestPerPageMax).optional()
 }).describe('POST /fonts/search body.');
 

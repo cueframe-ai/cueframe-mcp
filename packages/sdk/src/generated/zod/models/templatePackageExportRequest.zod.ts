@@ -9,11 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const templatePackageExportRequestIdempotencyKeyMin = 1;
 export const templatePackageExportRequestIdempotencyKeyMax = 128;
 
 export const templatePackageExportRequestExpectedRevisionMin = 0;
 export const templatePackageExportRequestExpectedRevisionMax = 9007199254740991;
 
+export const templatePackageExportRequestNameMin = 1;
 export const templatePackageExportRequestNameMax = 120;
 
 export const templatePackageExportRequestSlugMax = 80;
@@ -25,8 +27,10 @@ export const templatePackageExportRequestDescriptionMax = 2000;
 export const templatePackageExportRequestMediaParamsItemNameRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_]*$');
 export const templatePackageExportRequestMediaParamsItemLabelMax = 120;
 
+export const templatePackageExportRequestMediaParamsItemClipIdMin = 1;
 export const templatePackageExportRequestMediaParamsItemClipIdMax = 256;
 
+export const templatePackageExportRequestMediaParamsItemSlotMin = 1;
 export const templatePackageExportRequestMediaParamsItemSlotMax = 256;
 
 export const templatePackageExportRequestMediaParamsDefault = [];
@@ -36,16 +40,21 @@ export const templatePackageExportRequestTextParamsItemNameMax = 128;
 
 
 export const templatePackageExportRequestTextParamsItemNameRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_]*$');
+export const templatePackageExportRequestTextParamsItemClipIdMin = 1;
 export const templatePackageExportRequestTextParamsItemClipIdMax = 256;
 
+export const templatePackageExportRequestTextParamsItemLeafPathItemMin = 1;
 export const templatePackageExportRequestTextParamsItemLeafPathItemMax = 128;
 
+export const templatePackageExportRequestTextParamsItemLeafPathMin = 1;
 export const templatePackageExportRequestTextParamsItemLeafPathMax = 16;
 
 export const templatePackageExportRequestTextParamsItemDefaultOneMax = 8192;
 
+export const templatePackageExportRequestTextParamsItemOptionsItemMin = 1;
 export const templatePackageExportRequestTextParamsItemOptionsItemMax = 1024;
 
+export const templatePackageExportRequestTextParamsItemOptionsMin = 1;
 export const templatePackageExportRequestTextParamsItemOptionsMax = 256;
 
 export const templatePackageExportRequestTextParamsItemLabelMax = 120;
@@ -53,6 +62,7 @@ export const templatePackageExportRequestTextParamsItemLabelMax = 120;
 export const templatePackageExportRequestTextParamsItemMaxLengthExclusiveMin = 0;
 export const templatePackageExportRequestTextParamsItemMaxLengthMax = 65536;
 
+export const templatePackageExportRequestTextParamsItemMatchMin = 1;
 export const templatePackageExportRequestTextParamsItemMatchMax = 4096;
 
 export const templatePackageExportRequestTextParamsItemOccurrenceOneExclusiveMin = 0;
@@ -64,9 +74,9 @@ export const templatePackageExportRequestTextParamsMax = 128;
 
 
 export const TemplatePackageExportRequest = zod.strictObject({
-  "idempotencyKey": zod.string().min(1).max(templatePackageExportRequestIdempotencyKeyMax),
+  "idempotencyKey": zod.string().min(templatePackageExportRequestIdempotencyKeyMin).max(templatePackageExportRequestIdempotencyKeyMax),
   "expectedRevision": zod.int().min(templatePackageExportRequestExpectedRevisionMin).max(templatePackageExportRequestExpectedRevisionMax),
-  "name": zod.string().min(1).max(templatePackageExportRequestNameMax),
+  "name": zod.string().min(templatePackageExportRequestNameMin).max(templatePackageExportRequestNameMax),
   "slug": zod.string().max(templatePackageExportRequestSlugMax).regex(templatePackageExportRequestSlugRegExp),
   "description": zod.string().max(templatePackageExportRequestDescriptionMax).optional(),
   "role": zod.enum(['project-template', 'component-package']).optional(),
@@ -74,23 +84,23 @@ export const TemplatePackageExportRequest = zod.strictObject({
   "name": zod.string().regex(templatePackageExportRequestMediaParamsItemNameRegExp),
   "kind": zod.enum(['image', 'video', 'audio', 'data', 'visual']),
   "label": zod.string().max(templatePackageExportRequestMediaParamsItemLabelMax).optional(),
-  "clipId": zod.string().min(1).max(templatePackageExportRequestMediaParamsItemClipIdMax),
-  "slot": zod.string().min(1).max(templatePackageExportRequestMediaParamsItemSlotMax).optional(),
+  "clipId": zod.string().min(templatePackageExportRequestMediaParamsItemClipIdMin).max(templatePackageExportRequestMediaParamsItemClipIdMax),
+  "slot": zod.string().min(templatePackageExportRequestMediaParamsItemSlotMin).max(templatePackageExportRequestMediaParamsItemSlotMax).optional(),
   "required": zod.boolean().optional()
 })).max(templatePackageExportRequestMediaParamsMax).default(templatePackageExportRequestMediaParamsDefault),
   "textParams": zod.array(zod.strictObject({
   "name": zod.string().max(templatePackageExportRequestTextParamsItemNameMax).regex(templatePackageExportRequestTextParamsItemNameRegExp),
   "type": zod.enum(['string', 'number', 'color', 'url', 'enum', 'boolean']),
-  "clipId": zod.string().min(1).max(templatePackageExportRequestTextParamsItemClipIdMax),
-  "leafPath": zod.array(zod.string().min(1).max(templatePackageExportRequestTextParamsItemLeafPathItemMax)).min(1).max(templatePackageExportRequestTextParamsItemLeafPathMax),
+  "clipId": zod.string().min(templatePackageExportRequestTextParamsItemClipIdMin).max(templatePackageExportRequestTextParamsItemClipIdMax),
+  "leafPath": zod.array(zod.string().min(templatePackageExportRequestTextParamsItemLeafPathItemMin).max(templatePackageExportRequestTextParamsItemLeafPathItemMax)).min(templatePackageExportRequestTextParamsItemLeafPathMin).max(templatePackageExportRequestTextParamsItemLeafPathMax),
   "required": zod.boolean(),
   "default": zod.union([zod.string().max(templatePackageExportRequestTextParamsItemDefaultOneMax),zod.number(),zod.boolean()]).optional(),
-  "options": zod.array(zod.string().min(1).max(templatePackageExportRequestTextParamsItemOptionsItemMax)).min(1).max(templatePackageExportRequestTextParamsItemOptionsMax).optional(),
+  "options": zod.array(zod.string().min(templatePackageExportRequestTextParamsItemOptionsItemMin).max(templatePackageExportRequestTextParamsItemOptionsItemMax)).min(templatePackageExportRequestTextParamsItemOptionsMin).max(templatePackageExportRequestTextParamsItemOptionsMax).optional(),
   "label": zod.string().max(templatePackageExportRequestTextParamsItemLabelMax).optional(),
   "min": zod.number().optional(),
   "max": zod.number().optional(),
   "maxLength": zod.int().gt(templatePackageExportRequestTextParamsItemMaxLengthExclusiveMin).max(templatePackageExportRequestTextParamsItemMaxLengthMax).optional(),
-  "match": zod.string().min(1).max(templatePackageExportRequestTextParamsItemMatchMax).optional(),
+  "match": zod.string().min(templatePackageExportRequestTextParamsItemMatchMin).max(templatePackageExportRequestTextParamsItemMatchMax).optional(),
   "occurrence": zod.union([zod.int().gt(templatePackageExportRequestTextParamsItemOccurrenceOneExclusiveMin).max(templatePackageExportRequestTextParamsItemOccurrenceOneMax),zod.literal("all")]).optional()
 })).max(templatePackageExportRequestTextParamsMax).default(templatePackageExportRequestTextParamsDefault)
 });

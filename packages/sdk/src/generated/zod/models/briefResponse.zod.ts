@@ -18,6 +18,7 @@ import { TimelineClip } from './timelineClip.zod';
 
 export const briefResponseNameMax = 200;
 
+export const briefResponseGoalMin = 1;
 export const briefResponseGoalMax = 2000;
 
 export const briefResponseAudienceMax = 500;
@@ -39,12 +40,15 @@ export const briefResponseCaptionMax = 2000;
 
 export const briefResponseBeatsMax = 24;
 
+export const briefResponseMustIncludesItemMin = 1;
 
 export const briefResponseMustIncludesMax = 24;
 
 export const briefResponseReferencesMax = 12;
 
+export const briefResponseCaptionsStyleIdMin = 1;
 
+export const briefResponseCaptionsEmphasisPhrasesItemMin = 1;
 
 export const briefResponseCaptionsEmphasisPhrasesMax = 24;
 
@@ -60,7 +64,7 @@ export const BriefResponse = zod.strictObject({
   "kind": zod.enum(['authored', 'clip']).describe('authored = create_brief; clip = minted by suggest_briefs from an AI clip suggestion.'),
   "sourceSuggestionId": zod.string().optional().describe('kind:\'clip\' provenance — the suggestion this Brief was minted from.'),
   "name": zod.string().max(briefResponseNameMax).optional(),
-  "goal": zod.string().min(1).max(briefResponseGoalMax).describe('What the video must accomplish.'),
+  "goal": zod.string().min(briefResponseGoalMin).max(briefResponseGoalMax).describe('What the video must accomplish.'),
   "audience": zod.string().max(briefResponseAudienceMax).optional(),
   "platform": zod.string().max(briefResponsePlatformMax).optional(),
   "format": Format.optional(),
@@ -71,11 +75,11 @@ export const BriefResponse = zod.strictObject({
   "hook": zod.string().max(briefResponseHookMax).optional(),
   "caption": zod.string().max(briefResponseCaptionMax).optional(),
   "beats": zod.array(BriefBeat).max(briefResponseBeatsMax).optional(),
-  "mustIncludes": zod.array(zod.string().min(1)).max(briefResponseMustIncludesMax).optional(),
+  "mustIncludes": zod.array(zod.string().min(briefResponseMustIncludesItemMin)).max(briefResponseMustIncludesMax).optional(),
   "references": zod.array(zod.string()).max(briefResponseReferencesMax).optional(),
   "captions": zod.strictObject({
-  "styleId": zod.string().min(1).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
-  "emphasisPhrases": zod.array(zod.string().min(1)).max(briefResponseCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
+  "styleId": zod.string().min(briefResponseCaptionsStyleIdMin).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
+  "emphasisPhrases": zod.array(zod.string().min(briefResponseCaptionsEmphasisPhrasesItemMin)).max(briefResponseCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
 }).optional(),
   "motionStyle": zod.strictObject({
   "textAnimation": zod.string().optional(),

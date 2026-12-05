@@ -1,5 +1,17 @@
 # cueframe
 
+## 0.12.13
+
+### Patch Changes
+
+- 641d7f6: Build with tsup 9 and regenerate the SDK with orval 8.49. Request headers now merge case-insensitively, so a caller's `content-type` replaces the default `Content-Type` instead of being sent alongside it. Generated schemas also export their minimum-length constants.
+
+## 0.12.12
+
+### Patch Changes
+
+- 1081af0: Skills now describe themselves the way users ask for them. A request to copy or remake a video routes to `cueframe-reference-video`, which says what done means: an editable project that matches the original, not the original placed whole. Brand-kit extraction no longer claims copy requests. Every description is at most 320 bytes, and process wording and internal test notes are gone from the skill files.
+
 ## 0.12.11
 
 ### Patch Changes

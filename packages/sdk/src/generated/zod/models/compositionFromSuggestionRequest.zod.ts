@@ -10,11 +10,12 @@
 import * as zod from 'zod';
 import { Format } from './format.zod';
 
+export const compositionFromSuggestionRequestSuggestionIdMin = 1;
 
 
 
 export const CompositionFromSuggestionRequest = zod.strictObject({
-  "suggestionId": zod.string().min(1),
+  "suggestionId": zod.string().min(compositionFromSuggestionRequestSuggestionIdMin),
   "format": Format.optional()
 });
 

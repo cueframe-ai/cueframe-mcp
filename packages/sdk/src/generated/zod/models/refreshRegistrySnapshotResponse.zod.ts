@@ -9,15 +9,18 @@
  */
 import * as zod from 'zod';
 
+export const refreshRegistrySnapshotResponseCommandIdMin = 1;
 export const refreshRegistrySnapshotResponseCommandIdMax = 128;
 
 
 export const refreshRegistrySnapshotResponseCommandIdRegExp = new RegExp('^cf1:[0-7][0-9A-HJKMNP-TV-Z]{25}:[0-9a-f]{64}$');
+export const refreshRegistrySnapshotResponseSnapshotRegistryOriginMin = 1;
 export const refreshRegistrySnapshotResponseSnapshotRegistryOriginMax = 2048;
 
 export const refreshRegistrySnapshotResponseSnapshotSourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
 export const refreshRegistrySnapshotResponseSnapshotInventorySha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const refreshRegistrySnapshotResponseSnapshotCliArtifactSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const refreshRegistrySnapshotResponsePreviousSnapshotOneRegistryOriginMin = 1;
 export const refreshRegistrySnapshotResponsePreviousSnapshotOneRegistryOriginMax = 2048;
 
 export const refreshRegistrySnapshotResponsePreviousSnapshotOneSourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
@@ -26,22 +29,26 @@ export const refreshRegistrySnapshotResponsePreviousSnapshotOneCliArtifactSha256
 export const refreshRegistrySnapshotResponseRevisionMin = 0;
 export const refreshRegistrySnapshotResponseRevisionMax = 9007199254740991;
 
+export const refreshRegistrySnapshotResponseWarningsItemMin = 1;
 export const refreshRegistrySnapshotResponseWarningsItemMax = 1000;
 
 export const refreshRegistrySnapshotResponseWarningsMax = 100;
 
+export const refreshRegistrySnapshotResponseDiffAddedItemMin = 1;
 export const refreshRegistrySnapshotResponseDiffAddedItemMax = 255;
 
 
 export const refreshRegistrySnapshotResponseDiffAddedItemRegExp = new RegExp('^[A-Za-z0-9][A-Za-z0-9._-]*$');
 export const refreshRegistrySnapshotResponseDiffAddedMax = 5000;
 
+export const refreshRegistrySnapshotResponseDiffRemovedItemMin = 1;
 export const refreshRegistrySnapshotResponseDiffRemovedItemMax = 255;
 
 
 export const refreshRegistrySnapshotResponseDiffRemovedItemRegExp = new RegExp('^[A-Za-z0-9][A-Za-z0-9._-]*$');
 export const refreshRegistrySnapshotResponseDiffRemovedMax = 5000;
 
+export const refreshRegistrySnapshotResponseDiffChangedItemNameMin = 1;
 export const refreshRegistrySnapshotResponseDiffChangedItemNameMax = 255;
 
 
@@ -51,27 +58,27 @@ export const refreshRegistrySnapshotResponseDiffChangedMax = 5000;
 
 
 export const RefreshRegistrySnapshotResponse = zod.strictObject({
-  "commandId": zod.string().min(1).max(refreshRegistrySnapshotResponseCommandIdMax).regex(refreshRegistrySnapshotResponseCommandIdRegExp).describe('Create with boundedCommandId(ulid(), digest) from @cueframe/studio-contracts/commandIdentity, using ulid from the ulid package: cf1:<26-character uppercase ULID>:<64 lowercase hexadecimal characters>. Keep the whole original identity for every retry within the 14-day retry window. After expiry, reconcile the original outcome instead of assigning a new identity. The caller-provided digest is not checked against the request body.'),
+  "commandId": zod.string().min(refreshRegistrySnapshotResponseCommandIdMin).max(refreshRegistrySnapshotResponseCommandIdMax).regex(refreshRegistrySnapshotResponseCommandIdRegExp).describe('Create with boundedCommandId(ulid(), digest) from @cueframe/studio-contracts/commandIdentity, using ulid from the ulid package: cf1:<26-character uppercase ULID>:<64 lowercase hexadecimal characters>. Keep the whole original identity for every retry within the 14-day retry window. After expiry, reconcile the original outcome instead of assigning a new identity. The caller-provided digest is not checked against the request body.'),
   "snapshot": zod.strictObject({
-  "registryOrigin": zod.string().min(1).max(refreshRegistrySnapshotResponseSnapshotRegistryOriginMax),
+  "registryOrigin": zod.string().min(refreshRegistrySnapshotResponseSnapshotRegistryOriginMin).max(refreshRegistrySnapshotResponseSnapshotRegistryOriginMax),
   "sourceCommit": zod.string().regex(refreshRegistrySnapshotResponseSnapshotSourceCommitRegExp),
   "inventorySha256": zod.string().regex(refreshRegistrySnapshotResponseSnapshotInventorySha256RegExp),
   "cliArtifactSha256": zod.string().regex(refreshRegistrySnapshotResponseSnapshotCliArtifactSha256RegExp)
 }),
   "previousSnapshot": zod.union([zod.strictObject({
-  "registryOrigin": zod.string().min(1).max(refreshRegistrySnapshotResponsePreviousSnapshotOneRegistryOriginMax),
+  "registryOrigin": zod.string().min(refreshRegistrySnapshotResponsePreviousSnapshotOneRegistryOriginMin).max(refreshRegistrySnapshotResponsePreviousSnapshotOneRegistryOriginMax),
   "sourceCommit": zod.string().regex(refreshRegistrySnapshotResponsePreviousSnapshotOneSourceCommitRegExp),
   "inventorySha256": zod.string().regex(refreshRegistrySnapshotResponsePreviousSnapshotOneInventorySha256RegExp),
   "cliArtifactSha256": zod.string().regex(refreshRegistrySnapshotResponsePreviousSnapshotOneCliArtifactSha256RegExp)
 }),zod.null()]),
   "revision": zod.int().min(refreshRegistrySnapshotResponseRevisionMin).max(refreshRegistrySnapshotResponseRevisionMax),
   "completeness": zod.enum(['complete', 'partial']),
-  "warnings": zod.array(zod.string().min(1).max(refreshRegistrySnapshotResponseWarningsItemMax)).max(refreshRegistrySnapshotResponseWarningsMax),
+  "warnings": zod.array(zod.string().min(refreshRegistrySnapshotResponseWarningsItemMin).max(refreshRegistrySnapshotResponseWarningsItemMax)).max(refreshRegistrySnapshotResponseWarningsMax),
   "diff": zod.strictObject({
-  "added": zod.array(zod.string().min(1).max(refreshRegistrySnapshotResponseDiffAddedItemMax).regex(refreshRegistrySnapshotResponseDiffAddedItemRegExp)).max(refreshRegistrySnapshotResponseDiffAddedMax),
-  "removed": zod.array(zod.string().min(1).max(refreshRegistrySnapshotResponseDiffRemovedItemMax).regex(refreshRegistrySnapshotResponseDiffRemovedItemRegExp)).max(refreshRegistrySnapshotResponseDiffRemovedMax),
+  "added": zod.array(zod.string().min(refreshRegistrySnapshotResponseDiffAddedItemMin).max(refreshRegistrySnapshotResponseDiffAddedItemMax).regex(refreshRegistrySnapshotResponseDiffAddedItemRegExp)).max(refreshRegistrySnapshotResponseDiffAddedMax),
+  "removed": zod.array(zod.string().min(refreshRegistrySnapshotResponseDiffRemovedItemMin).max(refreshRegistrySnapshotResponseDiffRemovedItemMax).regex(refreshRegistrySnapshotResponseDiffRemovedItemRegExp)).max(refreshRegistrySnapshotResponseDiffRemovedMax),
   "changed": zod.array(zod.strictObject({
-  "name": zod.string().min(1).max(refreshRegistrySnapshotResponseDiffChangedItemNameMax).regex(refreshRegistrySnapshotResponseDiffChangedItemNameRegExp),
+  "name": zod.string().min(refreshRegistrySnapshotResponseDiffChangedItemNameMin).max(refreshRegistrySnapshotResponseDiffChangedItemNameMax).regex(refreshRegistrySnapshotResponseDiffChangedItemNameRegExp),
   "metadata": zod.boolean(),
   "variables": zod.boolean(),
   "dependencies": zod.boolean(),

@@ -10,11 +10,14 @@
 import * as zod from 'zod';
 import { Composition } from './composition.zod';
 
+export const compositionReplaceRequestOneBuiltinSourcesItemScopeCollectionMin = 1;
 export const compositionReplaceRequestOneBuiltinSourcesItemScopeCollectionMax = 256;
 
+export const compositionReplaceRequestOneBuiltinSourcesItemComponentIdMin = 1;
 export const compositionReplaceRequestOneBuiltinSourcesItemComponentIdMax = 256;
 
 export const compositionReplaceRequestOneBuiltinSourcesItemSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const compositionReplaceRequestOneBuiltinSourcesMin = 1;
 export const compositionReplaceRequestOneBuiltinSourcesMax = 512;
 
 export const compositionReplaceRequestOneExpectedBrandIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
@@ -27,12 +30,12 @@ zod.literal(4)])]),
   "builtinSources": zod.array(zod.strictObject({
   "scope": zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(compositionReplaceRequestOneBuiltinSourcesItemScopeCollectionMax)
+  "collection": zod.string().min(compositionReplaceRequestOneBuiltinSourcesItemScopeCollectionMin).max(compositionReplaceRequestOneBuiltinSourcesItemScopeCollectionMax)
 }),
-  "componentId": zod.string().min(1).max(compositionReplaceRequestOneBuiltinSourcesItemComponentIdMax),
+  "componentId": zod.string().min(compositionReplaceRequestOneBuiltinSourcesItemComponentIdMin).max(compositionReplaceRequestOneBuiltinSourcesItemComponentIdMax),
   "sourceVersionId": zod.string().regex(compositionReplaceRequestOneBuiltinSourcesItemSourceVersionIdRegExp),
   "sourceVersion": zod.union([zod.literal(3),zod.literal(4)])
-})).min(1).max(compositionReplaceRequestOneBuiltinSourcesMax).optional(),
+})).min(compositionReplaceRequestOneBuiltinSourcesMin).max(compositionReplaceRequestOneBuiltinSourcesMax).optional(),
   "expectedBrandIdentity": zod.string().regex(compositionReplaceRequestOneExpectedBrandIdentityRegExp).optional()
 }),Composition]);
 

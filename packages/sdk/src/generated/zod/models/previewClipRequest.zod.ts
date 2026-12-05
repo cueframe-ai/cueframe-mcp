@@ -13,13 +13,14 @@ export const previewClipRequestFromSecMin = 0;
 
 export const previewClipRequestToSecExclusiveMin = 0;
 
+export const previewClipRequestCompositionIdMin = 1;
 
 
 
 export const PreviewClipRequest = zod.strictObject({
   "fromSec": zod.number().min(previewClipRequestFromSecMin).describe('Window start, seconds into the composition.'),
   "toSec": zod.number().gt(previewClipRequestToSecExclusiveMin).describe('Window end (exclusive), seconds.'),
-  "compositionId": zod.string().min(1).optional().describe('Target a specific composition; defaults to the project\'s active composition.')
+  "compositionId": zod.string().min(previewClipRequestCompositionIdMin).optional().describe('Target a specific composition; defaults to the project\'s active composition.')
 }).describe('POST /projects/:id/preview-clip body.');
 
 export type PreviewClipRequest = zod.input<typeof PreviewClipRequest>;

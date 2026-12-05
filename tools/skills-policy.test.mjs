@@ -12,7 +12,7 @@ test('all skill entry points resolve the canonical project policy', () => {
   assert.equal(skills.length, 19);
   const policy = new URL('skills/composing-video/references/project-policy.md', root);
   const text = readFileSync(policy, 'utf8');
-  for (const phrase of ['User intent and acceptance criteria override', 'current source revisions remain mandatory', 'preserve the chosen local/hosted lane', 'Do not silently install, authenticate, switch projects or upload local content', 'check `get_account`, entitlements, balance and quotes', 'preserve unrelated timing, media, audio and shared brand-kit state', 'No restarted intake, new approval pause, paid judge or final export by default', 'scores never override acceptance failures']) assert.ok(text.includes(phrase), `policy: missing ${phrase}`);
+  for (const phrase of ['User intent and acceptance criteria override', 'current source revisions remain mandatory', 'preserve the chosen local/hosted lane', 'Do not silently install, authenticate, switch projects or upload local content', 'check `get_account`, entitlements, balance and quotes', 'preserve unrelated timing, media, audio and shared brand-kit state', 'No new planning interview, approval pause, paid judge or final export by default', 'scores never override acceptance failures']) assert.ok(text.includes(phrase), `policy: missing ${phrase}`);
   for (const skill of skills) {
     const entry = new URL(`skills/${skill}/SKILL.md`, root);
     const body = readFileSync(entry, 'utf8');
@@ -62,11 +62,20 @@ test('review owns the fixed caption judge limitation and craft points to review'
 
 test('evaluation fixtures cover creative intent, scope and capability routes with real skills', () => {
   const cases = JSON.parse(read('tools/fixtures/skill-routing-cases.json'));
-  assert.deepEqual(cases.map((x) => x.id), ['narrated-explainer', 'silent-brand-study', 'recorded-interview', 'one-title-change', 'local-only', 'hosted-director', 'two-dimensional', 'three-dimensional', 'missing-capability']);
+  assert.deepEqual(cases.map((x) => x.id), ['narrated-explainer', 'silent-brand-study', 'recorded-interview', 'one-title-change', 'local-only', 'hosted-director', 'two-dimensional', 'three-dimensional', 'missing-capability', 'copy-a-video', 'brand-kit-from-reference']);
   for (const scenario of cases) {
     assert.ok(scenario.request && scenario.expect.length && scenario.reject.length);
     for (const skill of scenario.skills) assert.ok(existsSync(new URL(`skills/${skill}/SKILL.md`, root)), `${scenario.id}: unknown skill ${skill}`);
   }
+});
+
+test('a video to copy routes to the reference skill, and a brand kit request does not', () => {
+  const description = (skill) => /^---\n[\s\S]*?\ndescription:([\s\S]*?)\n---\n/.exec(read(`skills/${skill}/SKILL.md`))[1];
+  const brandKit = description('extracting-brand-kits');
+  assert.doesNotMatch(brandKit, /like this reference|use this video as inspiration/i);
+  assert.match(brandKit, /cueframe-reference-video/);
+  assert.match(description('cueframe-reference-video'), /\bcopy/i);
+  assert.match(router.split('\n').find((line) => line.startsWith('- ')), /^- a video to copy or remake\b.*`cueframe-reference-video`/);
 });
 
 test('skills name only composition ops the shipped contract defines', () => {
@@ -101,14 +110,16 @@ test('skill code blocks hold no version-3 component code', () => {
 const catalogTools = new Set(JSON.parse(read('catalog/tool-reference.json')).tools.map((tool) => tool.name));
 const { CLI_EVENTS } = await import(new URL('packages/cli/src/remote/events.ts', root).href);
 const vocabulary = new Set([...JSON.parse(read('catalog/error-codes.json')).codes, ...CLI_EVENTS]);
-const toolVerbs = new Set([...catalogTools].map((name) => name.split('_')[0]));
+// Catalog verbs, plus workflow verbs no served tool starts with, so an invented or retired tool such
+// as `begin_editor_workflow` is still read as a tool name and reported.
+const toolVerbs = new Set([...[...catalogTools].map((name) => name.split('_')[0]), 'begin', 'end', 'finish', 'load', 'run', 'stop']);
 // A backticked or called snake_case name, with any `<connection>__` prefix removed, led by a tool verb.
 const namedTools = (text) => [...text.matchAll(/(?:`|\b)(?:[a-z][a-z0-9-]*__)*([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?=`|\s*\()/g)]
   .map(([, name]) => name).filter((name) => toolVerbs.has(name.split('_')[0]) && !vocabulary.has(name));
 
-test('the two-pass stop rule reaches every always-loaded surface and the shared policy', () => {
+test('the stop rule reaches every always-loaded surface and the shared policy', () => {
   for (const file of ['hooks/session-inject.md', 'rules/cueframe.mdc', 'skills/composing-video/references/project-policy.md']) {
-    assert.match(read(file), /two no-improvement passes/, file);
+    assert.match(read(file), /If passes stop improving, change the diagnosed cause or report the gap\./, file);
   }
 });
 
@@ -119,8 +130,8 @@ test('format recipes reach the standards file directly, not through another skil
 });
 
 test('the tool-name check tells tools from events and error codes', () => {
-  const text = '`get_account`, `mcp__cueframe__apply_composition`, `cueframe-read__get_composition`, wait_job(…), `render_progress`, `render_unknown_primitive`, `get_bogus_tool`, `verify_composition`';
-  assert.deepEqual(namedTools(text).filter((name) => !catalogTools.has(name)), ['get_bogus_tool', 'verify_composition']);
+  const text = '`get_account`, `mcp__cueframe__apply_composition`, `cueframe-read__get_composition`, wait_job(…), `render_progress`, `render_unknown_primitive`, `get_bogus_tool`, `verify_composition`, `begin_editor_workflow`';
+  assert.deepEqual(namedTools(text).filter((name) => !catalogTools.has(name)), ['get_bogus_tool', 'verify_composition', 'begin_editor_workflow']);
 });
 
 test('skills name only tools the catalog serves', () => {

@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const getRegistryItemParamsRegistryOriginMin = 1;
 export const getRegistryItemParamsRegistryOriginMax = 2048;
 
 export const getRegistryItemParamsSourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
@@ -16,7 +17,7 @@ export const getRegistryItemParamsInventorySha256RegExp = new RegExp('^[a-f0-9]{
 export const getRegistryItemParamsCliArtifactSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 
 export const GetRegistryItemParams = zod.strictObject({
-  "registryOrigin": zod.string().min(1).max(getRegistryItemParamsRegistryOriginMax).optional(),
+  "registryOrigin": zod.string().min(getRegistryItemParamsRegistryOriginMin).max(getRegistryItemParamsRegistryOriginMax).optional(),
   "sourceCommit": zod.string().regex(getRegistryItemParamsSourceCommitRegExp).optional(),
   "inventorySha256": zod.string().regex(getRegistryItemParamsInventorySha256RegExp).optional(),
   "cliArtifactSha256": zod.string().regex(getRegistryItemParamsCliArtifactSha256RegExp).optional()

@@ -13,20 +13,30 @@ import { TasteEntry } from './tasteEntry.zod';
 
 export const profileResponseBrandKitsItemAudioMusicMoodMax = 300;
 
+export const profileResponseBrandKitsItemAudioSonicLogoRefMin = 1;
 
 export const profileResponseBrandKitsItemAudioSonicLogoOffsetMsMin = 0;
 export const profileResponseBrandKitsItemAudioSonicLogoOffsetMsMax = 10000;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetTickMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetPopMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetImpactMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetConfirmMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetErrorMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetWhooshMin = 1;
 
+export const profileResponseBrandKitsItemAudioUiSoundSetRiserMin = 1;
 
+export const profileResponseBrandKitsItemAudioBedStyleBedIdMin = 1;
 
 export const profileResponseBrandKitsItemAudioBedStyleGenreMax = 120;
 
+export const profileResponseBrandKitsItemAudioAmbiencePreferenceOneRefMin = 1;
 
 
 
@@ -39,21 +49,21 @@ export const ProfileResponse = zod.strictObject({
   "musicEnabled": zod.boolean().optional(),
   "musicMood": zod.string().max(profileResponseBrandKitsItemAudioMusicMoodMax).optional(),
   "sonicLogo": zod.strictObject({
-  "ref": zod.string().min(1),
+  "ref": zod.string().min(profileResponseBrandKitsItemAudioSonicLogoRefMin),
   "placement": zod.enum(['intro', 'outro', 'both']),
   "offsetMs": zod.int().min(profileResponseBrandKitsItemAudioSonicLogoOffsetMsMin).max(profileResponseBrandKitsItemAudioSonicLogoOffsetMsMax).optional()
 }).optional().describe('A brand sound signature bound to the intro/outro bookend. `ref` = a palette reference; bound only when the kit carries the matching bumper (intro/outro), else a non-blocking advisory.'),
   "uiSoundSet": zod.strictObject({
-  "tick": zod.string().min(1).optional(),
-  "pop": zod.string().min(1).optional(),
-  "impact": zod.string().min(1).optional(),
-  "confirm": zod.string().min(1).optional(),
-  "error": zod.string().min(1).optional(),
-  "whoosh": zod.string().min(1).optional(),
-  "riser": zod.string().min(1).optional()
+  "tick": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetTickMin).optional(),
+  "pop": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetPopMin).optional(),
+  "impact": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetImpactMin).optional(),
+  "confirm": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetConfirmMin).optional(),
+  "error": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetErrorMin).optional(),
+  "whoosh": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetWhooshMin).optional(),
+  "riser": zod.string().min(profileResponseBrandKitsItemAudioUiSoundSetRiserMin).optional()
 }).optional().describe('Per-family SFX overrides (the brand\'s own tick/pop/…). Highest-priority tier over the org palette + pack default in the compose SFX draw.'),
   "bedStyle": zod.strictObject({
-  "bedId": zod.string().min(1).optional(),
+  "bedId": zod.string().min(profileResponseBrandKitsItemAudioBedStyleBedIdMin).optional(),
   "genre": zod.string().max(profileResponseBrandKitsItemAudioBedStyleGenreMax).optional(),
   "bpmRange": zod.strictObject({
   "min": zod.number(),
@@ -61,7 +71,7 @@ export const ProfileResponse = zod.strictObject({
 }).optional()
 }).optional().describe('Preferred music bed (`bedId`) or a style hint (`genre` / `bpmRange`). Surfaced for driving agents; compose does not auto-select a pack bed.'),
   "ambiencePreference": zod.union([zod.strictObject({
-  "ref": zod.string().min(1)
+  "ref": zod.string().min(profileResponseBrandKitsItemAudioAmbiencePreferenceOneRefMin)
 }),zod.null()]).optional().describe('Preferred ambience bed (`{ref}`) or explicit null (opt-out). Surfaced for driving agents; compose has no ambience auto-placement.')
 }).optional()
 })).describe('The org\'s brand kits (bind one to a project via update_project). `audio` carries the brand sound kit when set.'),

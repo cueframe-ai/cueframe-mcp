@@ -14,11 +14,13 @@ import { Format } from './format.zod';
 import { ProjectContextMedia } from './projectContextMedia.zod';
 import { ProjectContextTranscript } from './projectContextTranscript.zod';
 
+export const projectContextResponseMarkersItemIdMin = 1;
 
 export const projectContextResponseMarkersItemStartTimeMin = 0;
 
 export const projectContextResponseMarkersItemEndTimeMin = 0;
 
+export const projectContextResponseMarkersItemKindMin = 1;
 
 
 
@@ -33,10 +35,10 @@ export const ProjectContextResponse = zod.strictObject({
   "transcript": zod.union([ProjectContextTranscript,zod.null()]).describe('The FIRST transcribed media item\'s first 200 word timings for orientation. `status:"ready"` carries the bounded preview, `totalWords` and `hasMore`; use paginated GET /v1/media/{id}/transcript for exact later words. `status:"unavailable"` means the transcript exists but its body could not be fetched (retry); null means nothing in `media` is transcribed. For any OTHER transcribed item (see each entry\'s `hasTranscript`), read GET /v1/media/{id}/transcript.'),
   "brandKit": zod.union([BrandKitResponse,zod.null()]).describe('The kit BOUND to this project (`projects.brandKitId` is the brand SSOT — bind one via update_project). Null when the project has no kit bound; enumerate the org\'s kits with GET /v1/brand-kits.'),
   "markers": zod.array(zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(projectContextResponseMarkersItemIdMin),
   "startTime": zod.number().min(projectContextResponseMarkersItemStartTimeMin),
   "endTime": zod.number().min(projectContextResponseMarkersItemEndTimeMin).optional(),
-  "kind": zod.string().min(1),
+  "kind": zod.string().min(projectContextResponseMarkersItemKindMin),
   "name": zod.string().optional(),
   "metadata": zod.record(zod.string(), zod.unknown()).optional()
 })).describe('The composition\'s markers — hoisted alongside `format`. Empty when the composition carries none AND when there is no composition yet.')

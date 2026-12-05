@@ -12,33 +12,42 @@ import { CompositionUpgradeNeed } from './compositionUpgradeNeed.zod';
 import { Format } from './format.zod';
 import { TimelineClip } from './timelineClip.zod';
 
+export const compositionReadTracksItemIdMin = 1;
 
 export const compositionReadTracksItemVolumeMin = 0;
 export const compositionReadTracksItemVolumeMax = 4;
 
+export const compositionReadTracksItemContentsItemTwoIdMin = 1;
 
 export const compositionReadTracksItemContentsItemTwoStartTimeMin = 0;
 
 export const compositionReadTracksItemContentsItemTwoDurationExclusiveMin = 0;
 
+export const compositionReadMarkersItemIdMin = 1;
 
 export const compositionReadMarkersItemStartTimeMin = 0;
 
 export const compositionReadMarkersItemEndTimeMin = 0;
 
+export const compositionReadMarkersItemKindMin = 1;
 
+export const compositionReadCaptionsOneSegmentsItemWordsItemTextMin = 1;
 
 export const compositionReadCaptionsOneSegmentsItemWordsItemStartMsMin = 0;
 
 export const compositionReadCaptionsOneSegmentsItemWordsItemEndMsMin = 0;
 
+export const compositionReadCaptionsOneStyleFontFamilyMin = 1;
 
+export const compositionReadCaptionsOneStyleFontSizeMin = 1;
 export const compositionReadCaptionsOneStyleFontSizeMax = 15;
 
 export const compositionReadCaptionsOneStyleFontWeightMin = 100;
 export const compositionReadCaptionsOneStyleFontWeightMax = 900;
 
+export const compositionReadCaptionsOneStyleColorMin = 1;
 
+export const compositionReadCaptionsOneStyleHighlightColorMin = 1;
 
 export const compositionReadCaptionsOneStyleRegionXMin = 0;
 export const compositionReadCaptionsOneStyleRegionXMax = 1;
@@ -110,13 +119,17 @@ export const compositionReadCaptionsOneLayoutsItemScaleMax = 4;
 export const compositionReadCaptionsOneLayoutsItemRotationMin = -45;
 export const compositionReadCaptionsOneLayoutsItemRotationMax = 45;
 
+export const compositionReadCaptionsOneLayoutsItemStyleFontFamilyMin = 1;
 
+export const compositionReadCaptionsOneLayoutsItemStyleFontSizeMin = 1;
 export const compositionReadCaptionsOneLayoutsItemStyleFontSizeMax = 15;
 
 export const compositionReadCaptionsOneLayoutsItemStyleFontWeightMin = 100;
 export const compositionReadCaptionsOneLayoutsItemStyleFontWeightMax = 900;
 
+export const compositionReadCaptionsOneLayoutsItemStyleColorMin = 1;
 
+export const compositionReadCaptionsOneLayoutsItemStyleHighlightColorMin = 1;
 
 export const compositionReadCaptionsOneLayoutsItemStyleLetterSpacingMin = -5;
 export const compositionReadCaptionsOneLayoutsItemStyleLetterSpacingMax = 20;
@@ -153,18 +166,23 @@ export const compositionReadCaptionsOneLayoutsItemWordMarksItemWordIndexMin = 0;
 export const compositionReadCaptionsOneLayoutsItemWordMarksItemWordIndexMax = 9007199254740991;
 
 export const compositionReadCaptionsOneLayoutsItemWordSignatureRegExp = new RegExp('^[a-f0-9]{64}$');
+export const compositionReadCaptionsTwoSegmentsItemWordsItemTextMin = 1;
 
 export const compositionReadCaptionsTwoSegmentsItemWordsItemStartMsMin = 0;
 
 export const compositionReadCaptionsTwoSegmentsItemWordsItemEndMsMin = 0;
 
+export const compositionReadCaptionsTwoStyleFontFamilyMin = 1;
 
+export const compositionReadCaptionsTwoStyleFontSizeMin = 1;
 export const compositionReadCaptionsTwoStyleFontSizeMax = 15;
 
 export const compositionReadCaptionsTwoStyleFontWeightMin = 100;
 export const compositionReadCaptionsTwoStyleFontWeightMax = 900;
 
+export const compositionReadCaptionsTwoStyleColorMin = 1;
 
+export const compositionReadCaptionsTwoStyleHighlightColorMin = 1;
 
 export const compositionReadCaptionsTwoStyleRegionXMin = 0;
 export const compositionReadCaptionsTwoStyleRegionXMax = 1;
@@ -236,13 +254,17 @@ export const compositionReadCaptionsTwoLayoutsItemScaleMax = 4;
 export const compositionReadCaptionsTwoLayoutsItemRotationMin = -45;
 export const compositionReadCaptionsTwoLayoutsItemRotationMax = 45;
 
+export const compositionReadCaptionsTwoLayoutsItemStyleFontFamilyMin = 1;
 
+export const compositionReadCaptionsTwoLayoutsItemStyleFontSizeMin = 1;
 export const compositionReadCaptionsTwoLayoutsItemStyleFontSizeMax = 15;
 
 export const compositionReadCaptionsTwoLayoutsItemStyleFontWeightMin = 100;
 export const compositionReadCaptionsTwoLayoutsItemStyleFontWeightMax = 900;
 
+export const compositionReadCaptionsTwoLayoutsItemStyleColorMin = 1;
 
+export const compositionReadCaptionsTwoLayoutsItemStyleHighlightColorMin = 1;
 
 export const compositionReadCaptionsTwoLayoutsItemStyleLetterSpacingMin = -5;
 export const compositionReadCaptionsTwoLayoutsItemStyleLetterSpacingMax = 20;
@@ -279,6 +301,7 @@ export const compositionReadCaptionsTwoLayoutsItemWordMarksItemWordIndexMin = 0;
 export const compositionReadCaptionsTwoLayoutsItemWordMarksItemWordIndexMax = 9007199254740991;
 
 export const compositionReadCaptionsTwoLayoutsItemWordSignatureRegExp = new RegExp('^[a-f0-9]{64}$');
+export const compositionReadLicenseTypeMin = 1;
 
 
 
@@ -286,22 +309,22 @@ export const CompositionRead = zod.strictObject({
   "v": zod.literal(1),
   "format": Format,
   "tracks": zod.array(zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(compositionReadTracksItemIdMin),
   "kind": zod.enum(['video', 'audio', 'image', 'overlay', 'effect']),
   "name": zod.string().optional(),
   "enabled": zod.boolean().optional(),
   "volume": zod.number().min(compositionReadTracksItemVolumeMin).max(compositionReadTracksItemVolumeMax).optional(),
   "contents": zod.array(zod.union([TimelineClip,zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(compositionReadTracksItemContentsItemTwoIdMin),
   "startTime": zod.number().min(compositionReadTracksItemContentsItemTwoStartTimeMin),
   "duration": zod.number().gt(compositionReadTracksItemContentsItemTwoDurationExclusiveMin)
 })]))
 })),
   "markers": zod.array(zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(compositionReadMarkersItemIdMin),
   "startTime": zod.number().min(compositionReadMarkersItemStartTimeMin),
   "endTime": zod.number().min(compositionReadMarkersItemEndTimeMin).optional(),
-  "kind": zod.string().min(1),
+  "kind": zod.string().min(compositionReadMarkersItemKindMin),
   "name": zod.string().optional(),
   "metadata": zod.record(zod.string(), zod.unknown()).optional()
 })).optional(),
@@ -312,7 +335,7 @@ export const CompositionRead = zod.strictObject({
 }),
   "segments": zod.array(zod.strictObject({
   "words": zod.array(zod.strictObject({
-  "text": zod.string().min(1),
+  "text": zod.string().min(compositionReadCaptionsOneSegmentsItemWordsItemTextMin),
   "startMs": zod.number().min(compositionReadCaptionsOneSegmentsItemWordsItemStartMsMin).describe('Word start on the composition timeline, in milliseconds.'),
   "endMs": zod.number().min(compositionReadCaptionsOneSegmentsItemWordsItemEndMsMin).describe('Word end on the composition timeline, in milliseconds.'),
   "emphasis": zod.boolean().optional(),
@@ -320,11 +343,11 @@ export const CompositionRead = zod.strictObject({
 }))
 })),
   "style": zod.strictObject({
-  "fontFamily": zod.string().min(1).optional(),
-  "fontSize": zod.number().min(1).max(compositionReadCaptionsOneStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
+  "fontFamily": zod.string().min(compositionReadCaptionsOneStyleFontFamilyMin).optional(),
+  "fontSize": zod.number().min(compositionReadCaptionsOneStyleFontSizeMin).max(compositionReadCaptionsOneStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
   "fontWeight": zod.int().min(compositionReadCaptionsOneStyleFontWeightMin).max(compositionReadCaptionsOneStyleFontWeightMax).optional(),
-  "color": zod.string().min(1).optional(),
-  "highlightColor": zod.string().min(1).optional(),
+  "color": zod.string().min(compositionReadCaptionsOneStyleColorMin).optional(),
+  "highlightColor": zod.string().min(compositionReadCaptionsOneStyleHighlightColorMin).optional(),
   "backgroundColor": zod.string().optional(),
   "plate": zod.enum(['glass', 'solid', 'none']).optional().describe('Caption plate: glass (default) darkens just enough behind each caption to keep text at least 4.5:1 contrast, solid paints backgroundColor, none paints nothing.'),
   "position": zod.enum(['top', 'center', 'bottom']).optional(),
@@ -378,11 +401,11 @@ export const CompositionRead = zod.strictObject({
   "scale": zod.number().min(compositionReadCaptionsOneLayoutsItemScaleMin).max(compositionReadCaptionsOneLayoutsItemScaleMax).optional(),
   "rotation": zod.number().min(compositionReadCaptionsOneLayoutsItemRotationMin).max(compositionReadCaptionsOneLayoutsItemRotationMax).optional(),
   "style": zod.strictObject({
-  "fontFamily": zod.string().min(1).optional(),
-  "fontSize": zod.number().min(1).max(compositionReadCaptionsOneLayoutsItemStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
+  "fontFamily": zod.string().min(compositionReadCaptionsOneLayoutsItemStyleFontFamilyMin).optional(),
+  "fontSize": zod.number().min(compositionReadCaptionsOneLayoutsItemStyleFontSizeMin).max(compositionReadCaptionsOneLayoutsItemStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
   "fontWeight": zod.int().min(compositionReadCaptionsOneLayoutsItemStyleFontWeightMin).max(compositionReadCaptionsOneLayoutsItemStyleFontWeightMax).optional(),
-  "color": zod.string().min(1).optional(),
-  "highlightColor": zod.string().min(1).optional(),
+  "color": zod.string().min(compositionReadCaptionsOneLayoutsItemStyleColorMin).optional(),
+  "highlightColor": zod.string().min(compositionReadCaptionsOneLayoutsItemStyleHighlightColorMin).optional(),
   "backgroundColor": zod.string().optional(),
   "plate": zod.enum(['glass', 'solid', 'none']).optional().describe('Caption plate: glass (default) darkens just enough behind each caption to keep text at least 4.5:1 contrast, solid paints backgroundColor, none paints nothing.'),
   "textTransform": zod.enum(['none', 'uppercase', 'capitalize']).optional(),
@@ -427,7 +450,7 @@ export const CompositionRead = zod.strictObject({
   "source": zod.literal("authored"),
   "segments": zod.array(zod.strictObject({
   "words": zod.array(zod.strictObject({
-  "text": zod.string().min(1),
+  "text": zod.string().min(compositionReadCaptionsTwoSegmentsItemWordsItemTextMin),
   "startMs": zod.number().min(compositionReadCaptionsTwoSegmentsItemWordsItemStartMsMin).describe('Word start on the composition timeline, in milliseconds.'),
   "endMs": zod.number().min(compositionReadCaptionsTwoSegmentsItemWordsItemEndMsMin).describe('Word end on the composition timeline, in milliseconds.'),
   "emphasis": zod.boolean().optional(),
@@ -435,11 +458,11 @@ export const CompositionRead = zod.strictObject({
 }))
 })),
   "style": zod.strictObject({
-  "fontFamily": zod.string().min(1).optional(),
-  "fontSize": zod.number().min(1).max(compositionReadCaptionsTwoStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
+  "fontFamily": zod.string().min(compositionReadCaptionsTwoStyleFontFamilyMin).optional(),
+  "fontSize": zod.number().min(compositionReadCaptionsTwoStyleFontSizeMin).max(compositionReadCaptionsTwoStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
   "fontWeight": zod.int().min(compositionReadCaptionsTwoStyleFontWeightMin).max(compositionReadCaptionsTwoStyleFontWeightMax).optional(),
-  "color": zod.string().min(1).optional(),
-  "highlightColor": zod.string().min(1).optional(),
+  "color": zod.string().min(compositionReadCaptionsTwoStyleColorMin).optional(),
+  "highlightColor": zod.string().min(compositionReadCaptionsTwoStyleHighlightColorMin).optional(),
   "backgroundColor": zod.string().optional(),
   "plate": zod.enum(['glass', 'solid', 'none']).optional().describe('Caption plate: glass (default) darkens just enough behind each caption to keep text at least 4.5:1 contrast, solid paints backgroundColor, none paints nothing.'),
   "position": zod.enum(['top', 'center', 'bottom']).optional(),
@@ -493,11 +516,11 @@ export const CompositionRead = zod.strictObject({
   "scale": zod.number().min(compositionReadCaptionsTwoLayoutsItemScaleMin).max(compositionReadCaptionsTwoLayoutsItemScaleMax).optional(),
   "rotation": zod.number().min(compositionReadCaptionsTwoLayoutsItemRotationMin).max(compositionReadCaptionsTwoLayoutsItemRotationMax).optional(),
   "style": zod.strictObject({
-  "fontFamily": zod.string().min(1).optional(),
-  "fontSize": zod.number().min(1).max(compositionReadCaptionsTwoLayoutsItemStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
+  "fontFamily": zod.string().min(compositionReadCaptionsTwoLayoutsItemStyleFontFamilyMin).optional(),
+  "fontSize": zod.number().min(compositionReadCaptionsTwoLayoutsItemStyleFontSizeMin).max(compositionReadCaptionsTwoLayoutsItemStyleFontSizeMax).optional().describe('Font size as % of composition height (1-15, default 5). NOT px.'),
   "fontWeight": zod.int().min(compositionReadCaptionsTwoLayoutsItemStyleFontWeightMin).max(compositionReadCaptionsTwoLayoutsItemStyleFontWeightMax).optional(),
-  "color": zod.string().min(1).optional(),
-  "highlightColor": zod.string().min(1).optional(),
+  "color": zod.string().min(compositionReadCaptionsTwoLayoutsItemStyleColorMin).optional(),
+  "highlightColor": zod.string().min(compositionReadCaptionsTwoLayoutsItemStyleHighlightColorMin).optional(),
   "backgroundColor": zod.string().optional(),
   "plate": zod.enum(['glass', 'solid', 'none']).optional().describe('Caption plate: glass (default) darkens just enough behind each caption to keep text at least 4.5:1 contrast, solid paints backgroundColor, none paints nothing.'),
   "textTransform": zod.enum(['none', 'uppercase', 'capitalize']).optional(),
@@ -541,7 +564,7 @@ export const CompositionRead = zod.strictObject({
 })]).optional(),
   "sourceSuggestionId": zod.string().optional(),
   "license": zod.strictObject({
-  "type": zod.string().min(1),
+  "type": zod.string().min(compositionReadLicenseTypeMin),
   "source": zod.string().optional(),
   "notes": zod.string().optional()
 }).optional(),

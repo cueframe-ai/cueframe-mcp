@@ -12,6 +12,9 @@ import { TemplateMediaValue } from './templateMediaValue.zod';
 
 export const templateRenderCreateRequestValuesDefault = {};
 export const templateRenderCreateRequestMediaDefault = {};
+export const templateRenderCreateRequestPresetMin = 1;
+
+export const templateRenderCreateRequestBrandKitIdMin = 1;
 
 export const templateRenderCreateRequestPosterAtMin = 0;
 
@@ -20,8 +23,8 @@ export const templateRenderCreateRequestPosterAtMin = 0;
 export const TemplateRenderCreateRequest = zod.strictObject({
   "values": zod.record(zod.string(), zod.unknown()).default(templateRenderCreateRequestValuesDefault),
   "media": zod.record(zod.string(), TemplateMediaValue).default(templateRenderCreateRequestMediaDefault),
-  "preset": zod.string().min(1).optional(),
-  "brandKitId": zod.string().min(1).optional(),
+  "preset": zod.string().min(templateRenderCreateRequestPresetMin).optional(),
+  "brandKitId": zod.string().min(templateRenderCreateRequestBrandKitIdMin).optional(),
   "posterAt": zod.number().min(templateRenderCreateRequestPosterAtMin).optional().describe('Seconds into the render for the poster still; default 1.')
 });
 

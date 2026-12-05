@@ -9,13 +9,15 @@
  */
 import * as zod from 'zod';
 
+export const editorialListEvidenceParamsLimitMin = 1;
 export const editorialListEvidenceParamsLimitMax = 100;
 
+export const editorialListEvidenceParamsCursorMin = 1;
 
 
 export const EditorialListEvidenceParams = zod.strictObject({
-  "limit": zod.int().min(1).max(editorialListEvidenceParamsLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "limit": zod.int().min(editorialListEvidenceParamsLimitMin).max(editorialListEvidenceParamsLimitMax).optional(),
+  "cursor": zod.string().min(editorialListEvidenceParamsCursorMin).optional()
 })
 
 export type EditorialListEvidenceParams = zod.input<typeof EditorialListEvidenceParams>;

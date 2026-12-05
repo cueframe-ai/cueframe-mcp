@@ -9,10 +9,11 @@
  */
 import * as zod from 'zod';
 
+export const getMediaDownloadUrlParamsProjectIdMin = 1;
 
 
 export const GetMediaDownloadUrlParams = zod.strictObject({
-  "projectId": zod.string().min(1).optional()
+  "projectId": zod.string().min(getMediaDownloadUrlParamsProjectIdMin).optional()
 })
 
 export type GetMediaDownloadUrlParams = zod.input<typeof GetMediaDownloadUrlParams>;

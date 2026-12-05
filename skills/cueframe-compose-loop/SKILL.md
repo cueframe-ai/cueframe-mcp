@@ -1,6 +1,7 @@
 ---
 name: cueframe-compose-loop
-description: "Use when previewing, reviewing or revising a CueFrame composition, including a scoped correction, reference comparison or final-delivery check. Also use when an agent should drive CueFrame to a high-quality clip itself: author, look at rendered frames, score with the judge, fix the weakest thing and repeat, over the primitives in the `cueframe-cli` skill. Triggers on \"turn this source into a polished 9:16 clip\" or \"compose and self-correct until it scores well\"."
+description: >-
+  Use when previewing, reviewing or revising a CueFrame composition: a small fix, a comparison with a reference, a final delivery check, or improving a clip by looking at rendered frames and fixing the weakest part. Triggers on "change the title color", "preview this change", "polish this until it looks right".
 ---
 
 # CueFrame preview and revision
@@ -23,7 +24,7 @@ Fix the highest-impact cause you can explain. A layout failure may need a grid c
 
 A timing change can affect more than the edited clip: backing plates, screen masks, linked controls, captions, sound and neighboring handoffs. Inspect the changed window with its entrance/exit context. If the ending must be preserved, verify the complete final scene through its last frame, not just an unchanged logo object. Check saved values as well as actual output. Review verdicts cover only the inspected windows and identified composition/source versions. Retain unaffected review results; recheck affected windows when their source or version changes.
 
-Return a failed saved comparison to the same author, or an explicit successor with the goal, amendment, saved state and evidence intact. Saving source changes alone leaves review unfinished. Do not report a repair complete until its saved output has been reinspected; see [handoff and review continuity](../cueframe-reference-video/references/measurement-and-comparison.md#handoff-and-review-continuity).
+A failed saved comparison is best returned to the same author, or to an explicit successor who receives the goal, amendment, saved state and evidence intact. Saving source changes alone leaves review unfinished. Do not report a repair complete until its saved output has been reinspected; see [handoff and review continuity](../cueframe-reference-video/references/measurement-and-comparison.md#handoff-and-review-continuity).
 
 `score_composition` can supply broader editorial, spatial, brand and caption critique when useful and within budget. Its fixed caption criterion can penalize intentionally uncaptioned work; do not add captions solely to improve a score. These instructions do not change judge behavior. A failed brief requirement remains a failure regardless of a numerical score.
 

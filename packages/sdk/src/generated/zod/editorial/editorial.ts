@@ -46,16 +46,19 @@ export const EditorialUpdateBriefBody = EditorialBriefUpdateRequest
  * List a project's editorial briefs, up to 20 per page with a cursor; projectId is required. Call it to find a brief to reuse or update before starting an editorial run.
  * @summary List shared briefs for a project
  */
+export const editorialListBriefsQueryProjectIdMin = 1;
 
+export const editorialListBriefsQueryLimitMin = 1;
 export const editorialListBriefsQueryLimitMax = 20;
 
+export const editorialListBriefsQueryCursorMin = 1;
 
 
 
 export const EditorialListBriefsQueryParams = zod.object({
-  "projectId": zod.string().min(1),
-  "limit": zod.int().min(1).max(editorialListBriefsQueryLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "projectId": zod.string().min(editorialListBriefsQueryProjectIdMin),
+  "limit": zod.int().min(editorialListBriefsQueryLimitMin).max(editorialListBriefsQueryLimitMax).optional(),
+  "cursor": zod.string().min(editorialListBriefsQueryCursorMin).optional()
 })
 
 /**
@@ -78,13 +81,15 @@ export const EditorialAdoptLegacyBriefBody = EditorialAdoptRequest
  * Get the constant-frame-rate representation of a project's video source: identity, revision, frame rate, and frame count. Call it before POST /v1/editorial/runs to build frame ranges; it is null when none is certified.
  * @summary Read the certified decode representation for a project source
  */
+export const editorialGetRunSourceQueryProjectIdMin = 1;
 
+export const editorialGetRunSourceQueryMediaIdMin = 1;
 
 
 
 export const EditorialGetRunSourceQueryParams = zod.object({
-  "projectId": zod.string().min(1),
-  "mediaId": zod.string().min(1)
+  "projectId": zod.string().min(editorialGetRunSourceQueryProjectIdMin),
+  "mediaId": zod.string().min(editorialGetRunSourceQueryMediaIdMin)
 })
 
 /**
@@ -97,16 +102,19 @@ export const EditorialCreateRunBody = EditorialRunCreateRequest
  * List a project's editorial runs, up to 20 per page with a cursor; projectId is required. Call it to find an active run to continue or to review earlier editing passes.
  * @summary List shared editorial runs for a project
  */
+export const editorialListRunsQueryProjectIdMin = 1;
 
+export const editorialListRunsQueryLimitMin = 1;
 export const editorialListRunsQueryLimitMax = 20;
 
+export const editorialListRunsQueryCursorMin = 1;
 
 
 
 export const EditorialListRunsQueryParams = zod.object({
-  "projectId": zod.string().min(1),
-  "limit": zod.int().min(1).max(editorialListRunsQueryLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "projectId": zod.string().min(editorialListRunsQueryProjectIdMin),
+  "limit": zod.int().min(editorialListRunsQueryLimitMin).max(editorialListRunsQueryLimitMax).optional(),
+  "cursor": zod.string().min(editorialListRunsQueryCursorMin).optional()
 })
 
 /**
@@ -125,14 +133,16 @@ export const EditorialListEvidenceParams = zod.object({
   "runId": zod.string()
 })
 
+export const editorialListEvidenceQueryLimitMin = 1;
 export const editorialListEvidenceQueryLimitMax = 100;
 
+export const editorialListEvidenceQueryCursorMin = 1;
 
 
 
 export const EditorialListEvidenceQueryParams = zod.object({
-  "limit": zod.int().min(1).max(editorialListEvidenceQueryLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "limit": zod.int().min(editorialListEvidenceQueryLimitMin).max(editorialListEvidenceQueryLimitMax).optional(),
+  "cursor": zod.string().min(editorialListEvidenceQueryCursorMin).optional()
 })
 
 /**
@@ -193,14 +203,16 @@ export const EditorialFindingsListParams = zod.object({
   "runId": zod.string()
 })
 
+export const editorialFindingsListQueryLimitMin = 1;
 export const editorialFindingsListQueryLimitMax = 100;
 
+export const editorialFindingsListQueryCursorMin = 1;
 
 
 
 export const EditorialFindingsListQueryParams = zod.object({
-  "limit": zod.int().min(1).max(editorialFindingsListQueryLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "limit": zod.int().min(editorialFindingsListQueryLimitMin).max(editorialFindingsListQueryLimitMax).optional(),
+  "cursor": zod.string().min(editorialFindingsListQueryCursorMin).optional()
 })
 
 /**
