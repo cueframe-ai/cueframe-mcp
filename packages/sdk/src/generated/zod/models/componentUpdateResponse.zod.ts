@@ -21,6 +21,7 @@ export const componentUpdateResponseEjectedFromMax = 200;
 
 export const componentUpdateResponseDurationInFramesExclusiveMin = 0;
 
+export const componentUpdateResponseSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
 export const componentUpdateResponseRepinnedPinsMin = 0;
 export const componentUpdateResponseRepinnedPinsMax = 9007199254740991;
 
@@ -63,6 +64,7 @@ export const ComponentUpdateResponse = zod.strictObject({
 })).optional().describe('Params that can follow the project brand kit. Each {param, brandToken} says: set `param` to `brandToken` (a `$brand:` ref, e.g. \'$brand:colors.accent\') to track the brand instead of a literal. See the list response\'s `brandTokens` for the full ref vocabulary. Omitted when nothing is brand-bound.'),
   "placement": ComponentPlacement.describe('How to author this entry as a ClipSource via apply_composition: the exact ClipSource `kind` + the id field to key it by. Built-ins place as {kind:\'overlay\'|\'effect\', primitiveId}; installed components place as {kind:\'component\', componentId}. A kind:\'scene\' primitive has no \'scene\' ClipSource — it is placed as {kind:\'overlay\', primitiveId}.'),
   "warnings": zod.array(zod.string()).optional().describe('Non-blocking save-time advisories — the create/update SUCCEEDED. Currently: a `fontFamily` string literal referencing a NON-vendored font (a bare CSS generic like \'serif\', or an unknown named family like \'Arial\') whose LIVE-lane pixels vary by render host — re-author with a vendored family or \'Georgia\'. Omitted when there is nothing to flag; only present on the create/update responses.'),
+  "sourceVersionId": zod.string().regex(componentUpdateResponseSourceVersionIdRegExp).describe('The exact immutable source pin of the updated component.'),
   "repinned": zod.strictObject({
   "compositionId": zod.string(),
   "pins": zod.int().min(componentUpdateResponseRepinnedPinsMin).max(componentUpdateResponseRepinnedPinsMax).describe('Placements in that composition moved from the previous version to this one, nested scene surfaces included.'),
