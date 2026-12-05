@@ -2,7 +2,8 @@
 // The publish loop skips a package whose version is already on npm. So a package whose content
 // changed without a version bump never ships, and nothing says so. This check packs each publishable
 // package exactly as `pnpm publish` would, fetches the published tarball of the same version (when one
-// exists) and compares the two file by file. Tar metadata is ignored and only paths and bytes count.
+// exists) and compares the two file by file. Tar metadata is ignored and only paths and bytes count, except
+// that package.json and declaration files are compared by content (see sameFile).
 // A difference fails the check: bump the package. Run it after `pnpm build`, since the tarballs ship dist/.
 // It needs network access to registry.npmjs.org and uses no npm credentials.
 import { execFileSync } from 'node:child_process';
@@ -10,6 +11,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, relative, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLISHED_PACKAGES = ['packages/api-contract', 'packages/sdk', 'packages/skills', 'packages/cli'];
@@ -41,8 +43,54 @@ const canonical = (value) =>
       ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]))
       : value;
 
+const DTS = /\.d\.[cm]?ts$/;
+
+// tsup bundles declarations with rollup-plugin-dts, which emits each module from one shared TypeScript
+// program in the order rollup happens to transform them. TypeScript prints a union, and an inferred object
+// type such as `z.enum([...])`'s `{ a: "a"; b: "b" }`, in the order it first created their literal types,
+// so the same sources build `dist/zod.d.ts` with those members in a different order run to run. Only these
+// two order-free constructs are sorted: a union's members, and a type literal made only of differently named
+// property signatures. Tuples, parameters, overloads, intersections, type arguments and every name, type
+// and comment still count. A file that does not parse cleanly is compared byte for byte.
+export function canonicalDeclarations(text) {
+  const source = ts.createSourceFile('x.d.ts', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  if (source.parseDiagnostics?.length) return null;
+  const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
+  const print = (node) => printer.printNode(ts.EmitHint.Unspecified, node, source);
+  const byText = (a, b) => (a.text < b.text ? -1 : a.text > b.text ? 1 : 0);
+  const sorted = (nodes, key) => nodes.map((node) => ({ node, text: key(node) })).sort(byText).map(({ node }) => node);
+  const propertyName = (member) =>
+    ts.isPropertySignature(member) && (ts.isIdentifier(member.name) || ts.isStringLiteral(member.name) || ts.isNumericLiteral(member.name))
+      ? member.name.text
+      : null;
+  const visit = (context) => (root) => {
+    const visitor = (node) => {
+      node = ts.visitEachChild(node, visitor, context);
+      if (ts.isUnionTypeNode(node)) return context.factory.updateUnionTypeNode(node, context.factory.createNodeArray(sorted(node.types, print)));
+      if (ts.isTypeLiteralNode(node)) {
+        const names = node.members.map(propertyName);
+        if (names.every((name) => name !== null) && new Set(names).size === names.length) {
+          return context.factory.updateTypeLiteralNode(node, context.factory.createNodeArray(sorted(node.members, propertyName)));
+        }
+      }
+      return node;
+    };
+    return ts.visitNode(root, visitor);
+  };
+  const result = ts.transform(source, [visit]);
+  try {
+    return printer.printFile(result.transformed[0]);
+  } finally {
+    result.dispose();
+  }
+}
+
 function sameFile(name, a, b) {
   if (a.equals(b)) return true;
+  if (DTS.test(name)) {
+    const left = canonicalDeclarations(a.toString('utf8'));
+    return left !== null && left === canonicalDeclarations(b.toString('utf8'));
+  }
   if (name !== 'package.json') return false;
   try {
     return JSON.stringify(canonical(JSON.parse(a.toString('utf8')))) === JSON.stringify(canonical(JSON.parse(b.toString('utf8'))));

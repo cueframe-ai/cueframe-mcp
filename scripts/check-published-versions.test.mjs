@@ -25,6 +25,34 @@ test('package.json is compared by content: key order alone is no difference, a v
   assert.deepEqual(differingFiles(tree({ 'package.json': '["a","b"]' }), tree({ 'package.json': '["b","a"]' })), ['package.json'], 'array order still counts');
 });
 
+// tsup emits the same sources' declarations with union members and inferred `z.enum` object members in a
+// different order run to run (@cueframe/sdk@0.21.2 dist/zod.d.ts); that order carries no meaning.
+test('a declaration file is compared by content: union and property order alone is no difference', () => {
+  const published = '/** Easing. */\nexport declare const Ease: z.ZodEnum<{\n    linear: "linear";\n    ease: "ease";\n    "ease-in": "ease-in";\n}>;\nexport type Kind = "video" | "audio" | null;\n';
+  const local = '/** Easing. */\nexport declare const Ease: z.ZodEnum<{\n    ease: "ease";\n    "ease-in": "ease-in";\n    linear: "linear";\n}>;\nexport type Kind = null | "audio" | "video";\n';
+  assert.deepEqual(differingFiles(tree({ 'dist/zod.d.ts': local }), tree({ 'dist/zod.d.ts': published })), []);
+});
+
+test('a declaration file still differs on any change of name, type, comment or meaningful order', () => {
+  const differs = (local, published) => differingFiles(tree({ 'dist/a.d.ts': local }), tree({ 'dist/a.d.ts': published })).length === 1;
+  const changes = [
+    ['type K = { a: "a"; b: "b" };', 'type K = { a: "a"; c: "c" };'], // renamed member
+    ['type K = { a: "a"; b: "b" };', 'type K = { a: "a"; b: "B" };'], // changed member type
+    ['type K = { a: "a"; b: "b" };', 'type K = { a: "a"; b?: "b" };'], // optionality
+    ['type K = { a: "a"; b: "b" };', 'type K = { a: "a"; b: "b"; c: "c" };'], // added member
+    ['type K = "a" | "b";', 'type K = "a" | "b" | "c";'], // added union member
+    ['/** One. */\ntype K = "a";', '/** Two. */\ntype K = "a";'], // changed doc comment
+    ['type T = [string, number];', 'type T = [number, string];'], // tuple order
+    ['declare function f(a: string, b: number): void;', 'declare function f(a: number, b: string): void;'], // parameter order
+    ['type O = { f(a: string): 1; f(a: number): 2 };', 'type O = { f(a: number): 2; f(a: string): 1 };'], // overload order
+    ['type I = A & B;', 'type I = B & A;'], // intersection order
+    ['type M = Map<string, number>;', 'type M = Map<number, string>;'], // type argument order
+    ['declare enum E { A, B }', 'declare enum E { B, A }'], // enum member order changes values
+    ['type K = "a" | ;', 'type K = | "a";'], // does not parse: compared byte for byte
+  ];
+  for (const [local, published] of changes) assert.equal(differs(local, published), true, `${local} vs ${published}`);
+});
+
 test('an empty file added locally still counts', () => {
   assert.deepEqual(differingFiles(tree({ 'empty.txt': '' }), tree({})), ['empty.txt']);
 });
