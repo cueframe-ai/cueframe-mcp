@@ -9,13 +9,14 @@
  */
 import * as zod from 'zod';
 
+export const mediaGenerateRequestPromptMin = 1;
 export const mediaGenerateRequestPromptMax = 10000;
 
 
 
 export const MediaGenerateRequest = zod.strictObject({
   "generator": zod.enum(['text-to-video', 'text-to-image', 'image-to-video', 'text-to-music', 'text-to-speech', 'text-to-sfx', 'auto']),
-  "prompt": zod.string().min(1).max(mediaGenerateRequestPromptMax),
+  "prompt": zod.string().min(mediaGenerateRequestPromptMin).max(mediaGenerateRequestPromptMax),
   "style": zod.record(zod.string(), zod.unknown()).optional().describe('Free-form generation parameters, read per generator. All generators honor `aspect` (string) + `durationSec` (number) where applicable. text-to-speech honors `voice` (string; default voice when omitted), `speed` (number 0.7-1.2), `stability` (number 0-1), and `styleExaggeration` (number 0-1 → the endpoint\'s style exaggeration). Provider and model selection are server-owned and cannot be overridden.'),
   "refs": zod.strictObject({
   "firstFrameMediaId": zod.string().optional(),

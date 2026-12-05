@@ -9,14 +9,17 @@
  */
 import * as zod from 'zod';
 
+export const templatePackageImportRequestUploadIdMin = 1;
 export const templatePackageImportRequestUploadIdMax = 256;
 
+export const templatePackageImportRequestIdempotencyKeyMin = 1;
 export const templatePackageImportRequestIdempotencyKeyMax = 128;
 
 export const templatePackageImportRequestDestinationSlugMax = 80;
 
 
 export const templatePackageImportRequestDestinationSlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const templatePackageImportRequestDestinationNameMin = 1;
 export const templatePackageImportRequestDestinationNameMax = 120;
 
 export const templatePackageImportRequestExpectedVersionExclusiveMin = 0;
@@ -26,10 +29,10 @@ export const templatePackageImportRequestExpectedDocumentSha256RegExp = new RegE
 
 
 export const TemplatePackageImportRequest = zod.strictObject({
-  "uploadId": zod.string().min(1).max(templatePackageImportRequestUploadIdMax),
-  "idempotencyKey": zod.string().min(1).max(templatePackageImportRequestIdempotencyKeyMax),
+  "uploadId": zod.string().min(templatePackageImportRequestUploadIdMin).max(templatePackageImportRequestUploadIdMax),
+  "idempotencyKey": zod.string().min(templatePackageImportRequestIdempotencyKeyMin).max(templatePackageImportRequestIdempotencyKeyMax),
   "destinationSlug": zod.string().max(templatePackageImportRequestDestinationSlugMax).regex(templatePackageImportRequestDestinationSlugRegExp).optional(),
-  "destinationName": zod.string().min(1).max(templatePackageImportRequestDestinationNameMax).optional(),
+  "destinationName": zod.string().min(templatePackageImportRequestDestinationNameMin).max(templatePackageImportRequestDestinationNameMax).optional(),
   "expectedVersion": zod.int().gt(templatePackageImportRequestExpectedVersionExclusiveMin).max(templatePackageImportRequestExpectedVersionMax).optional(),
   "expectedDocumentSha256": zod.string().regex(templatePackageImportRequestExpectedDocumentSha256RegExp).optional()
 });

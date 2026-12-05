@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const traceScoresRequestScoresItemNameMin = 1;
 export const traceScoresRequestScoresItemNameMax = 64;
 
 
@@ -18,16 +19,17 @@ export const traceScoresRequestScoresItemValueMax = 1;
 
 export const traceScoresRequestScoresItemCommentMax = 500;
 
+export const traceScoresRequestScoresMin = 1;
 export const traceScoresRequestScoresMax = 10;
 
 
 
 export const TraceScoresRequest = zod.strictObject({
   "scores": zod.array(zod.strictObject({
-  "name": zod.string().min(1).max(traceScoresRequestScoresItemNameMax).regex(traceScoresRequestScoresItemNameRegExp),
+  "name": zod.string().min(traceScoresRequestScoresItemNameMin).max(traceScoresRequestScoresItemNameMax).regex(traceScoresRequestScoresItemNameRegExp),
   "value": zod.number().min(traceScoresRequestScoresItemValueMin).max(traceScoresRequestScoresItemValueMax),
   "comment": zod.string().max(traceScoresRequestScoresItemCommentMax).optional()
-})).min(1).max(traceScoresRequestScoresMax)
+})).min(traceScoresRequestScoresMin).max(traceScoresRequestScoresMax)
 }).describe('POST /traces/:traceId/scores body.');
 
 export type TraceScoresRequest = zod.input<typeof TraceScoresRequest>;

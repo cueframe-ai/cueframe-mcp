@@ -9,14 +9,16 @@
  */
 import * as zod from 'zod';
 
+export const getMediaContextParamsLimitMin = 1;
 export const getMediaContextParamsLimitMax = 100;
 
+export const getMediaContextParamsProjectIdMin = 1;
 
 
 export const GetMediaContextParams = zod.strictObject({
-  "limit": zod.int().min(1).max(getMediaContextParamsLimitMax).optional(),
+  "limit": zod.int().min(getMediaContextParamsLimitMin).max(getMediaContextParamsLimitMax).optional(),
   "after": zod.string().optional(),
-  "projectId": zod.string().min(1).optional()
+  "projectId": zod.string().min(getMediaContextParamsProjectIdMin).optional()
 })
 
 export type GetMediaContextParams = zod.input<typeof GetMediaContextParams>;

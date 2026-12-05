@@ -10,38 +10,46 @@
 import * as zod from 'zod';
 import { ComponentParameterValue } from './componentParameterValue.zod';
 
+export const componentExecutionRefOneComponentIdMin = 1;
 export const componentExecutionRefOneComponentIdMax = 256;
 
 export const componentExecutionRefOneSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentExecutionRefOneSeedMin = 1;
 
+export const componentExecutionRefOneAssetsMinOne = 1;
 
+export const componentExecutionRefOneMediaBindingsItemMin = 1;
 export const componentExecutionRefOneMediaBindingsItemMax = 128;
 
+export const componentExecutionRefTwoComponentIdMin = 1;
 export const componentExecutionRefTwoComponentIdMax = 256;
 
 export const componentExecutionRefTwoSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentExecutionRefTwoSeedMin = 1;
 
+export const componentExecutionRefTwoAssetsMinOne = 1;
 
+export const componentExecutionRefTwoMediaBindingsItemMin = 1;
 export const componentExecutionRefTwoMediaBindingsItemMax = 128;
 
 
 
 export const ComponentExecutionRef = zod.union([zod.strictObject({
   "version": zod.literal(3),
-  "componentId": zod.string().min(1).max(componentExecutionRefOneComponentIdMax),
+  "componentId": zod.string().min(componentExecutionRefOneComponentIdMin).max(componentExecutionRefOneComponentIdMax),
   "sourceVersionId": zod.string().regex(componentExecutionRefOneSourceVersionIdRegExp),
   "params": zod.record(zod.string(), ComponentParameterValue),
-  "seed": zod.string().min(1),
-  "assets": zod.record(zod.string(), zod.string().min(1)).optional(),
-  "mediaBindings": zod.record(zod.string(), zod.array(zod.string().min(1).max(componentExecutionRefOneMediaBindingsItemMax))).optional()
+  "seed": zod.string().min(componentExecutionRefOneSeedMin),
+  "assets": zod.record(zod.string(), zod.string().min(componentExecutionRefOneAssetsMinOne)).optional(),
+  "mediaBindings": zod.record(zod.string(), zod.array(zod.string().min(componentExecutionRefOneMediaBindingsItemMin).max(componentExecutionRefOneMediaBindingsItemMax))).optional()
 }),zod.strictObject({
   "version": zod.literal(4),
-  "componentId": zod.string().min(1).max(componentExecutionRefTwoComponentIdMax),
+  "componentId": zod.string().min(componentExecutionRefTwoComponentIdMin).max(componentExecutionRefTwoComponentIdMax),
   "sourceVersionId": zod.string().regex(componentExecutionRefTwoSourceVersionIdRegExp),
   "params": zod.record(zod.string(), ComponentParameterValue),
-  "seed": zod.string().min(1),
-  "assets": zod.record(zod.string(), zod.string().min(1)).optional(),
-  "mediaBindings": zod.record(zod.string(), zod.array(zod.string().min(1).max(componentExecutionRefTwoMediaBindingsItemMax))).optional()
+  "seed": zod.string().min(componentExecutionRefTwoSeedMin),
+  "assets": zod.record(zod.string(), zod.string().min(componentExecutionRefTwoAssetsMinOne)).optional(),
+  "mediaBindings": zod.record(zod.string(), zod.array(zod.string().min(componentExecutionRefTwoMediaBindingsItemMin).max(componentExecutionRefTwoMediaBindingsItemMax))).optional()
 })]);
 
 export type ComponentExecutionRef = zod.input<typeof ComponentExecutionRef>;

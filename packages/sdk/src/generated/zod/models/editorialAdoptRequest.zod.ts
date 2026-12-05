@@ -9,12 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const editorialAdoptRequestCommandIdMin = 1;
 export const editorialAdoptRequestCommandIdMax = 128;
 
 
 
 export const EditorialAdoptRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialAdoptRequestCommandIdMax)
+  "commandId": zod.string().min(editorialAdoptRequestCommandIdMin).max(editorialAdoptRequestCommandIdMax)
 });
 
 export type EditorialAdoptRequest = zod.input<typeof EditorialAdoptRequest>;

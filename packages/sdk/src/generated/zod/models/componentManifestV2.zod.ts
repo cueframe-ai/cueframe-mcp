@@ -9,7 +9,9 @@
  */
 import * as zod from 'zod';
 
+export const componentManifestV2AssetsMimeTypesItemMin = 1;
 
+export const componentManifestV2AssetsMimeTypesMin = 1;
 
 export const componentManifestV2AssetsMediaDemandThreeMaxProjectedWidthRatioExclusiveMin = 0;
 export const componentManifestV2AssetsMediaDemandThreeMaxProjectedWidthRatioMax = 64;
@@ -32,7 +34,7 @@ export const ComponentManifestV2 = zod.strictObject({
   "assets": zod.record(zod.string(), zod.strictObject({
   "kind": zod.enum(['image', 'video', 'audio', 'data', 'visual']),
   "required": zod.boolean(),
-  "mimeTypes": zod.array(zod.string().min(1)).min(1).optional(),
+  "mimeTypes": zod.array(zod.string().min(componentManifestV2AssetsMimeTypesItemMin)).min(componentManifestV2AssetsMimeTypesMin).optional(),
   "mediaDemand": zod.union([zod.strictObject({
   "mode": zod.literal("original")
 }),zod.strictObject({

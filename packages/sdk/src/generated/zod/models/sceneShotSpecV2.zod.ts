@@ -29,6 +29,7 @@ export const sceneShotSpecV2EnvironmentOneShadowOpacityDefault = 0.5;
 export const sceneShotSpecV2EnvironmentOneShadowOpacityMin = 0;
 export const sceneShotSpecV2EnvironmentOneShadowOpacityMax = 1;
 
+export const sceneShotSpecV2EnvironmentThreeAssetSlotMin = 1;
 export const sceneShotSpecV2EnvironmentThreeAssetSlotMax = 64;
 
 
@@ -65,6 +66,9 @@ export const sceneShotSpecV2BackdropFourStopsMin = 2;
 export const sceneShotSpecV2BackdropFourStopsMax = 8;
 
 export const sceneShotSpecV2BackdropDefault = { "kind": "transparent" as const };
+export const sceneShotSpecV2LayersMin = 1;
+
+export const sceneShotSpecV2AnimationItemTargetTwoLayerIdMin = 1;
 export const sceneShotSpecV2AnimationItemTargetTwoLayerIdMax = 64;
 
 
@@ -84,6 +88,7 @@ export const sceneShotSpecV2AnimationItemKeyframesItemEasingThreeX2Max = 1;
 export const sceneShotSpecV2AnimationItemKeyframesItemEasingThreeY2Min = -4;
 export const sceneShotSpecV2AnimationItemKeyframesItemEasingThreeY2Max = 5;
 
+export const sceneShotSpecV2AnimationItemKeyframesMin = 1;
 export const sceneShotSpecV2AnimationItemKeyframesMax = 256;
 
 export const sceneShotSpecV2AnimationDefault = [];
@@ -122,6 +127,7 @@ export const sceneShotSpecV2PostBloomOneRadiusMax = 1;
 
 export const sceneShotSpecV2PostBloomDefault = null;
 export const sceneShotSpecV2PostDefault = { "grain": 0 as const, "vignette": 0 as const, "focus": null, "bloom": null };
+export const sceneShotSpecV2ConstraintsItemObjectsItemMin = 1;
 export const sceneShotSpecV2ConstraintsItemObjectsItemMax = 64;
 
 
@@ -158,7 +164,7 @@ zod.number()]).optional(),
   "kind": zod.literal("photographic-studio-v1")
 }),zod.strictObject({
   "kind": zod.literal("owned-hdr-v1"),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2EnvironmentThreeAssetSlotMax).regex(sceneShotSpecV2EnvironmentThreeAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
+  "assetSlot": zod.string().min(sceneShotSpecV2EnvironmentThreeAssetSlotMin).max(sceneShotSpecV2EnvironmentThreeAssetSlotMax).regex(sceneShotSpecV2EnvironmentThreeAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
   "intensity": zod.number().min(sceneShotSpecV2EnvironmentThreeIntensityMin).max(sceneShotSpecV2EnvironmentThreeIntensityMax).default(sceneShotSpecV2EnvironmentThreeIntensityDefault),
   "rotation": zod.number().min(sceneShotSpecV2EnvironmentThreeRotationMin).max(sceneShotSpecV2EnvironmentThreeRotationMax).default(sceneShotSpecV2EnvironmentThreeRotationDefault)
 })]).default(sceneShotSpecV2EnvironmentDefault),
@@ -183,13 +189,13 @@ zod.number().min(sceneShotSpecV2BackdropFourAt1ItemMin).max(sceneShotSpecV2Backd
   "color": zod.union([zod.string().regex(sceneShotSpecV2BackdropFourStopsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])])
 })).min(sceneShotSpecV2BackdropFourStopsMin).max(sceneShotSpecV2BackdropFourStopsMax)
 })]).default(sceneShotSpecV2BackdropDefault),
-  "layers": zod.array(SceneShotSpecV2Schema0).min(1),
+  "layers": zod.array(SceneShotSpecV2Schema0).min(sceneShotSpecV2LayersMin),
   "animation": zod.array(zod.strictObject({
   "target": zod.union([zod.strictObject({
   "kind": zod.literal("camera")
 }),zod.strictObject({
   "kind": zod.literal("layer"),
-  "layerId": zod.string().min(1).max(sceneShotSpecV2AnimationItemTargetTwoLayerIdMax).regex(sceneShotSpecV2AnimationItemTargetTwoLayerIdRegExp)
+  "layerId": zod.string().min(sceneShotSpecV2AnimationItemTargetTwoLayerIdMin).max(sceneShotSpecV2AnimationItemTargetTwoLayerIdMax).regex(sceneShotSpecV2AnimationItemTargetTwoLayerIdRegExp)
 }),zod.strictObject({
   "kind": zod.literal("environment")
 }),zod.strictObject({
@@ -212,7 +218,7 @@ zod.number().min(sceneShotSpecV2BackdropFourAt1ItemMin).max(sceneShotSpecV2Backd
   "x2": zod.number().min(sceneShotSpecV2AnimationItemKeyframesItemEasingThreeX2Min).max(sceneShotSpecV2AnimationItemKeyframesItemEasingThreeX2Max),
   "y2": zod.number().min(sceneShotSpecV2AnimationItemKeyframesItemEasingThreeY2Min).max(sceneShotSpecV2AnimationItemKeyframesItemEasingThreeY2Max)
 })]).optional()
-})).min(1).max(sceneShotSpecV2AnimationItemKeyframesMax)
+})).min(sceneShotSpecV2AnimationItemKeyframesMin).max(sceneShotSpecV2AnimationItemKeyframesMax)
 })).default(sceneShotSpecV2AnimationDefault),
   "post": zod.strictObject({
   "grain": zod.number().min(sceneShotSpecV2PostGrainMin).max(sceneShotSpecV2PostGrainMax).default(sceneShotSpecV2PostGrainDefault),
@@ -232,7 +238,7 @@ zod.number().min(sceneShotSpecV2BackdropFourAt1ItemMin).max(sceneShotSpecV2Backd
 }).default(sceneShotSpecV2PostDefault),
   "constraints": zod.array(zod.strictObject({
   "kind": zod.literal("minSeparation"),
-  "objects": zod.array(zod.string().min(1).max(sceneShotSpecV2ConstraintsItemObjectsItemMax).regex(sceneShotSpecV2ConstraintsItemObjectsItemRegExp)).min(sceneShotSpecV2ConstraintsItemObjectsMin),
+  "objects": zod.array(zod.string().min(sceneShotSpecV2ConstraintsItemObjectsItemMin).max(sceneShotSpecV2ConstraintsItemObjectsItemMax).regex(sceneShotSpecV2ConstraintsItemObjectsItemRegExp)).min(sceneShotSpecV2ConstraintsItemObjectsMin),
   "gap": zod.number().gt(sceneShotSpecV2ConstraintsItemGapExclusiveMin)
 })).default(sceneShotSpecV2ConstraintsDefault)
 }).describe('A version-2 scene shot: a self-contained 3D world-object shot that scene.add / scene.update materializes into an ordinary component clip. The shot owns its layers, camera, lighting, backdrop and normalized local animation; the composition owns start, duration, ordering, cuts and transitions. World coordinates are REFERENCE PIXELS: origin at frame centre, +X right, +Y up, +Z toward the viewer. World rotations, camera fov and laptop openAngle are radians. referenceSize must have the SAME aspect ratio as the composition format; mismatch fails instead of cropping. At equal aspect ratio the shot scales uniformly by outputWidth/referenceWidth. A segment\'s easing belongs to the keyframe it ARRIVES at; the first keyframe has no easing. Authoring limits: 32 layers, 4 devices, 16 distinct image slots, 256 keyframes per channel, 2048 keyframes per shot. Version 2 supports nested groups, procedural slab/page/phone/laptop objects and owned static GLB models with bounded embedded PNG/JPEG textures (static-glb-untextured-v1 or static-glb-textured-v1; model-level transforms and digest-scoped scalar material edits), screen- and world-space text, admitted image/component/video surfaces, fixed photographic, generated studio and owned RGBE 1024x512 environment data assets (up to 8 MiB encoded; intensity 0–100 and rotation ±2π radians), transparent/solid/linear/radial backdrops, constraints, focus, bounded display-linear-bloom-v1 before grain/vignette, measured single-camera half-float/MSAA4 physical transmission, and opaque stateless-fragment-display-linear-v1 mesh.shader fields. mesh.shader owns vec3 field(vec2 uv, vec3 localPosition), at most32 finite typed uniforms and4 owned PNG/JPEG image samplers, deterministic cfFrame/cfRate/cfTime/cfSeed/cfResolution inputs; source is parsed and locally compiled/drawn before first playback or exact frame. It requires non-instanced UV geometry and effective world opacity1. Raw HTML, arbitrary custom shader props or full GLSL, loops/recursion/macros/extensions/derivatives/scene sampling/feedback/depth writes, animated/compressed/skeletal GLB profiles, subnode editing, arbitrary external HDR environments, skeletal animation and physics are refused with an exact field path.');

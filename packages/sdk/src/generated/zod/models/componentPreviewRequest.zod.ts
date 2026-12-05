@@ -9,7 +9,9 @@
  */
 import * as zod from 'zod';
 
+export const componentPreviewRequestComponentIdMin = 1;
 
+export const componentPreviewRequestAssetsMinOne = 1;
 
 export const componentPreviewRequestWidthExclusiveMin = 0;
 export const componentPreviewRequestWidthMax = 9007199254740991;
@@ -17,18 +19,19 @@ export const componentPreviewRequestWidthMax = 9007199254740991;
 export const componentPreviewRequestHeightExclusiveMin = 0;
 export const componentPreviewRequestHeightMax = 9007199254740991;
 
+export const componentPreviewRequestDurationInFramesMin = 1;
 export const componentPreviewRequestDurationInFramesMax = 3600;
 
 
 
 export const ComponentPreviewRequest = zod.strictObject({
-  "componentId": zod.string().min(1),
+  "componentId": zod.string().min(componentPreviewRequestComponentIdMin),
   "params": zod.record(zod.string(), zod.unknown()).optional(),
-  "assets": zod.record(zod.string(), zod.string().min(1)).optional().describe('Component asset-slot name to org mediaId. Every required manifest slot must be bound.'),
+  "assets": zod.record(zod.string(), zod.string().min(componentPreviewRequestAssetsMinOne)).optional().describe('Component asset-slot name to org mediaId. Every required manifest slot must be bound.'),
   "width": zod.int().gt(componentPreviewRequestWidthExclusiveMin).max(componentPreviewRequestWidthMax).optional().describe('Exact width of a supported composition format. Width and height must match one aspect ratio/resolution pair; omitted values use the project format.'),
   "height": zod.int().gt(componentPreviewRequestHeightExclusiveMin).max(componentPreviewRequestHeightMax).optional().describe('Exact height paired with width for a supported composition format.'),
   "fps": zod.union([zod.literal(24),zod.literal(25),zod.literal(30),zod.literal(60)]).optional().describe('Preview frame rate: 24, 25, 30, or 60. When omitted, uses the project\'s format.'),
-  "durationInFrames": zod.int().min(1).max(componentPreviewRequestDurationInFramesMax).optional().describe('Preview frame count. When omitted, uses the component\'s declared duration; required if the component has none.')
+  "durationInFrames": zod.int().min(componentPreviewRequestDurationInFramesMin).max(componentPreviewRequestDurationInFramesMax).optional().describe('Preview frame count. When omitted, uses the component\'s declared duration; required if the component has none.')
 });
 
 export type ComponentPreviewRequest = zod.input<typeof ComponentPreviewRequest>;

@@ -1,6 +1,6 @@
 {
   "name": "@cueframe/sdk",
-  "version": "0.21.1",
+  "version": "0.21.2",
   "description": "TypeScript SDK for the CueFrame video editing and rendering API: media, compositions, captions and cloud render jobs.",
   "type": "module",
   "exports": {
@@ -28,8 +28,8 @@
   },
   "devDependencies": {
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "^5.0.3",
-    "tsup": "^8.3.5",
+    "vitest": "^5.1.2",
+    "tsup": "^9.0.0",
     "@typescript/native": "npm:typescript@^7.0.2"
   },
   "license": "Apache-2.0",

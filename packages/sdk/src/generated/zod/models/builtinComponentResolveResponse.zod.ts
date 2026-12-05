@@ -9,28 +9,38 @@
  */
 import * as zod from 'zod';
 
+export const builtinComponentResolveResponseCardOneIdentityScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardOneIdentityScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneIdentityScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneIdentityScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneIdentityScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneIdentityIdMin = 1;
 export const builtinComponentResolveResponseCardOneIdentityIdMax = 256;
 
 export const builtinComponentResolveResponseCardOneIdentityRevisionRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardOneNameMin = 1;
 export const builtinComponentResolveResponseCardOneNameMax = 256;
 
+export const builtinComponentResolveResponseCardOneCategoryMin = 1;
 export const builtinComponentResolveResponseCardOneCategoryMax = 256;
 
 export const builtinComponentResolveResponseCardOnePresentationRepresentativeTimeSecondsMin = 0;
 
+export const builtinComponentResolveResponseCardOneShowcasePresentationKeyMin = 1;
 
 export const builtinComponentResolveResponseCardOneShowcaseFixtureIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardOneShowcaseRendererIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardOneShowcaseVideoFileMin = 1;
 
 export const builtinComponentResolveResponseCardOneShowcaseVideoSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardOneShowcaseVideoByteLengthExclusiveMin = 0;
@@ -47,6 +57,7 @@ export const builtinComponentResolveResponseCardOneShowcaseVideoFpsExclusiveMin 
 export const builtinComponentResolveResponseCardOneShowcaseVideoDurationInFramesExclusiveMin = 0;
 export const builtinComponentResolveResponseCardOneShowcaseVideoDurationInFramesMax = 9007199254740991;
 
+export const builtinComponentResolveResponseCardOneShowcasePosterFileMin = 1;
 
 export const builtinComponentResolveResponseCardOneShowcasePosterSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardOneShowcasePosterByteLengthExclusiveMin = 0;
@@ -56,19 +67,26 @@ export const builtinComponentResolveResponseCardOneShowcasePosterFrameMin = 0;
 export const builtinComponentResolveResponseCardOneShowcasePosterFrameMax = 9007199254740991;
 
 export const builtinComponentResolveResponseCardOnePreviewIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardOneSourceScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardOneSourceScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardOneSourceScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardOneSourceScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneSourceScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardOneSourceScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneSourceScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardOneSourceScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneSourceScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardOneSourceScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardOneSourceComponentIdMin = 1;
 export const builtinComponentResolveResponseCardOneSourceComponentIdMax = 256;
 
 export const builtinComponentResolveResponseCardOneSourceSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemNameMin = 1;
 export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemNameMax = 128;
 
 export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMinMin = 0;
@@ -77,7 +95,9 @@ export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemTh
 export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMaxExclusiveMin = 0;
 export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMaxMax = 9007199254740991;
 
+export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsMin = 1;
 
+export const builtinComponentResolveResponseCardOneDeclarationCapabilitiesMin = 1;
 
 export const builtinComponentResolveResponseCardOneDeclarationTimingDefaultDurationFramesExclusiveMin = 0;
 export const builtinComponentResolveResponseCardOneDeclarationTimingDefaultDurationFramesMax = 9007199254740991;
@@ -88,28 +108,38 @@ export const builtinComponentResolveResponseCardOneDeclarationTimingMinDurationS
 
 export const builtinComponentResolveResponseCardOneDeclarationTimingMaxDurationSecExclusiveMin = 0;
 
+export const builtinComponentResolveResponseCardTwoIdentityScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardTwoIdentityScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoIdentityScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoIdentityScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoIdentityScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoIdentityIdMin = 1;
 export const builtinComponentResolveResponseCardTwoIdentityIdMax = 256;
 
 export const builtinComponentResolveResponseCardTwoIdentityRevisionRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardTwoNameMin = 1;
 export const builtinComponentResolveResponseCardTwoNameMax = 256;
 
+export const builtinComponentResolveResponseCardTwoCategoryMin = 1;
 export const builtinComponentResolveResponseCardTwoCategoryMax = 256;
 
 export const builtinComponentResolveResponseCardTwoPresentationRepresentativeTimeSecondsMin = 0;
 
+export const builtinComponentResolveResponseCardTwoShowcasePresentationKeyMin = 1;
 
 export const builtinComponentResolveResponseCardTwoShowcaseFixtureIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardTwoShowcaseRendererIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardTwoShowcaseVideoFileMin = 1;
 
 export const builtinComponentResolveResponseCardTwoShowcaseVideoSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardTwoShowcaseVideoByteLengthExclusiveMin = 0;
@@ -126,6 +156,7 @@ export const builtinComponentResolveResponseCardTwoShowcaseVideoFpsExclusiveMin 
 export const builtinComponentResolveResponseCardTwoShowcaseVideoDurationInFramesExclusiveMin = 0;
 export const builtinComponentResolveResponseCardTwoShowcaseVideoDurationInFramesMax = 9007199254740991;
 
+export const builtinComponentResolveResponseCardTwoShowcasePosterFileMin = 1;
 
 export const builtinComponentResolveResponseCardTwoShowcasePosterSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardTwoShowcasePosterByteLengthExclusiveMin = 0;
@@ -135,55 +166,77 @@ export const builtinComponentResolveResponseCardTwoShowcasePosterFrameMin = 0;
 export const builtinComponentResolveResponseCardTwoShowcasePosterFrameMax = 9007199254740991;
 
 export const builtinComponentResolveResponseCardTwoPreviewIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardTwoDefinitionScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardTwoDefinitionScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoDefinitionScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoDefinitionScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoDefinitionScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoDefinitionComponentIdMin = 1;
 export const builtinComponentResolveResponseCardTwoDefinitionComponentIdMax = 256;
 
 export const builtinComponentResolveResponseCardTwoDefinitionSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardTwoPresetVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentIdMin = 1;
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentIdMax = 256;
 
 export const builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreeIdentityScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardThreeIdentityScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeIdentityScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeIdentityScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeIdentityScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeIdentityIdMin = 1;
 export const builtinComponentResolveResponseCardThreeIdentityIdMax = 256;
 
 export const builtinComponentResolveResponseCardThreeIdentityRevisionRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreeNameMin = 1;
 export const builtinComponentResolveResponseCardThreeNameMax = 256;
 
+export const builtinComponentResolveResponseCardThreeCategoryMin = 1;
 export const builtinComponentResolveResponseCardThreeCategoryMax = 256;
 
 export const builtinComponentResolveResponseCardThreePresentationRepresentativeTimeSecondsMin = 0;
 
+export const builtinComponentResolveResponseCardThreeShowcasePresentationKeyMin = 1;
 
 export const builtinComponentResolveResponseCardThreeShowcaseFixtureIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardThreeShowcaseRendererIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreeShowcaseVideoFileMin = 1;
 
 export const builtinComponentResolveResponseCardThreeShowcaseVideoSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardThreeShowcaseVideoByteLengthExclusiveMin = 0;
@@ -200,6 +253,7 @@ export const builtinComponentResolveResponseCardThreeShowcaseVideoFpsExclusiveMi
 export const builtinComponentResolveResponseCardThreeShowcaseVideoDurationInFramesExclusiveMin = 0;
 export const builtinComponentResolveResponseCardThreeShowcaseVideoDurationInFramesMax = 9007199254740991;
 
+export const builtinComponentResolveResponseCardThreeShowcasePosterFileMin = 1;
 
 export const builtinComponentResolveResponseCardThreeShowcasePosterSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const builtinComponentResolveResponseCardThreeShowcasePosterByteLengthExclusiveMin = 0;
@@ -209,34 +263,48 @@ export const builtinComponentResolveResponseCardThreeShowcasePosterFrameMin = 0;
 export const builtinComponentResolveResponseCardThreeShowcasePosterFrameMax = 9007199254740991;
 
 export const builtinComponentResolveResponseCardThreePreviewIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreeDocumentScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardThreeDocumentScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeDocumentScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeDocumentScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeDocumentScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeDocumentDocumentIdMin = 1;
 export const builtinComponentResolveResponseCardThreeDocumentDocumentIdMax = 256;
 
 export const builtinComponentResolveResponseCardThreeDocumentDocumentSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreePlacementCountMin = 1;
 export const builtinComponentResolveResponseCardThreePlacementCountMax = 9007199254740991;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeOneCollectionMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeOneCollectionMax = 256;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoWorkspaceIdMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoWorkspaceIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeOrgIdMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeOrgIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeDeploymentIdMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeDeploymentIdMax = 256;
 
+export const builtinComponentResolveResponseCardThreeMemberSourcesItemComponentIdMin = 1;
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemComponentIdMax = 256;
 
 export const builtinComponentResolveResponseCardThreeMemberSourcesItemSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const builtinComponentResolveResponseCardThreeMemberSourcesMin = 1;
 
 export const builtinComponentResolveResponseDocumentSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 
@@ -246,33 +314,33 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "identity": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardOneIdentityScopeOneCollectionMin).max(builtinComponentResolveResponseCardOneIdentityScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardOneIdentityScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardOneIdentityScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardOneIdentityScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardOneIdentityScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardOneIdentityScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardOneIdentityScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardOneIdentityScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardOneIdentityScopeThreeDeploymentIdMax)
 })]),
-  "id": zod.string().min(1).max(builtinComponentResolveResponseCardOneIdentityIdMax),
+  "id": zod.string().min(builtinComponentResolveResponseCardOneIdentityIdMin).max(builtinComponentResolveResponseCardOneIdentityIdMax),
   "revision": zod.string().regex(builtinComponentResolveResponseCardOneIdentityRevisionRegExp)
 }),
-  "name": zod.string().min(1).max(builtinComponentResolveResponseCardOneNameMax),
+  "name": zod.string().min(builtinComponentResolveResponseCardOneNameMin).max(builtinComponentResolveResponseCardOneNameMax),
   "description": zod.string(),
-  "category": zod.string().min(1).max(builtinComponentResolveResponseCardOneCategoryMax),
+  "category": zod.string().min(builtinComponentResolveResponseCardOneCategoryMin).max(builtinComponentResolveResponseCardOneCategoryMax),
   "presentation": zod.strictObject({
   "version": zod.literal(1),
   "representativeTimeSeconds": zod.number().min(builtinComponentResolveResponseCardOnePresentationRepresentativeTimeSecondsMin)
 }).optional(),
   "showcase": zod.strictObject({
   "version": zod.literal(1),
-  "presentationKey": zod.string().min(1),
+  "presentationKey": zod.string().min(builtinComponentResolveResponseCardOneShowcasePresentationKeyMin),
   "fixtureIdentity": zod.string().regex(builtinComponentResolveResponseCardOneShowcaseFixtureIdentityRegExp),
   "rendererIdentity": zod.string().regex(builtinComponentResolveResponseCardOneShowcaseRendererIdentityRegExp),
   "video": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardOneShowcaseVideoFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardOneShowcaseVideoSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardOneShowcaseVideoByteLengthExclusiveMin).max(builtinComponentResolveResponseCardOneShowcaseVideoByteLengthMax),
   "width": zod.int().gt(builtinComponentResolveResponseCardOneShowcaseVideoWidthExclusiveMin).max(builtinComponentResolveResponseCardOneShowcaseVideoWidthMax),
@@ -281,7 +349,7 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "durationInFrames": zod.int().gt(builtinComponentResolveResponseCardOneShowcaseVideoDurationInFramesExclusiveMin).max(builtinComponentResolveResponseCardOneShowcaseVideoDurationInFramesMax)
 }),
   "poster": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardOneShowcasePosterFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardOneShowcasePosterSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardOneShowcasePosterByteLengthExclusiveMin).max(builtinComponentResolveResponseCardOneShowcasePosterByteLengthMax),
   "frame": zod.int().min(builtinComponentResolveResponseCardOneShowcasePosterFrameMin).max(builtinComponentResolveResponseCardOneShowcasePosterFrameMax)
@@ -295,17 +363,17 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "source": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardOneSourceScopeOneCollectionMin).max(builtinComponentResolveResponseCardOneSourceScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardOneSourceScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardOneSourceScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardOneSourceScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardOneSourceScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardOneSourceScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardOneSourceScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardOneSourceScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardOneSourceScopeThreeDeploymentIdMax)
 })]),
-  "componentId": zod.string().min(1).max(builtinComponentResolveResponseCardOneSourceComponentIdMax),
+  "componentId": zod.string().min(builtinComponentResolveResponseCardOneSourceComponentIdMin).max(builtinComponentResolveResponseCardOneSourceComponentIdMax),
   "sourceVersionId": zod.string().regex(builtinComponentResolveResponseCardOneSourceSourceVersionIdRegExp),
   "sourceVersion": zod.union([zod.literal(3),zod.literal(4)])
 }),
@@ -319,12 +387,12 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
 }),zod.strictObject({
   "kind": zod.literal("content-slots"),
   "slots": zod.array(zod.strictObject({
-  "name": zod.string().min(1).max(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemNameMax),
+  "name": zod.string().min(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemNameMin).max(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemNameMax),
   "min": zod.int().min(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMinMin).max(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMinMax),
   "max": zod.int().gt(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMaxExclusiveMin).max(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsItemMaxMax),
   "ownership": zod.enum(['reference', 'exclusive']),
   "sizing": zod.enum(['canvas', 'container'])
-})).min(1)
+})).min(builtinComponentResolveResponseCardOneDeclarationCapabilitiesItemThreeSlotsMin)
 }),zod.strictObject({
   "kind": zod.literal("clip-wrapper"),
   "ordering": zod.enum(['any', 'innermost']),
@@ -334,7 +402,7 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "scope": zod.literal("media-lanes"),
   "ordering": zod.enum(['any', 'innermost']),
   "acceptsWrappedTargets": zod.boolean()
-})])).min(1),
+})])).min(builtinComponentResolveResponseCardOneDeclarationCapabilitiesMin),
   "timing": zod.strictObject({
   "defaultDuration": zod.strictObject({
   "frames": zod.int().gt(builtinComponentResolveResponseCardOneDeclarationTimingDefaultDurationFramesExclusiveMin).max(builtinComponentResolveResponseCardOneDeclarationTimingDefaultDurationFramesMax),
@@ -349,33 +417,33 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "identity": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardTwoIdentityScopeOneCollectionMin).max(builtinComponentResolveResponseCardTwoIdentityScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoIdentityScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardTwoIdentityScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardTwoIdentityScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardTwoIdentityScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoIdentityScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardTwoIdentityScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardTwoIdentityScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardTwoIdentityScopeThreeDeploymentIdMax)
 })]),
-  "id": zod.string().min(1).max(builtinComponentResolveResponseCardTwoIdentityIdMax),
+  "id": zod.string().min(builtinComponentResolveResponseCardTwoIdentityIdMin).max(builtinComponentResolveResponseCardTwoIdentityIdMax),
   "revision": zod.string().regex(builtinComponentResolveResponseCardTwoIdentityRevisionRegExp)
 }),
-  "name": zod.string().min(1).max(builtinComponentResolveResponseCardTwoNameMax),
+  "name": zod.string().min(builtinComponentResolveResponseCardTwoNameMin).max(builtinComponentResolveResponseCardTwoNameMax),
   "description": zod.string(),
-  "category": zod.string().min(1).max(builtinComponentResolveResponseCardTwoCategoryMax),
+  "category": zod.string().min(builtinComponentResolveResponseCardTwoCategoryMin).max(builtinComponentResolveResponseCardTwoCategoryMax),
   "presentation": zod.strictObject({
   "version": zod.literal(1),
   "representativeTimeSeconds": zod.number().min(builtinComponentResolveResponseCardTwoPresentationRepresentativeTimeSecondsMin)
 }).optional(),
   "showcase": zod.strictObject({
   "version": zod.literal(1),
-  "presentationKey": zod.string().min(1),
+  "presentationKey": zod.string().min(builtinComponentResolveResponseCardTwoShowcasePresentationKeyMin),
   "fixtureIdentity": zod.string().regex(builtinComponentResolveResponseCardTwoShowcaseFixtureIdentityRegExp),
   "rendererIdentity": zod.string().regex(builtinComponentResolveResponseCardTwoShowcaseRendererIdentityRegExp),
   "video": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardTwoShowcaseVideoFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardTwoShowcaseVideoSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardTwoShowcaseVideoByteLengthExclusiveMin).max(builtinComponentResolveResponseCardTwoShowcaseVideoByteLengthMax),
   "width": zod.int().gt(builtinComponentResolveResponseCardTwoShowcaseVideoWidthExclusiveMin).max(builtinComponentResolveResponseCardTwoShowcaseVideoWidthMax),
@@ -384,7 +452,7 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "durationInFrames": zod.int().gt(builtinComponentResolveResponseCardTwoShowcaseVideoDurationInFramesExclusiveMin).max(builtinComponentResolveResponseCardTwoShowcaseVideoDurationInFramesMax)
 }),
   "poster": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardTwoShowcasePosterFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardTwoShowcasePosterSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardTwoShowcasePosterByteLengthExclusiveMin).max(builtinComponentResolveResponseCardTwoShowcasePosterByteLengthMax),
   "frame": zod.int().min(builtinComponentResolveResponseCardTwoShowcasePosterFrameMin).max(builtinComponentResolveResponseCardTwoShowcasePosterFrameMax)
@@ -398,17 +466,17 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "definition": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionScopeOneCollectionMin).max(builtinComponentResolveResponseCardTwoDefinitionScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardTwoDefinitionScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardTwoDefinitionScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardTwoDefinitionScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardTwoDefinitionScopeThreeDeploymentIdMax)
 })]),
-  "componentId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoDefinitionComponentIdMax),
+  "componentId": zod.string().min(builtinComponentResolveResponseCardTwoDefinitionComponentIdMin).max(builtinComponentResolveResponseCardTwoDefinitionComponentIdMax),
   "sourceVersionId": zod.string().regex(builtinComponentResolveResponseCardTwoDefinitionSourceVersionIdRegExp),
   "sourceVersion": zod.union([zod.literal(3),zod.literal(4)])
 }),
@@ -416,17 +484,17 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "historicalDocument": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeOneCollectionMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentScopeThreeDeploymentIdMax)
 })]),
-  "documentId": zod.string().min(1).max(builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentIdMax),
+  "documentId": zod.string().min(builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentIdMin).max(builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentIdMax),
   "documentSha256": zod.string().regex(builtinComponentResolveResponseCardTwoHistoricalDocumentDocumentSha256RegExp)
 }),
   "equivalence": zod.enum(['unproven', 'verified'])
@@ -434,33 +502,33 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "identity": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardThreeIdentityScopeOneCollectionMin).max(builtinComponentResolveResponseCardThreeIdentityScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeIdentityScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardThreeIdentityScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardThreeIdentityScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardThreeIdentityScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeIdentityScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardThreeIdentityScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardThreeIdentityScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardThreeIdentityScopeThreeDeploymentIdMax)
 })]),
-  "id": zod.string().min(1).max(builtinComponentResolveResponseCardThreeIdentityIdMax),
+  "id": zod.string().min(builtinComponentResolveResponseCardThreeIdentityIdMin).max(builtinComponentResolveResponseCardThreeIdentityIdMax),
   "revision": zod.string().regex(builtinComponentResolveResponseCardThreeIdentityRevisionRegExp)
 }),
-  "name": zod.string().min(1).max(builtinComponentResolveResponseCardThreeNameMax),
+  "name": zod.string().min(builtinComponentResolveResponseCardThreeNameMin).max(builtinComponentResolveResponseCardThreeNameMax),
   "description": zod.string(),
-  "category": zod.string().min(1).max(builtinComponentResolveResponseCardThreeCategoryMax),
+  "category": zod.string().min(builtinComponentResolveResponseCardThreeCategoryMin).max(builtinComponentResolveResponseCardThreeCategoryMax),
   "presentation": zod.strictObject({
   "version": zod.literal(1),
   "representativeTimeSeconds": zod.number().min(builtinComponentResolveResponseCardThreePresentationRepresentativeTimeSecondsMin)
 }).optional(),
   "showcase": zod.strictObject({
   "version": zod.literal(1),
-  "presentationKey": zod.string().min(1),
+  "presentationKey": zod.string().min(builtinComponentResolveResponseCardThreeShowcasePresentationKeyMin),
   "fixtureIdentity": zod.string().regex(builtinComponentResolveResponseCardThreeShowcaseFixtureIdentityRegExp),
   "rendererIdentity": zod.string().regex(builtinComponentResolveResponseCardThreeShowcaseRendererIdentityRegExp),
   "video": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardThreeShowcaseVideoFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardThreeShowcaseVideoSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardThreeShowcaseVideoByteLengthExclusiveMin).max(builtinComponentResolveResponseCardThreeShowcaseVideoByteLengthMax),
   "width": zod.int().gt(builtinComponentResolveResponseCardThreeShowcaseVideoWidthExclusiveMin).max(builtinComponentResolveResponseCardThreeShowcaseVideoWidthMax),
@@ -469,7 +537,7 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "durationInFrames": zod.int().gt(builtinComponentResolveResponseCardThreeShowcaseVideoDurationInFramesExclusiveMin).max(builtinComponentResolveResponseCardThreeShowcaseVideoDurationInFramesMax)
 }),
   "poster": zod.strictObject({
-  "file": zod.string().min(1),
+  "file": zod.string().min(builtinComponentResolveResponseCardThreeShowcasePosterFileMin),
   "sha256": zod.string().regex(builtinComponentResolveResponseCardThreeShowcasePosterSha256RegExp),
   "byteLength": zod.int().gt(builtinComponentResolveResponseCardThreeShowcasePosterByteLengthExclusiveMin).max(builtinComponentResolveResponseCardThreeShowcasePosterByteLengthMax),
   "frame": zod.int().min(builtinComponentResolveResponseCardThreeShowcasePosterFrameMin).max(builtinComponentResolveResponseCardThreeShowcasePosterFrameMax)
@@ -483,37 +551,37 @@ export const BuiltinComponentResolveResponse = zod.strictObject({
   "document": zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardThreeDocumentScopeOneCollectionMin).max(builtinComponentResolveResponseCardThreeDocumentScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeDocumentScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardThreeDocumentScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardThreeDocumentScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardThreeDocumentScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeDocumentScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardThreeDocumentScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardThreeDocumentScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardThreeDocumentScopeThreeDeploymentIdMax)
 })]),
-  "documentId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeDocumentDocumentIdMax),
+  "documentId": zod.string().min(builtinComponentResolveResponseCardThreeDocumentDocumentIdMin).max(builtinComponentResolveResponseCardThreeDocumentDocumentIdMax),
   "documentSha256": zod.string().regex(builtinComponentResolveResponseCardThreeDocumentDocumentSha256RegExp)
 }),
-  "placementCount": zod.int().min(1).max(builtinComponentResolveResponseCardThreePlacementCountMax),
+  "placementCount": zod.int().min(builtinComponentResolveResponseCardThreePlacementCountMin).max(builtinComponentResolveResponseCardThreePlacementCountMax),
   "memberSources": zod.array(zod.strictObject({
   "scope": zod.union([zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeOneCollectionMax)
+  "collection": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeOneCollectionMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeOneCollectionMax)
 }),zod.strictObject({
   "kind": zod.literal("org-local"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoOrgIdMax),
-  "workspaceId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoWorkspaceIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoOrgIdMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoOrgIdMax),
+  "workspaceId": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoWorkspaceIdMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeTwoWorkspaceIdMax)
 }),zod.strictObject({
   "kind": zod.literal("org-hosted"),
-  "orgId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeOrgIdMax),
-  "deploymentId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeDeploymentIdMax)
+  "orgId": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeOrgIdMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeOrgIdMax),
+  "deploymentId": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeDeploymentIdMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemScopeThreeDeploymentIdMax)
 })]),
-  "componentId": zod.string().min(1).max(builtinComponentResolveResponseCardThreeMemberSourcesItemComponentIdMax),
+  "componentId": zod.string().min(builtinComponentResolveResponseCardThreeMemberSourcesItemComponentIdMin).max(builtinComponentResolveResponseCardThreeMemberSourcesItemComponentIdMax),
   "sourceVersionId": zod.string().regex(builtinComponentResolveResponseCardThreeMemberSourcesItemSourceVersionIdRegExp),
   "sourceVersion": zod.union([zod.literal(3),zod.literal(4)])
-})).min(1),
+})).min(builtinComponentResolveResponseCardThreeMemberSourcesMin),
   "equivalence": zod.enum(['unproven', 'verified'])
 })]),
   "previewMedia": zod.union([zod.strictObject({

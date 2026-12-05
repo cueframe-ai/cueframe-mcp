@@ -9,7 +9,9 @@
  */
 import * as zod from 'zod';
 
+export const apiKeyCreateRequestNameMin = 1;
 
+export const apiKeyCreateRequestPermissionsMinOne = 1;
 
 export const apiKeyCreateRequestExpiresInExclusiveMin = 0;
 export const apiKeyCreateRequestExpiresInMax = 9007199254740991;
@@ -17,8 +19,8 @@ export const apiKeyCreateRequestExpiresInMax = 9007199254740991;
 
 
 export const ApiKeyCreateRequest = zod.strictObject({
-  "name": zod.string().min(1),
-  "permissions": zod.record(zod.string(), zod.array(zod.enum(['read', 'write'])).min(1)).describe('Resource → actions grant. Resources: media, sessions, projects, renders, webhooks, billing. Actions: read, write. Least-privilege — grant only what\'s needed (billing:write is required to start a checkout).'),
+  "name": zod.string().min(apiKeyCreateRequestNameMin),
+  "permissions": zod.record(zod.string(), zod.array(zod.enum(['read', 'write'])).min(apiKeyCreateRequestPermissionsMinOne)).describe('Resource → actions grant. Resources: media, sessions, projects, renders, webhooks, billing. Actions: read, write. Least-privilege — grant only what\'s needed (billing:write is required to start a checkout).'),
   "expiresIn": zod.int().gt(apiKeyCreateRequestExpiresInExclusiveMin).max(apiKeyCreateRequestExpiresInMax).optional().describe('Lifetime in seconds; omit for no expiry.')
 });
 

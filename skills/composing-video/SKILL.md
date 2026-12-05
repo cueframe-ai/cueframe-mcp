@@ -1,6 +1,7 @@
 ---
 name: composing-video
-description: "Use when choosing how to author or assemble a CueFrame video from footage, product actions, typography, diagrams, original motion or mixed media. For a supplied film use cueframe-reference-video; for a narrow existing edit use cueframe-compose-loop. Also use when an agent is asked to make any video with CueFrame: a product launch, announcement, promo, teaser, social clip, reel, short, explainer, animated explainer, concept video, product or dev-tool demo, walkthrough, or founder/talking-head piece. Triggers on \"make a video\", \"launch video\", \"promo\", \"teaser\", \"reel\", \"short\", \"explainer\", \"demo video\", \"talking-head\", or turning long-form footage into clips."
+description: >-
+  Use when making a new video with CueFrame from footage, product actions, type, diagrams, original motion or mixed media: a launch, promo, teaser, reel, explainer, demo or talking-head piece. To copy a supplied video use cueframe-reference-video; for a small change to an existing project use cueframe-compose-loop.
 ---
 
 # Composing video
@@ -25,7 +26,7 @@ For motion relationships read [motion design](references/motion-design.md). For 
 
 ## Keep the creative decisions inspectable
 
-For substantial new work, retain the intended outcome, useful reference/source IDs, timing landmarks, visual language and what must survive revision in the existing brief or project context. A concise description can be enough. Do not restart intake for an already clear request.
+For substantial new work, retain the intended outcome, useful reference/source IDs, timing landmarks, visual language and what must survive revision in the existing brief or project context. A concise description can be enough. An already clear request needs no new planning interview.
 
 Choose an early preview that resolves the largest uncertainty: the difficult handoff, a readable product action, a physical pose, an unfamiliar material, or a timed visual idea. Prove that behavior before decorating every beat. Keep real captures and factual claims tied to their sources; reconstructed UI and generated scenes are valid authored media when described honestly.
 

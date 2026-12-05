@@ -10,6 +10,7 @@
 import * as zod from 'zod';
 import { SceneShotSpecV2Schema1 } from './sceneShotSpecV2Schema1.zod';
 
+export const sceneShotSpecV2Schema0OneIdMin = 1;
 export const sceneShotSpecV2Schema0OneIdMax = 64;
 
 
@@ -21,8 +22,10 @@ export const sceneShotSpecV2Schema0OneOpacityDefault = 1;
 export const sceneShotSpecV2Schema0OneOpacityMin = 0;
 export const sceneShotSpecV2Schema0OneOpacityMax = 1;
 
+export const sceneShotSpecV2Schema0OneChildrenMin = 1;
 export const sceneShotSpecV2Schema0OneChildrenMax = 16;
 
+export const sceneShotSpecV2Schema0TwoIdMin = 1;
 export const sceneShotSpecV2Schema0TwoIdMax = 64;
 
 
@@ -40,6 +43,7 @@ export const sceneShotSpecV2Schema0TwoWidthMax = 4000;
 export const sceneShotSpecV2Schema0TwoOpenAngleMin = 0;
 export const sceneShotSpecV2Schema0TwoOpenAngleMax = 3.141592653589793;
 
+export const sceneShotSpecV2Schema0TwoMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0TwoMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0TwoMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -58,6 +62,7 @@ export const sceneShotSpecV2Schema0TwoMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0TwoMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0TwoMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0TwoMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0TwoMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0TwoMaterialsItemReflectivityMin = 0;
@@ -78,11 +83,13 @@ export const sceneShotSpecV2Schema0TwoMaterialsItemDispersionMin = 0;
 
 export const sceneShotSpecV2Schema0TwoMaterialsMax = 16;
 
+export const sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotMax = 64;
 
 
 export const sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_-]*$');
 export const sceneShotSpecV2Schema0TwoSurfacesTwoColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0TwoSurfacesThreeComponentComponentIdMin = 1;
 export const sceneShotSpecV2Schema0TwoSurfacesThreeComponentComponentIdMax = 256;
 
 export const sceneShotSpecV2Schema0TwoSurfacesThreeComponentSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
@@ -95,6 +102,7 @@ export const sceneShotSpecV2Schema0TwoSurfacesThreeLayoutWidthMax = 900719925474
 export const sceneShotSpecV2Schema0TwoSurfacesThreeLayoutHeightExclusiveMin = 0;
 export const sceneShotSpecV2Schema0TwoSurfacesThreeLayoutHeightMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0TwoSurfacesFourMediaIdMin = 1;
 export const sceneShotSpecV2Schema0TwoSurfacesFourMediaIdMax = 256;
 
 export const sceneShotSpecV2Schema0TwoSurfacesFourStartFrameDefault = 0;
@@ -104,6 +112,7 @@ export const sceneShotSpecV2Schema0TwoSurfacesFourStartFrameMax = 90071992547409
 export const sceneShotSpecV2Schema0TwoSurfacesFourEndFrameExclusiveMin = 0;
 export const sceneShotSpecV2Schema0TwoSurfacesFourEndFrameMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0ThreeIdMin = 1;
 export const sceneShotSpecV2Schema0ThreeIdMax = 64;
 
 
@@ -118,6 +127,7 @@ export const sceneShotSpecV2Schema0ThreeOpacityMax = 1;
 export const sceneShotSpecV2Schema0ThreeWidthMin = 80;
 export const sceneShotSpecV2Schema0ThreeWidthMax = 2000;
 
+export const sceneShotSpecV2Schema0ThreeMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0ThreeMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0ThreeMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -136,6 +146,7 @@ export const sceneShotSpecV2Schema0ThreeMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0ThreeMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0ThreeMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0ThreeMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0ThreeMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0ThreeMaterialsItemReflectivityMin = 0;
@@ -156,11 +167,13 @@ export const sceneShotSpecV2Schema0ThreeMaterialsItemDispersionMin = 0;
 
 export const sceneShotSpecV2Schema0ThreeMaterialsMax = 16;
 
+export const sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotMax = 64;
 
 
 export const sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_-]*$');
 export const sceneShotSpecV2Schema0ThreeSurfacesTwoColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0ThreeSurfacesThreeComponentComponentIdMin = 1;
 export const sceneShotSpecV2Schema0ThreeSurfacesThreeComponentComponentIdMax = 256;
 
 export const sceneShotSpecV2Schema0ThreeSurfacesThreeComponentSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
@@ -173,6 +186,7 @@ export const sceneShotSpecV2Schema0ThreeSurfacesThreeLayoutWidthMax = 9007199254
 export const sceneShotSpecV2Schema0ThreeSurfacesThreeLayoutHeightExclusiveMin = 0;
 export const sceneShotSpecV2Schema0ThreeSurfacesThreeLayoutHeightMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0ThreeSurfacesFourMediaIdMin = 1;
 export const sceneShotSpecV2Schema0ThreeSurfacesFourMediaIdMax = 256;
 
 export const sceneShotSpecV2Schema0ThreeSurfacesFourStartFrameDefault = 0;
@@ -182,6 +196,7 @@ export const sceneShotSpecV2Schema0ThreeSurfacesFourStartFrameMax = 900719925474
 export const sceneShotSpecV2Schema0ThreeSurfacesFourEndFrameExclusiveMin = 0;
 export const sceneShotSpecV2Schema0ThreeSurfacesFourEndFrameMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0FourIdMin = 1;
 export const sceneShotSpecV2Schema0FourIdMax = 64;
 
 
@@ -210,6 +225,7 @@ export const sceneShotSpecV2Schema0FourEdgeRadiusDefault = 15;
 export const sceneShotSpecV2Schema0FourEdgeRadiusMin = 0;
 
 export const sceneShotSpecV2Schema0FourFinishDefault = `satin`;
+export const sceneShotSpecV2Schema0FourMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0FourMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0FourMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -228,6 +244,7 @@ export const sceneShotSpecV2Schema0FourMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0FourMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0FourMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0FourMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0FourMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0FourMaterialsItemReflectivityMin = 0;
@@ -248,11 +265,13 @@ export const sceneShotSpecV2Schema0FourMaterialsItemDispersionMin = 0;
 
 export const sceneShotSpecV2Schema0FourMaterialsMax = 16;
 
+export const sceneShotSpecV2Schema0FourSurfacesOneAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0FourSurfacesOneAssetSlotMax = 64;
 
 
 export const sceneShotSpecV2Schema0FourSurfacesOneAssetSlotRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_-]*$');
 export const sceneShotSpecV2Schema0FourSurfacesTwoColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0FourSurfacesThreeComponentComponentIdMin = 1;
 export const sceneShotSpecV2Schema0FourSurfacesThreeComponentComponentIdMax = 256;
 
 export const sceneShotSpecV2Schema0FourSurfacesThreeComponentSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
@@ -265,6 +284,7 @@ export const sceneShotSpecV2Schema0FourSurfacesThreeLayoutWidthMax = 90071992547
 export const sceneShotSpecV2Schema0FourSurfacesThreeLayoutHeightExclusiveMin = 0;
 export const sceneShotSpecV2Schema0FourSurfacesThreeLayoutHeightMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0FourSurfacesFourMediaIdMin = 1;
 export const sceneShotSpecV2Schema0FourSurfacesFourMediaIdMax = 256;
 
 export const sceneShotSpecV2Schema0FourSurfacesFourStartFrameDefault = 0;
@@ -274,6 +294,7 @@ export const sceneShotSpecV2Schema0FourSurfacesFourStartFrameMax = 9007199254740
 export const sceneShotSpecV2Schema0FourSurfacesFourEndFrameExclusiveMin = 0;
 export const sceneShotSpecV2Schema0FourSurfacesFourEndFrameMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0FiveIdMin = 1;
 export const sceneShotSpecV2Schema0FiveIdMax = 64;
 
 
@@ -295,6 +316,7 @@ export const sceneShotSpecV2Schema0FiveFitDefault = `contain`;
 export const sceneShotSpecV2Schema0FiveTransparencyDefault = `straight`;
 export const sceneShotSpecV2Schema0FiveDepthWriteDefault = true;
 export const sceneShotSpecV2Schema0FiveBackfaceDefault = `hidden`;
+export const sceneShotSpecV2Schema0FiveMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0FiveMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0FiveMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -313,6 +335,7 @@ export const sceneShotSpecV2Schema0FiveMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0FiveMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0FiveMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0FiveMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0FiveMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0FiveMaterialsItemReflectivityMin = 0;
@@ -333,11 +356,13 @@ export const sceneShotSpecV2Schema0FiveMaterialsItemDispersionMin = 0;
 
 export const sceneShotSpecV2Schema0FiveMaterialsMax = 16;
 
+export const sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotMax = 64;
 
 
 export const sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_-]*$');
 export const sceneShotSpecV2Schema0FiveSurfacesTwoColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0FiveSurfacesThreeComponentComponentIdMin = 1;
 export const sceneShotSpecV2Schema0FiveSurfacesThreeComponentComponentIdMax = 256;
 
 export const sceneShotSpecV2Schema0FiveSurfacesThreeComponentSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
@@ -350,6 +375,7 @@ export const sceneShotSpecV2Schema0FiveSurfacesThreeLayoutWidthMax = 90071992547
 export const sceneShotSpecV2Schema0FiveSurfacesThreeLayoutHeightExclusiveMin = 0;
 export const sceneShotSpecV2Schema0FiveSurfacesThreeLayoutHeightMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0FiveSurfacesFourMediaIdMin = 1;
 export const sceneShotSpecV2Schema0FiveSurfacesFourMediaIdMax = 256;
 
 export const sceneShotSpecV2Schema0FiveSurfacesFourStartFrameDefault = 0;
@@ -359,6 +385,7 @@ export const sceneShotSpecV2Schema0FiveSurfacesFourStartFrameMax = 9007199254740
 export const sceneShotSpecV2Schema0FiveSurfacesFourEndFrameExclusiveMin = 0;
 export const sceneShotSpecV2Schema0FiveSurfacesFourEndFrameMax = 9007199254740991;
 
+export const sceneShotSpecV2Schema0SixIdMin = 1;
 export const sceneShotSpecV2Schema0SixIdMax = 64;
 
 
@@ -409,11 +436,13 @@ export const sceneShotSpecV2Schema0SixGeometryTwoPointsMax = 256;
 export const sceneShotSpecV2Schema0SixGeometryTwoRadiusExclusiveMin = 0;
 export const sceneShotSpecV2Schema0SixGeometryTwoRadiusMax = 1000000;
 
+export const sceneShotSpecV2Schema0SixGeometryTwoTubularSegmentsMin = 1;
 export const sceneShotSpecV2Schema0SixGeometryTwoTubularSegmentsMax = 1024;
 
 export const sceneShotSpecV2Schema0SixGeometryTwoRadialSegmentsMin = 3;
 export const sceneShotSpecV2Schema0SixGeometryTwoRadialSegmentsMax = 64;
 
+export const sceneShotSpecV2Schema0SixMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0SixMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0SixMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -432,6 +461,7 @@ export const sceneShotSpecV2Schema0SixMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0SixMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0SixMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0SixMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0SixMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0SixMaterialsItemReflectivityMin = 0;
@@ -453,16 +483,20 @@ export const sceneShotSpecV2Schema0SixMaterialsItemDispersionMin = 0;
 export const sceneShotSpecV2Schema0SixMaterialsMax = 16;
 
 export const sceneShotSpecV2Schema0SixShaderProfileDefault = `stateless-fragment-display-linear-v1`;
+export const sceneShotSpecV2Schema0SixShaderSourceMin = 1;
 export const sceneShotSpecV2Schema0SixShaderSourceMax = 32768;
 
+export const sceneShotSpecV2Schema0SixShaderUniformsValueThreeMin = 1;
 export const sceneShotSpecV2Schema0SixShaderUniformsValueThreeMax = 16;
 
 export const sceneShotSpecV2Schema0SixShaderUniformsDefault = {};
+export const sceneShotSpecV2Schema0SixShaderSamplersAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0SixShaderSamplersAssetSlotMax = 64;
 
 
 export const sceneShotSpecV2Schema0SixShaderSamplersAssetSlotRegExp = new RegExp('^[A-Za-z_][A-Za-z0-9_-]*$');
 export const sceneShotSpecV2Schema0SixShaderSamplersDefault = {};
+export const sceneShotSpecV2Schema0SixInstancesItemIdMin = 1;
 export const sceneShotSpecV2Schema0SixInstancesItemIdMax = 64;
 
 
@@ -470,9 +504,11 @@ export const sceneShotSpecV2Schema0SixInstancesItemIdRegExp = new RegExp('^[A-Za
 export const sceneShotSpecV2Schema0SixInstancesItemTransformScaleDefault = 1;
 export const sceneShotSpecV2Schema0SixInstancesItemTransformScaleExclusiveMin = 0;
 
+export const sceneShotSpecV2Schema0SixInstancesMin = 1;
 export const sceneShotSpecV2Schema0SixInstancesMax = 1024;
 
 export const sceneShotSpecV2Schema0SevenProfileDefault = `static-glb-untextured-v1`;
+export const sceneShotSpecV2Schema0SevenIdMin = 1;
 export const sceneShotSpecV2Schema0SevenIdMax = 64;
 
 
@@ -484,6 +520,7 @@ export const sceneShotSpecV2Schema0SevenOpacityDefault = 1;
 export const sceneShotSpecV2Schema0SevenOpacityMin = 0;
 export const sceneShotSpecV2Schema0SevenOpacityMax = 1;
 
+export const sceneShotSpecV2Schema0SevenAssetSlotMin = 1;
 export const sceneShotSpecV2Schema0SevenAssetSlotMax = 64;
 
 
@@ -491,6 +528,7 @@ export const sceneShotSpecV2Schema0SevenAssetSlotRegExp = new RegExp('^[A-Za-z_]
 export const sceneShotSpecV2Schema0SevenSizeExclusiveMin = 0;
 export const sceneShotSpecV2Schema0SevenSizeMax = 1000000;
 
+export const sceneShotSpecV2Schema0SevenMaterialsItemRoleMin = 1;
 export const sceneShotSpecV2Schema0SevenMaterialsItemRoleMax = 64;
 
 export const sceneShotSpecV2Schema0SevenMaterialsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
@@ -509,6 +547,7 @@ export const sceneShotSpecV2Schema0SevenMaterialsItemClearcoatRoughnessMax = 1;
 export const sceneShotSpecV2Schema0SevenMaterialsItemAnisotropyMin = 0;
 export const sceneShotSpecV2Schema0SevenMaterialsItemAnisotropyMax = 1;
 
+export const sceneShotSpecV2Schema0SevenMaterialsItemIorMin = 1;
 export const sceneShotSpecV2Schema0SevenMaterialsItemIorMax = 2.333;
 
 export const sceneShotSpecV2Schema0SevenMaterialsItemReflectivityMin = 0;
@@ -530,6 +569,7 @@ export const sceneShotSpecV2Schema0SevenMaterialsItemDispersionMin = 0;
 export const sceneShotSpecV2Schema0SevenMaterialsMax = 16;
 
 export const sceneShotSpecV2Schema0SevenMaterialSourceSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const sceneShotSpecV2Schema0EightIdMin = 1;
 export const sceneShotSpecV2Schema0EightIdMax = 64;
 
 
@@ -538,15 +578,19 @@ export const sceneShotSpecV2Schema0EightOpacityDefault = 1;
 export const sceneShotSpecV2Schema0EightOpacityMin = 0;
 export const sceneShotSpecV2Schema0EightOpacityMax = 1;
 
+export const sceneShotSpecV2Schema0EightLinesItemRunsItemTextMin = 1;
 export const sceneShotSpecV2Schema0EightLinesItemRunsItemTextMax = 512;
 
 
 export const sceneShotSpecV2Schema0EightLinesItemRunsItemTextRegExp = new RegExp('^[^\\r\\n]+$');
 export const sceneShotSpecV2Schema0EightLinesItemRunsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0EightLinesItemRunsMin = 1;
 export const sceneShotSpecV2Schema0EightLinesItemRunsMax = 16;
 
+export const sceneShotSpecV2Schema0EightLinesMin = 1;
 export const sceneShotSpecV2Schema0EightLinesMax = 24;
 
+export const sceneShotSpecV2Schema0EightFontFamilyOneMin = 1;
 export const sceneShotSpecV2Schema0EightFontFamilyOneMax = 128;
 
 
@@ -572,6 +616,7 @@ export const sceneShotSpecV2Schema0EightColorOneRegExp = new RegExp('^#(?:[0-9a-
 export const sceneShotSpecV2Schema0EightTransformScaleDefault = 1;
 export const sceneShotSpecV2Schema0EightTransformScaleExclusiveMin = 0;
 
+export const sceneShotSpecV2Schema0NineIdMin = 1;
 export const sceneShotSpecV2Schema0NineIdMax = 64;
 
 
@@ -580,15 +625,19 @@ export const sceneShotSpecV2Schema0NineOpacityDefault = 1;
 export const sceneShotSpecV2Schema0NineOpacityMin = 0;
 export const sceneShotSpecV2Schema0NineOpacityMax = 1;
 
+export const sceneShotSpecV2Schema0NineLinesItemRunsItemTextMin = 1;
 export const sceneShotSpecV2Schema0NineLinesItemRunsItemTextMax = 512;
 
 
 export const sceneShotSpecV2Schema0NineLinesItemRunsItemTextRegExp = new RegExp('^[^\\r\\n]+$');
 export const sceneShotSpecV2Schema0NineLinesItemRunsItemColorOneRegExp = new RegExp('^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+export const sceneShotSpecV2Schema0NineLinesItemRunsMin = 1;
 export const sceneShotSpecV2Schema0NineLinesItemRunsMax = 16;
 
+export const sceneShotSpecV2Schema0NineLinesMin = 1;
 export const sceneShotSpecV2Schema0NineLinesMax = 24;
 
+export const sceneShotSpecV2Schema0NineFontFamilyOneMin = 1;
 export const sceneShotSpecV2Schema0NineFontFamilyOneMax = 128;
 
 
@@ -1778,7 +1827,7 @@ export type SceneShotSpecV2Schema0 = {
 
 export const SceneShotSpecV2Schema0: zod.ZodType<SceneShotSpecV2Schema0> = zod.union([zod.strictObject({
   "kind": zod.literal("group"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0OneIdMax).regex(sceneShotSpecV2Schema0OneIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0OneIdMin).max(sceneShotSpecV2Schema0OneIdMax).regex(sceneShotSpecV2Schema0OneIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -1789,10 +1838,10 @@ zod.number()]).default([0, 0, 0]),
   "scale": zod.number().gt(sceneShotSpecV2Schema0OneTransformScaleExclusiveMin).default(sceneShotSpecV2Schema0OneTransformScaleDefault)
 }).default({ "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1 as const }),
   "opacity": zod.number().min(sceneShotSpecV2Schema0OneOpacityMin).max(sceneShotSpecV2Schema0OneOpacityMax).default(sceneShotSpecV2Schema0OneOpacityDefault),
-  "children": zod.array(zod.lazy(() => SceneShotSpecV2Schema0)).min(1).max(sceneShotSpecV2Schema0OneChildrenMax)
+  "children": zod.array(zod.lazy(() => SceneShotSpecV2Schema0)).min(sceneShotSpecV2Schema0OneChildrenMin).max(sceneShotSpecV2Schema0OneChildrenMax)
 }),zod.strictObject({
   "kind": zod.literal("laptop"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0TwoIdMax).regex(sceneShotSpecV2Schema0TwoIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0TwoIdMin).max(sceneShotSpecV2Schema0TwoIdMax).regex(sceneShotSpecV2Schema0TwoIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -1806,7 +1855,7 @@ zod.number()]).default([0, 0, 0]),
   "width": zod.number().min(sceneShotSpecV2Schema0TwoWidthMin).max(sceneShotSpecV2Schema0TwoWidthMax),
   "openAngle": zod.number().min(sceneShotSpecV2Schema0TwoOpenAngleMin).max(sceneShotSpecV2Schema0TwoOpenAngleMax),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0TwoMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0TwoMaterialsItemRoleMin).max(sceneShotSpecV2Schema0TwoMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0TwoMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0TwoMaterialsItemRoughnessMax).optional(),
@@ -1815,7 +1864,7 @@ zod.number()]).default([0, 0, 0]),
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0TwoMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0TwoMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0TwoMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemIorMin).max(sceneShotSpecV2Schema0TwoMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0TwoMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0TwoMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0TwoMaterialsItemEmissiveIntensityMin).optional(),
@@ -1827,7 +1876,7 @@ zod.number()]).default([0, 0, 0]),
 })).max(sceneShotSpecV2Schema0TwoMaterialsMax).optional(),
   "surfaces": zod.record(zod.string(), zod.union([zod.strictObject({
   "source": zod.literal("image"),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotMin).max(sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0TwoSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
 }),zod.strictObject({
   "source": zod.literal("color"),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0TwoSurfacesTwoColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])])
@@ -1835,7 +1884,7 @@ zod.number()]).default([0, 0, 0]),
   "source": zod.literal("component"),
   "component": zod.strictObject({
   "version": zod.literal(1),
-  "componentId": zod.string().min(1).max(sceneShotSpecV2Schema0TwoSurfacesThreeComponentComponentIdMax),
+  "componentId": zod.string().min(sceneShotSpecV2Schema0TwoSurfacesThreeComponentComponentIdMin).max(sceneShotSpecV2Schema0TwoSurfacesThreeComponentComponentIdMax),
   "sourceVersionId": zod.string().regex(sceneShotSpecV2Schema0TwoSurfacesThreeComponentSourceVersionIdRegExp)
 }),
   "captureFrame": zod.int().min(sceneShotSpecV2Schema0TwoSurfacesThreeCaptureFrameMin).max(sceneShotSpecV2Schema0TwoSurfacesThreeCaptureFrameMax),
@@ -1847,13 +1896,13 @@ zod.number()]).default([0, 0, 0]),
   "params": zod.record(zod.string(), SceneShotSpecV2Schema1).optional()
 }),zod.strictObject({
   "source": zod.literal("video"),
-  "mediaId": zod.string().min(1).max(sceneShotSpecV2Schema0TwoSurfacesFourMediaIdMax),
+  "mediaId": zod.string().min(sceneShotSpecV2Schema0TwoSurfacesFourMediaIdMin).max(sceneShotSpecV2Schema0TwoSurfacesFourMediaIdMax),
   "startFrame": zod.int().min(sceneShotSpecV2Schema0TwoSurfacesFourStartFrameMin).max(sceneShotSpecV2Schema0TwoSurfacesFourStartFrameMax).default(sceneShotSpecV2Schema0TwoSurfacesFourStartFrameDefault),
   "endFrame": zod.int().gt(sceneShotSpecV2Schema0TwoSurfacesFourEndFrameExclusiveMin).max(sceneShotSpecV2Schema0TwoSurfacesFourEndFrameMax).optional()
 })])).optional()
 }),zod.strictObject({
   "kind": zod.literal("phone"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0ThreeIdMax).regex(sceneShotSpecV2Schema0ThreeIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0ThreeIdMin).max(sceneShotSpecV2Schema0ThreeIdMax).regex(sceneShotSpecV2Schema0ThreeIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -1866,7 +1915,7 @@ zod.number()]).default([0, 0, 0]),
   "opacity": zod.number().min(sceneShotSpecV2Schema0ThreeOpacityMin).max(sceneShotSpecV2Schema0ThreeOpacityMax).default(sceneShotSpecV2Schema0ThreeOpacityDefault),
   "width": zod.number().min(sceneShotSpecV2Schema0ThreeWidthMin).max(sceneShotSpecV2Schema0ThreeWidthMax),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0ThreeMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0ThreeMaterialsItemRoleMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0ThreeMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemRoughnessMax).optional(),
@@ -1875,7 +1924,7 @@ zod.number()]).default([0, 0, 0]),
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0ThreeMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemIorMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0ThreeMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0ThreeMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0ThreeMaterialsItemEmissiveIntensityMin).optional(),
@@ -1887,7 +1936,7 @@ zod.number()]).default([0, 0, 0]),
 })).max(sceneShotSpecV2Schema0ThreeMaterialsMax).optional(),
   "surfaces": zod.record(zod.string(), zod.union([zod.strictObject({
   "source": zod.literal("image"),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotMin).max(sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0ThreeSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
 }),zod.strictObject({
   "source": zod.literal("color"),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0ThreeSurfacesTwoColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])])
@@ -1895,7 +1944,7 @@ zod.number()]).default([0, 0, 0]),
   "source": zod.literal("component"),
   "component": zod.strictObject({
   "version": zod.literal(1),
-  "componentId": zod.string().min(1).max(sceneShotSpecV2Schema0ThreeSurfacesThreeComponentComponentIdMax),
+  "componentId": zod.string().min(sceneShotSpecV2Schema0ThreeSurfacesThreeComponentComponentIdMin).max(sceneShotSpecV2Schema0ThreeSurfacesThreeComponentComponentIdMax),
   "sourceVersionId": zod.string().regex(sceneShotSpecV2Schema0ThreeSurfacesThreeComponentSourceVersionIdRegExp)
 }),
   "captureFrame": zod.int().min(sceneShotSpecV2Schema0ThreeSurfacesThreeCaptureFrameMin).max(sceneShotSpecV2Schema0ThreeSurfacesThreeCaptureFrameMax),
@@ -1907,13 +1956,13 @@ zod.number()]).default([0, 0, 0]),
   "params": zod.record(zod.string(), SceneShotSpecV2Schema1).optional()
 }),zod.strictObject({
   "source": zod.literal("video"),
-  "mediaId": zod.string().min(1).max(sceneShotSpecV2Schema0ThreeSurfacesFourMediaIdMax),
+  "mediaId": zod.string().min(sceneShotSpecV2Schema0ThreeSurfacesFourMediaIdMin).max(sceneShotSpecV2Schema0ThreeSurfacesFourMediaIdMax),
   "startFrame": zod.int().min(sceneShotSpecV2Schema0ThreeSurfacesFourStartFrameMin).max(sceneShotSpecV2Schema0ThreeSurfacesFourStartFrameMax).default(sceneShotSpecV2Schema0ThreeSurfacesFourStartFrameDefault),
   "endFrame": zod.int().gt(sceneShotSpecV2Schema0ThreeSurfacesFourEndFrameExclusiveMin).max(sceneShotSpecV2Schema0ThreeSurfacesFourEndFrameMax).optional()
 })])).optional()
 }),zod.strictObject({
   "kind": zod.literal("slab"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0FourIdMax).regex(sceneShotSpecV2Schema0FourIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0FourIdMin).max(sceneShotSpecV2Schema0FourIdMax).regex(sceneShotSpecV2Schema0FourIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -1931,7 +1980,7 @@ zod.number()]).default([0, 0, 0]),
   "edgeRadius": zod.number().min(sceneShotSpecV2Schema0FourEdgeRadiusMin).default(sceneShotSpecV2Schema0FourEdgeRadiusDefault),
   "finish": zod.enum(['satin', 'brushed']).default(sceneShotSpecV2Schema0FourFinishDefault),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0FourMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0FourMaterialsItemRoleMin).max(sceneShotSpecV2Schema0FourMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0FourMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0FourMaterialsItemRoughnessMax).optional(),
@@ -1940,7 +1989,7 @@ zod.number()]).default([0, 0, 0]),
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0FourMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0FourMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0FourMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemIorMin).max(sceneShotSpecV2Schema0FourMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0FourMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0FourMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0FourMaterialsItemEmissiveIntensityMin).optional(),
@@ -1952,7 +2001,7 @@ zod.number()]).default([0, 0, 0]),
 })).max(sceneShotSpecV2Schema0FourMaterialsMax).optional(),
   "surfaces": zod.record(zod.string(), zod.union([zod.strictObject({
   "source": zod.literal("image"),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0FourSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0FourSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0FourSurfacesOneAssetSlotMin).max(sceneShotSpecV2Schema0FourSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0FourSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
 }),zod.strictObject({
   "source": zod.literal("color"),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0FourSurfacesTwoColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])])
@@ -1960,7 +2009,7 @@ zod.number()]).default([0, 0, 0]),
   "source": zod.literal("component"),
   "component": zod.strictObject({
   "version": zod.literal(1),
-  "componentId": zod.string().min(1).max(sceneShotSpecV2Schema0FourSurfacesThreeComponentComponentIdMax),
+  "componentId": zod.string().min(sceneShotSpecV2Schema0FourSurfacesThreeComponentComponentIdMin).max(sceneShotSpecV2Schema0FourSurfacesThreeComponentComponentIdMax),
   "sourceVersionId": zod.string().regex(sceneShotSpecV2Schema0FourSurfacesThreeComponentSourceVersionIdRegExp)
 }),
   "captureFrame": zod.int().min(sceneShotSpecV2Schema0FourSurfacesThreeCaptureFrameMin).max(sceneShotSpecV2Schema0FourSurfacesThreeCaptureFrameMax),
@@ -1972,13 +2021,13 @@ zod.number()]).default([0, 0, 0]),
   "params": zod.record(zod.string(), SceneShotSpecV2Schema1).optional()
 }),zod.strictObject({
   "source": zod.literal("video"),
-  "mediaId": zod.string().min(1).max(sceneShotSpecV2Schema0FourSurfacesFourMediaIdMax),
+  "mediaId": zod.string().min(sceneShotSpecV2Schema0FourSurfacesFourMediaIdMin).max(sceneShotSpecV2Schema0FourSurfacesFourMediaIdMax),
   "startFrame": zod.int().min(sceneShotSpecV2Schema0FourSurfacesFourStartFrameMin).max(sceneShotSpecV2Schema0FourSurfacesFourStartFrameMax).default(sceneShotSpecV2Schema0FourSurfacesFourStartFrameDefault),
   "endFrame": zod.int().gt(sceneShotSpecV2Schema0FourSurfacesFourEndFrameExclusiveMin).max(sceneShotSpecV2Schema0FourSurfacesFourEndFrameMax).optional()
 })])).optional()
 }),zod.strictObject({
   "kind": zod.literal("page"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0FiveIdMax).regex(sceneShotSpecV2Schema0FiveIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0FiveIdMin).max(sceneShotSpecV2Schema0FiveIdMax).regex(sceneShotSpecV2Schema0FiveIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -1996,7 +2045,7 @@ zod.number()]).default([0, 0, 0]),
   "depthWrite": zod.boolean().default(sceneShotSpecV2Schema0FiveDepthWriteDefault),
   "backface": zod.enum(['hidden', 'visible']).default(sceneShotSpecV2Schema0FiveBackfaceDefault),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0FiveMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0FiveMaterialsItemRoleMin).max(sceneShotSpecV2Schema0FiveMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0FiveMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0FiveMaterialsItemRoughnessMax).optional(),
@@ -2005,7 +2054,7 @@ zod.number()]).default([0, 0, 0]),
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0FiveMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0FiveMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0FiveMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemIorMin).max(sceneShotSpecV2Schema0FiveMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0FiveMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0FiveMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0FiveMaterialsItemEmissiveIntensityMin).optional(),
@@ -2017,7 +2066,7 @@ zod.number()]).default([0, 0, 0]),
 })).max(sceneShotSpecV2Schema0FiveMaterialsMax).optional(),
   "surfaces": zod.record(zod.string(), zod.union([zod.strictObject({
   "source": zod.literal("image"),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotMin).max(sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotMax).regex(sceneShotSpecV2Schema0FiveSurfacesOneAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.')
 }),zod.strictObject({
   "source": zod.literal("color"),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0FiveSurfacesTwoColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])])
@@ -2025,7 +2074,7 @@ zod.number()]).default([0, 0, 0]),
   "source": zod.literal("component"),
   "component": zod.strictObject({
   "version": zod.literal(1),
-  "componentId": zod.string().min(1).max(sceneShotSpecV2Schema0FiveSurfacesThreeComponentComponentIdMax),
+  "componentId": zod.string().min(sceneShotSpecV2Schema0FiveSurfacesThreeComponentComponentIdMin).max(sceneShotSpecV2Schema0FiveSurfacesThreeComponentComponentIdMax),
   "sourceVersionId": zod.string().regex(sceneShotSpecV2Schema0FiveSurfacesThreeComponentSourceVersionIdRegExp)
 }),
   "captureFrame": zod.int().min(sceneShotSpecV2Schema0FiveSurfacesThreeCaptureFrameMin).max(sceneShotSpecV2Schema0FiveSurfacesThreeCaptureFrameMax),
@@ -2037,13 +2086,13 @@ zod.number()]).default([0, 0, 0]),
   "params": zod.record(zod.string(), SceneShotSpecV2Schema1).optional()
 }),zod.strictObject({
   "source": zod.literal("video"),
-  "mediaId": zod.string().min(1).max(sceneShotSpecV2Schema0FiveSurfacesFourMediaIdMax),
+  "mediaId": zod.string().min(sceneShotSpecV2Schema0FiveSurfacesFourMediaIdMin).max(sceneShotSpecV2Schema0FiveSurfacesFourMediaIdMax),
   "startFrame": zod.int().min(sceneShotSpecV2Schema0FiveSurfacesFourStartFrameMin).max(sceneShotSpecV2Schema0FiveSurfacesFourStartFrameMax).default(sceneShotSpecV2Schema0FiveSurfacesFourStartFrameDefault),
   "endFrame": zod.int().gt(sceneShotSpecV2Schema0FiveSurfacesFourEndFrameExclusiveMin).max(sceneShotSpecV2Schema0FiveSurfacesFourEndFrameMax).optional()
 })]))
 }),zod.strictObject({
   "kind": zod.literal("mesh"),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0SixIdMax).regex(sceneShotSpecV2Schema0SixIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0SixIdMin).max(sceneShotSpecV2Schema0SixIdMax).regex(sceneShotSpecV2Schema0SixIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -2067,11 +2116,11 @@ zod.number().min(sceneShotSpecV2Schema0SixGeometryTwoPointsItem1ItemMin).max(sce
 zod.number().min(sceneShotSpecV2Schema0SixGeometryTwoPointsItem2ItemMin).max(sceneShotSpecV2Schema0SixGeometryTwoPointsItem2ItemMax)])).min(sceneShotSpecV2Schema0SixGeometryTwoPointsMin).max(sceneShotSpecV2Schema0SixGeometryTwoPointsMax),
   "radius": zod.number().gt(sceneShotSpecV2Schema0SixGeometryTwoRadiusExclusiveMin).max(sceneShotSpecV2Schema0SixGeometryTwoRadiusMax),
   "closed": zod.boolean(),
-  "tubularSegments": zod.int().min(1).max(sceneShotSpecV2Schema0SixGeometryTwoTubularSegmentsMax),
+  "tubularSegments": zod.int().min(sceneShotSpecV2Schema0SixGeometryTwoTubularSegmentsMin).max(sceneShotSpecV2Schema0SixGeometryTwoTubularSegmentsMax),
   "radialSegments": zod.int().min(sceneShotSpecV2Schema0SixGeometryTwoRadialSegmentsMin).max(sceneShotSpecV2Schema0SixGeometryTwoRadialSegmentsMax)
 })]),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0SixMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0SixMaterialsItemRoleMin).max(sceneShotSpecV2Schema0SixMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0SixMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0SixMaterialsItemRoughnessMax).optional(),
@@ -2080,7 +2129,7 @@ zod.number().min(sceneShotSpecV2Schema0SixGeometryTwoPointsItem2ItemMin).max(sce
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0SixMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0SixMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0SixMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemIorMin).max(sceneShotSpecV2Schema0SixMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0SixMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0SixMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0SixMaterialsItemEmissiveIntensityMin).optional(),
@@ -2092,18 +2141,18 @@ zod.number().min(sceneShotSpecV2Schema0SixGeometryTwoPointsItem2ItemMin).max(sce
 })).max(sceneShotSpecV2Schema0SixMaterialsMax).optional(),
   "shader": zod.strictObject({
   "profile": zod.literal("stateless-fragment-display-linear-v1").default(sceneShotSpecV2Schema0SixShaderProfileDefault),
-  "source": zod.string().min(1).max(sceneShotSpecV2Schema0SixShaderSourceMax),
+  "source": zod.string().min(sceneShotSpecV2Schema0SixShaderSourceMin).max(sceneShotSpecV2Schema0SixShaderSourceMax),
   "uniforms": zod.record(zod.string(), zod.strictObject({
   "type": zod.enum(['float', 'int', 'uint', 'bool', 'vec2', 'vec3', 'vec4', 'mat2', 'mat3', 'mat4']),
-  "value": zod.union([zod.number(),zod.boolean(),zod.array(zod.number()).min(1).max(sceneShotSpecV2Schema0SixShaderUniformsValueThreeMax)])
+  "value": zod.union([zod.number(),zod.boolean(),zod.array(zod.number()).min(sceneShotSpecV2Schema0SixShaderUniformsValueThreeMin).max(sceneShotSpecV2Schema0SixShaderUniformsValueThreeMax)])
 })).default(sceneShotSpecV2Schema0SixShaderUniformsDefault),
   "samplers": zod.record(zod.string(), zod.strictObject({
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0SixShaderSamplersAssetSlotMax).regex(sceneShotSpecV2Schema0SixShaderSamplersAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0SixShaderSamplersAssetSlotMin).max(sceneShotSpecV2Schema0SixShaderSamplersAssetSlotMax).regex(sceneShotSpecV2Schema0SixShaderSamplersAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
   "colorSpace": zod.enum(['srgb', 'data'])
 })).default(sceneShotSpecV2Schema0SixShaderSamplersDefault)
 }).optional(),
   "instances": zod.array(zod.strictObject({
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0SixInstancesItemIdMax).regex(sceneShotSpecV2Schema0SixInstancesItemIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0SixInstancesItemIdMin).max(sceneShotSpecV2Schema0SixInstancesItemIdMax).regex(sceneShotSpecV2Schema0SixInstancesItemIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -2113,11 +2162,11 @@ zod.number(),
 zod.number()]).default([0, 0, 0]),
   "scale": zod.number().gt(sceneShotSpecV2Schema0SixInstancesItemTransformScaleExclusiveMin).default(sceneShotSpecV2Schema0SixInstancesItemTransformScaleDefault)
 }).default({ "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1 as const })
-})).min(1).max(sceneShotSpecV2Schema0SixInstancesMax).optional()
+})).min(sceneShotSpecV2Schema0SixInstancesMin).max(sceneShotSpecV2Schema0SixInstancesMax).optional()
 }),zod.strictObject({
   "kind": zod.literal("model"),
   "profile": zod.enum(['static-glb-untextured-v1', 'static-glb-textured-v1']).default(sceneShotSpecV2Schema0SevenProfileDefault),
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0SevenIdMax).regex(sceneShotSpecV2Schema0SevenIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0SevenIdMin).max(sceneShotSpecV2Schema0SevenIdMax).regex(sceneShotSpecV2Schema0SevenIdRegExp),
   "transform": zod.strictObject({
   "position": zod.tuple([zod.number(),
 zod.number(),
@@ -2128,10 +2177,10 @@ zod.number()]).default([0, 0, 0]),
   "scale": zod.number().gt(sceneShotSpecV2Schema0SevenTransformScaleExclusiveMin).default(sceneShotSpecV2Schema0SevenTransformScaleDefault)
 }).default({ "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1 as const }),
   "opacity": zod.number().min(sceneShotSpecV2Schema0SevenOpacityMin).max(sceneShotSpecV2Schema0SevenOpacityMax).default(sceneShotSpecV2Schema0SevenOpacityDefault),
-  "assetSlot": zod.string().min(1).max(sceneShotSpecV2Schema0SevenAssetSlotMax).regex(sceneShotSpecV2Schema0SevenAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
+  "assetSlot": zod.string().min(sceneShotSpecV2Schema0SevenAssetSlotMin).max(sceneShotSpecV2Schema0SevenAssetSlotMax).regex(sceneShotSpecV2Schema0SevenAssetSlotRegExp).describe('Image asset slot name bound by the clip assets map; never a URL.'),
   "size": zod.number().gt(sceneShotSpecV2Schema0SevenSizeExclusiveMin).max(sceneShotSpecV2Schema0SevenSizeMax),
   "materials": zod.array(zod.strictObject({
-  "role": zod.string().min(1).max(sceneShotSpecV2Schema0SevenMaterialsItemRoleMax),
+  "role": zod.string().min(sceneShotSpecV2Schema0SevenMaterialsItemRoleMin).max(sceneShotSpecV2Schema0SevenMaterialsItemRoleMax),
   "type": zod.enum(['physical', 'unlit']),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0SevenMaterialsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "roughness": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemRoughnessMin).max(sceneShotSpecV2Schema0SevenMaterialsItemRoughnessMax).optional(),
@@ -2140,7 +2189,7 @@ zod.number()]).default([0, 0, 0]),
   "clearcoatRoughness": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemClearcoatRoughnessMin).max(sceneShotSpecV2Schema0SevenMaterialsItemClearcoatRoughnessMax).optional(),
   "anisotropy": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemAnisotropyMin).max(sceneShotSpecV2Schema0SevenMaterialsItemAnisotropyMax).optional(),
   "anisotropyRotation": zod.number().optional(),
-  "ior": zod.number().min(1).max(sceneShotSpecV2Schema0SevenMaterialsItemIorMax).optional(),
+  "ior": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemIorMin).max(sceneShotSpecV2Schema0SevenMaterialsItemIorMax).optional(),
   "reflectivity": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemReflectivityMin).max(sceneShotSpecV2Schema0SevenMaterialsItemReflectivityMax).optional(),
   "emissive": zod.union([zod.string().regex(sceneShotSpecV2Schema0SevenMaterialsItemEmissiveOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emissiveIntensity": zod.number().min(sceneShotSpecV2Schema0SevenMaterialsItemEmissiveIntensityMin).optional(),
@@ -2152,17 +2201,17 @@ zod.number()]).default([0, 0, 0]),
 })).max(sceneShotSpecV2Schema0SevenMaterialsMax).optional(),
   "materialSourceSha256": zod.string().regex(sceneShotSpecV2Schema0SevenMaterialSourceSha256RegExp).optional()
 }),zod.strictObject({
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0EightIdMax).regex(sceneShotSpecV2Schema0EightIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0EightIdMin).max(sceneShotSpecV2Schema0EightIdMax).regex(sceneShotSpecV2Schema0EightIdRegExp),
   "kind": zod.literal("text"),
   "opacity": zod.number().min(sceneShotSpecV2Schema0EightOpacityMin).max(sceneShotSpecV2Schema0EightOpacityMax).default(sceneShotSpecV2Schema0EightOpacityDefault),
   "lines": zod.array(zod.strictObject({
   "runs": zod.array(zod.strictObject({
-  "text": zod.string().min(1).max(sceneShotSpecV2Schema0EightLinesItemRunsItemTextMax).regex(sceneShotSpecV2Schema0EightLinesItemRunsItemTextRegExp),
+  "text": zod.string().min(sceneShotSpecV2Schema0EightLinesItemRunsItemTextMin).max(sceneShotSpecV2Schema0EightLinesItemRunsItemTextMax).regex(sceneShotSpecV2Schema0EightLinesItemRunsItemTextRegExp),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0EightLinesItemRunsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emphasis": zod.boolean().optional()
-})).min(1).max(sceneShotSpecV2Schema0EightLinesItemRunsMax)
-})).min(1).max(sceneShotSpecV2Schema0EightLinesMax),
-  "fontFamily": zod.union([zod.string().min(1).max(sceneShotSpecV2Schema0EightFontFamilyOneMax).regex(sceneShotSpecV2Schema0EightFontFamilyOneRegExp),zod.enum(['$brand:fonts.heading', '$brand:fonts.body', '$brand:fonts.caption'])]),
+})).min(sceneShotSpecV2Schema0EightLinesItemRunsMin).max(sceneShotSpecV2Schema0EightLinesItemRunsMax)
+})).min(sceneShotSpecV2Schema0EightLinesMin).max(sceneShotSpecV2Schema0EightLinesMax),
+  "fontFamily": zod.union([zod.string().min(sceneShotSpecV2Schema0EightFontFamilyOneMin).max(sceneShotSpecV2Schema0EightFontFamilyOneMax).regex(sceneShotSpecV2Schema0EightFontFamilyOneRegExp),zod.enum(['$brand:fonts.heading', '$brand:fonts.body', '$brand:fonts.caption'])]),
   "fontWeight": zod.int().min(sceneShotSpecV2Schema0EightFontWeightMin).max(sceneShotSpecV2Schema0EightFontWeightMax),
   "fontStyle": zod.enum(['normal', 'italic']),
   "fontSize": zod.number().min(sceneShotSpecV2Schema0EightFontSizeMin).max(sceneShotSpecV2Schema0EightFontSizeMax),
@@ -2182,17 +2231,17 @@ zod.number()]).default([0, 0, 0]),
   "scale": zod.number().gt(sceneShotSpecV2Schema0EightTransformScaleExclusiveMin).default(sceneShotSpecV2Schema0EightTransformScaleDefault)
 }).default({ "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1 as const })
 }),zod.strictObject({
-  "id": zod.string().min(1).max(sceneShotSpecV2Schema0NineIdMax).regex(sceneShotSpecV2Schema0NineIdRegExp),
+  "id": zod.string().min(sceneShotSpecV2Schema0NineIdMin).max(sceneShotSpecV2Schema0NineIdMax).regex(sceneShotSpecV2Schema0NineIdRegExp),
   "kind": zod.literal("text"),
   "opacity": zod.number().min(sceneShotSpecV2Schema0NineOpacityMin).max(sceneShotSpecV2Schema0NineOpacityMax).default(sceneShotSpecV2Schema0NineOpacityDefault),
   "lines": zod.array(zod.strictObject({
   "runs": zod.array(zod.strictObject({
-  "text": zod.string().min(1).max(sceneShotSpecV2Schema0NineLinesItemRunsItemTextMax).regex(sceneShotSpecV2Schema0NineLinesItemRunsItemTextRegExp),
+  "text": zod.string().min(sceneShotSpecV2Schema0NineLinesItemRunsItemTextMin).max(sceneShotSpecV2Schema0NineLinesItemRunsItemTextMax).regex(sceneShotSpecV2Schema0NineLinesItemRunsItemTextRegExp),
   "color": zod.union([zod.string().regex(sceneShotSpecV2Schema0NineLinesItemRunsItemColorOneRegExp),zod.enum(['$brand:colors.background', '$brand:colors.surface', '$brand:colors.text', '$brand:colors.textMuted', '$brand:colors.accent', '$brand:colors.accentStrong', '$brand:colors.accentSoft', '$brand:colors.success', '$brand:colors.warning', '$brand:colors.danger'])]).optional(),
   "emphasis": zod.boolean().optional()
-})).min(1).max(sceneShotSpecV2Schema0NineLinesItemRunsMax)
-})).min(1).max(sceneShotSpecV2Schema0NineLinesMax),
-  "fontFamily": zod.union([zod.string().min(1).max(sceneShotSpecV2Schema0NineFontFamilyOneMax).regex(sceneShotSpecV2Schema0NineFontFamilyOneRegExp),zod.enum(['$brand:fonts.heading', '$brand:fonts.body', '$brand:fonts.caption'])]),
+})).min(sceneShotSpecV2Schema0NineLinesItemRunsMin).max(sceneShotSpecV2Schema0NineLinesItemRunsMax)
+})).min(sceneShotSpecV2Schema0NineLinesMin).max(sceneShotSpecV2Schema0NineLinesMax),
+  "fontFamily": zod.union([zod.string().min(sceneShotSpecV2Schema0NineFontFamilyOneMin).max(sceneShotSpecV2Schema0NineFontFamilyOneMax).regex(sceneShotSpecV2Schema0NineFontFamilyOneRegExp),zod.enum(['$brand:fonts.heading', '$brand:fonts.body', '$brand:fonts.caption'])]),
   "fontWeight": zod.int().min(sceneShotSpecV2Schema0NineFontWeightMin).max(sceneShotSpecV2Schema0NineFontWeightMax),
   "fontStyle": zod.enum(['normal', 'italic']),
   "fontSize": zod.number().min(sceneShotSpecV2Schema0NineFontSizeMin).max(sceneShotSpecV2Schema0NineFontSizeMax),

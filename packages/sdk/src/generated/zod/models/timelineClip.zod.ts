@@ -10,6 +10,7 @@
 import * as zod from 'zod';
 import { ComponentExecutionRef } from './componentExecutionRef.zod';
 
+export const timelineClipIdMin = 1;
 
 export const timelineClipStartTimeMin = 0;
 
@@ -38,6 +39,7 @@ export const timelineClipSourceOneDuckAttackMsMin = 0;
 
 export const timelineClipSourceOneDuckReleaseMsMin = 0;
 
+export const timelineClipSourceOneAnchorClipIdMin = 1;
 
 export const timelineClipSourceOneReframeSegmentsItemStartSecMin = 0;
 
@@ -49,6 +51,7 @@ export const timelineClipSourceOneReframeSegmentsItemFocusTwoXMax = 1;
 export const timelineClipSourceOneReframeSegmentsItemFocusTwoYMin = 0;
 export const timelineClipSourceOneReframeSegmentsItemFocusTwoYMax = 1;
 
+export const timelineClipSourceOneReframeSegmentsItemFocusThreeFaceIdMin = 1;
 
 export const timelineClipSourceOneReframeSegmentsItemZoomMin = 0.1;
 export const timelineClipSourceOneReframeSegmentsItemZoomMax = 1;
@@ -63,10 +66,14 @@ export const timelineClipSourceOneReframeSegmentsItemBiasXMax = 0.3;
 export const timelineClipSourceOneReframeSegmentsItemBiasYMin = -0.3;
 export const timelineClipSourceOneReframeSegmentsItemBiasYMax = 0.3;
 
+export const timelineClipSourceOneReframeSegmentsMin = 1;
 
+export const timelineClipSourceTwoComponentIdMin = 1;
 
+export const timelineClipSourceTwoPlacementTwoSlotsTargetClipIdsItemMin = 1;
 export const timelineClipSourceTwoPlacementTwoSlotsTargetClipIdsItemMax = 256;
 
+export const timelineClipSourceThreePrimitiveIdMin = 1;
 
 
 export const timelineClipSourceThreePrimitiveIdRegExp = new RegExp('^(?!custom$)');
@@ -79,13 +86,18 @@ export const timelineClipSourceThreeAnchorYMax = 1;
 export const timelineClipSourceThreeParallaxMin = -0.3;
 export const timelineClipSourceThreeParallaxMax = 0.3;
 
+export const timelineClipSourceFourTargetTrackIdsItemMin = 1;
 
+export const timelineClipSourceFourTargetTrackIdsMin = 1;
 
 export const timelineClipSourceFourWrapperOrderMin = 0;
 export const timelineClipSourceFourWrapperOrderMax = 9007199254740991;
 
+export const timelineClipSourceFourPrimitiveIdMin = 1;
 
+export const timelineClipSourceFiveHtmlMin = 1;
 
+export const timelineClipSourceSixCompositionIdMin = 1;
 
 export const timelineClipSourceSixTrimStartMin = 0;
 
@@ -114,19 +126,27 @@ export const timelineClipRegionWMax = 1;
 export const timelineClipRegionHExclusiveMin = 0;
 export const timelineClipRegionHMax = 1;
 
+export const timelineClipEffectsItemIdMin = 1;
 
 export const timelineClipEffectsItemWindowStartTimeMin = 0;
 
 export const timelineClipEffectsItemWindowDurationExclusiveMin = 0;
 
+export const timelineClipEffectsItemPrimitiveIdMin = 1;
 
+export const timelineClipTransitionInTypeMin = 1;
 
 export const timelineClipTransitionInDurationExclusiveMin = 0;
 
+export const timelineClipTransitionInIdMin = 1;
 
+export const timelineClipTransitionInFromClipIdMin = 1;
 
+export const timelineClipTransitionInToClipIdMin = 1;
 
+export const timelineClipLinkGroupIdMin = 1;
 
+export const timelineClipTweensItemIdMin = 1;
 
 export const timelineClipTweensItemDurationExclusiveMin = 0;
 
@@ -199,7 +219,7 @@ export const timelineClipColorGrainSeedMax = 4294967295;
 
 
 export const TimelineClip = zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(timelineClipIdMin),
   "startTime": zod.number().min(timelineClipStartTimeMin),
   "duration": zod.number().gt(timelineClipDurationExclusiveMin),
   "source": zod.union([zod.strictObject({
@@ -234,7 +254,7 @@ export const TimelineClip = zod.strictObject({
 })).optional()
 }).optional(),
   "anchor": zod.strictObject({
-  "clipId": zod.string().min(1),
+  "clipId": zod.string().min(timelineClipSourceOneAnchorClipIdMin),
   "offsetMs": zod.number()
 }).optional(),
   "reframe": zod.strictObject({
@@ -249,7 +269,7 @@ export const TimelineClip = zod.strictObject({
   "y": zod.number().min(timelineClipSourceOneReframeSegmentsItemFocusTwoYMin).max(timelineClipSourceOneReframeSegmentsItemFocusTwoYMax)
 }),zod.strictObject({
   "mode": zod.literal("face"),
-  "faceId": zod.string().min(1),
+  "faceId": zod.string().min(timelineClipSourceOneReframeSegmentsItemFocusThreeFaceIdMin),
   "shotScale": zod.enum(['close', 'standard', 'wide']).optional()
 }),zod.strictObject({
   "mode": zod.literal("all-faces")
@@ -266,11 +286,11 @@ export const TimelineClip = zod.strictObject({
   "x": zod.number().min(timelineClipSourceOneReframeSegmentsItemBiasXMin).max(timelineClipSourceOneReframeSegmentsItemBiasXMax).describe('Horizontal nudge, source-normalized (+ = right).'),
   "y": zod.number().min(timelineClipSourceOneReframeSegmentsItemBiasYMin).max(timelineClipSourceOneReframeSegmentsItemBiasYMax).describe('Vertical nudge, source-normalized (+ = down).')
 }).optional().describe('Optional FINE framing nudge off the focus center, source-normalized in [−0.3, 0.3]. A small correction (headroom, rule-of-thirds), NOT a reframe — use `focus`/`zoom` for the actual shot. Omit (treated as 0) to sit dead-center on the focus.')
-})).min(1)
+})).min(timelineClipSourceOneReframeSegmentsMin)
 }).optional()
 }),zod.strictObject({
   "kind": zod.literal("component"),
-  "componentId": zod.string().min(1),
+  "componentId": zod.string().min(timelineClipSourceTwoComponentIdMin),
   "props": zod.record(zod.string(), zod.unknown()),
   "zPlane": zod.enum(['front', 'behind-subject']).optional(),
   "execution": ComponentExecutionRef.optional(),
@@ -281,14 +301,14 @@ export const TimelineClip = zod.strictObject({
   "version": zod.literal(3),
   "kind": zod.literal("content-slots"),
   "slots": zod.record(zod.string(), zod.strictObject({
-  "targetClipIds": zod.array(zod.string().min(1).max(timelineClipSourceTwoPlacementTwoSlotsTargetClipIdsItemMax)),
+  "targetClipIds": zod.array(zod.string().min(timelineClipSourceTwoPlacementTwoSlotsTargetClipIdsItemMin).max(timelineClipSourceTwoPlacementTwoSlotsTargetClipIdsItemMax)),
   "ownership": zod.enum(['reference', 'exclusive'])
 }))
 })]).optional(),
   "retired": zod.record(zod.string(), zod.unknown()).optional()
 }),zod.strictObject({
   "kind": zod.literal("overlay"),
-  "primitiveId": zod.string().min(1).regex(timelineClipSourceThreePrimitiveIdRegExp),
+  "primitiveId": zod.string().min(timelineClipSourceThreePrimitiveIdMin).regex(timelineClipSourceThreePrimitiveIdRegExp),
   "params": zod.record(zod.string(), zod.unknown()),
   "zPlane": zod.enum(['front', 'behind-subject']).optional(),
   "anchor": zod.strictObject({
@@ -300,18 +320,18 @@ export const TimelineClip = zod.strictObject({
 }),zod.strictObject({
   "kind": zod.literal("effect"),
   "component": ComponentExecutionRef.optional(),
-  "targetTrackIds": zod.array(zod.string().min(1)).min(1).optional(),
+  "targetTrackIds": zod.array(zod.string().min(timelineClipSourceFourTargetTrackIdsItemMin)).min(timelineClipSourceFourTargetTrackIdsMin).optional(),
   "wrapperOrder": zod.int().min(timelineClipSourceFourWrapperOrderMin).max(timelineClipSourceFourWrapperOrderMax).optional(),
-  "primitiveId": zod.string().min(1).optional(),
+  "primitiveId": zod.string().min(timelineClipSourceFourPrimitiveIdMin).optional(),
   "params": zod.record(zod.string(), zod.unknown()).optional()
 }),zod.strictObject({
   "kind": zod.literal("card"),
-  "html": zod.string().min(1).describe('Self-contained card markup sized to the format\'s pixel frame. Motion comes from frame-driven vars, never @keyframes or transition: --cf-frame, --cf-t (seconds), --cf-fps, --cf-duration, --cf-progress, --cf-ease, --cf-enter, --cf-exit. Visible copy goes in the html as plain text. Wrap a run in <span data-cf-split="words"> or "chars" and each unit becomes its own span carrying --cf-i (its index, the group carries --cf-n), so one rule staggers it (in chars, spaces count as units), e.g. opacity:clamp(0,calc(var(--cf-t)*4 - var(--cf-i)*.3),1). save_as_template binds that copy with textParams match.'),
+  "html": zod.string().min(timelineClipSourceFiveHtmlMin).describe('Self-contained card markup sized to the format\'s pixel frame. Motion comes from frame-driven vars, never @keyframes or transition: --cf-frame, --cf-t (seconds), --cf-fps, --cf-duration, --cf-progress, --cf-ease, --cf-enter, --cf-exit. Visible copy goes in the html as plain text. Wrap a run in <span data-cf-split="words"> or "chars" and each unit becomes its own span carrying --cf-i (its index, the group carries --cf-n), so one rule staggers it (in chars, spaces count as units), e.g. opacity:clamp(0,calc(var(--cf-t)*4 - var(--cf-i)*.3),1). save_as_template binds that copy with textParams match.'),
   "tokens": zod.record(zod.string(), zod.string()).optional().describe('Style values the html reads as CSS custom properties: key x becomes --cf-x, so never put dashes in a key. Use tokens for colours and sizes, not visible copy.'),
   "zPlane": zod.literal("front").optional()
 }),zod.strictObject({
   "kind": zod.literal("composition"),
-  "compositionId": zod.string().min(1),
+  "compositionId": zod.string().min(timelineClipSourceSixCompositionIdMin),
   "trim": zod.strictObject({
   "start": zod.number().min(timelineClipSourceSixTrimStartMin),
   "end": zod.number().min(timelineClipSourceSixTrimEndMin)
@@ -334,27 +354,27 @@ export const TimelineClip = zod.strictObject({
   "fit": zod.enum(['cover', 'contain']).optional(),
   "captionVisibility": zod.enum(['visible', 'hidden']).optional().describe('Video media clip only. Hide native captions while this clip is topmost and covers the lower picture, or when an opaque, effect-free clip has an explicitly full-frame region, even with fit:contain. Caption words and timings remain stored and resume when another visible clip takes over.'),
   "effects": zod.array(zod.strictObject({
-  "id": zod.string().min(1).optional(),
+  "id": zod.string().min(timelineClipEffectsItemIdMin).optional(),
   "component": ComponentExecutionRef.optional(),
   "window": zod.strictObject({
   "startTime": zod.number().min(timelineClipEffectsItemWindowStartTimeMin),
   "duration": zod.number().gt(timelineClipEffectsItemWindowDurationExclusiveMin)
 }).optional(),
-  "primitiveId": zod.string().min(1).optional(),
+  "primitiveId": zod.string().min(timelineClipEffectsItemPrimitiveIdMin).optional(),
   "params": zod.record(zod.string(), zod.unknown()).optional()
 })).optional(),
   "transitionIn": zod.strictObject({
-  "type": zod.string().min(1),
+  "type": zod.string().min(timelineClipTransitionInTypeMin),
   "duration": zod.number().gt(timelineClipTransitionInDurationExclusiveMin),
-  "id": zod.string().min(1).optional(),
+  "id": zod.string().min(timelineClipTransitionInIdMin).optional(),
   "component": ComponentExecutionRef.optional(),
-  "fromClipId": zod.string().min(1).optional(),
-  "toClipId": zod.string().min(1).optional(),
+  "fromClipId": zod.string().min(timelineClipTransitionInFromClipIdMin).optional(),
+  "toClipId": zod.string().min(timelineClipTransitionInToClipIdMin).optional(),
   "handlePolicy": zod.literal("outgoing-overrun-at-cut-v1").optional()
 }).optional(),
-  "linkGroupId": zod.string().min(1).optional(),
+  "linkGroupId": zod.string().min(timelineClipLinkGroupIdMin).optional(),
   "tweens": zod.array(zod.strictObject({
-  "id": zod.string().min(1),
+  "id": zod.string().min(timelineClipTweensItemIdMin),
   "propertyGroup": zod.enum(['visual', 'scale', 'rotation', 'position']),
   "position": zod.number(),
   "duration": zod.number().gt(timelineClipTweensItemDurationExclusiveMin),

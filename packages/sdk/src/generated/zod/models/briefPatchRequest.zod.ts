@@ -17,6 +17,7 @@ import { TimelineClip } from './timelineClip.zod';
 
 export const briefPatchRequestNameMax = 200;
 
+export const briefPatchRequestGoalMin = 1;
 export const briefPatchRequestGoalMax = 2000;
 
 export const briefPatchRequestAudienceMax = 500;
@@ -38,12 +39,15 @@ export const briefPatchRequestCaptionMax = 2000;
 
 export const briefPatchRequestBeatsMax = 24;
 
+export const briefPatchRequestMustIncludesItemMin = 1;
 
 export const briefPatchRequestMustIncludesMax = 24;
 
 export const briefPatchRequestReferencesMax = 12;
 
+export const briefPatchRequestCaptionsStyleIdMin = 1;
 
+export const briefPatchRequestCaptionsEmphasisPhrasesItemMin = 1;
 
 export const briefPatchRequestCaptionsEmphasisPhrasesMax = 24;
 
@@ -55,7 +59,7 @@ export const briefPatchRequestExclusionsMax = 8;
 
 export const BriefPatchRequest = zod.strictObject({
   "name": zod.string().max(briefPatchRequestNameMax).optional(),
-  "goal": zod.string().min(1).max(briefPatchRequestGoalMax).optional().describe('What the video must accomplish.'),
+  "goal": zod.string().min(briefPatchRequestGoalMin).max(briefPatchRequestGoalMax).optional().describe('What the video must accomplish.'),
   "audience": zod.string().max(briefPatchRequestAudienceMax).optional(),
   "platform": zod.string().max(briefPatchRequestPlatformMax).optional(),
   "format": Format.optional(),
@@ -66,11 +70,11 @@ export const BriefPatchRequest = zod.strictObject({
   "hook": zod.string().max(briefPatchRequestHookMax).optional(),
   "caption": zod.string().max(briefPatchRequestCaptionMax).optional(),
   "beats": zod.array(BriefBeat).max(briefPatchRequestBeatsMax).optional(),
-  "mustIncludes": zod.array(zod.string().min(1)).max(briefPatchRequestMustIncludesMax).optional(),
+  "mustIncludes": zod.array(zod.string().min(briefPatchRequestMustIncludesItemMin)).max(briefPatchRequestMustIncludesMax).optional(),
   "references": zod.array(zod.string()).max(briefPatchRequestReferencesMax).optional(),
   "captions": zod.strictObject({
-  "styleId": zod.string().min(1).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
-  "emphasisPhrases": zod.array(zod.string().min(1)).max(briefPatchRequestCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
+  "styleId": zod.string().min(briefPatchRequestCaptionsStyleIdMin).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
+  "emphasisPhrases": zod.array(zod.string().min(briefPatchRequestCaptionsEmphasisPhrasesItemMin)).max(briefPatchRequestCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
 }).optional(),
   "motionStyle": zod.strictObject({
   "textAnimation": zod.string().optional(),

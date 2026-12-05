@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const compositionDependencyReadOneBasisItemKeyMin = 1;
 export const compositionDependencyReadOneBasisItemKeyMax = 256;
 
 export const compositionDependencyReadOneBasisItemTokenMax = 65536;
@@ -18,7 +19,7 @@ export const compositionDependencyReadOneBasisItemTokenMax = 65536;
 export const CompositionDependencyRead = zod.union([zod.strictObject({
   "mode": zod.literal("guarded"),
   "basis": zod.array(zod.strictObject({
-  "key": zod.string().min(1).max(compositionDependencyReadOneBasisItemKeyMax),
+  "key": zod.string().min(compositionDependencyReadOneBasisItemKeyMin).max(compositionDependencyReadOneBasisItemKeyMax),
   "token": zod.string().max(compositionDependencyReadOneBasisItemTokenMax)
 })),
   "absentClipToken": zod.literal("null")

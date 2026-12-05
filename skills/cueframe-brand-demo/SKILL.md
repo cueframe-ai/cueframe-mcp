@@ -1,6 +1,7 @@
 ---
 name: cueframe-brand-demo
-description: Use when turning a local app into a brand-consistent product demo with CueFrame — extract the brand straight from the repo (colors/fonts/logo/motion), capture a Playwright walkthrough of the running app, and author a branded, auto-zoomed demo whose intro/outro/logo/colors/fonts/motion are frozen by CueFrame's engine — e.g. "make an on-brand demo of my app", "record my localhost and produce a branded launch video". This is the end-to-end brand pipeline over the CueFrame curated tools.
+description: >-
+  Use when turning a local app into an on-brand product demo: take the brand from the repo, record a walkthrough of the running app, and build a branded, auto-zoomed demo. Triggers on "make an on-brand demo of my app", "record my localhost and produce a branded launch video".
 ---
 
 # CueFrame — Brand demo recipe
@@ -89,8 +90,8 @@ carries full brand identity, not just colors/fonts):
 
 `colors{primary,secondary,accent,background,text}`, `headingFont`, `bodyFont`,
 `name`, `kitId` are required; everything else is optional. The response returns the
-kit `id` — that's the `brandKitId` you'll reference. **Show the founder the
-synthesized kit and let them override** before composing; the kit is the brand
+kit `id` — that's the `brandKitId` you'll reference. **Show the user the
+synthesized kit so they can override it** before anything composes against it; the kit is the brand
 contract for every clip.
 
 ## 2. Capture → one clean MP4

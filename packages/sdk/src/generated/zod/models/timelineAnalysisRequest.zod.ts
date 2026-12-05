@@ -9,14 +9,17 @@
  */
 import * as zod from 'zod';
 
+export const timelineAnalysisRequestWordsItemTextMin = 1;
 export const timelineAnalysisRequestWordsItemTextMax = 1000;
 
 export const timelineAnalysisRequestWordsItemTimelineStartMin = 0;
 
 export const timelineAnalysisRequestWordsItemTimelineEndMin = 0;
 
+export const timelineAnalysisRequestWordsItemClipIdMin = 1;
 export const timelineAnalysisRequestWordsItemClipIdMax = 256;
 
+export const timelineAnalysisRequestWordsItemPoolItemIdMin = 1;
 export const timelineAnalysisRequestWordsItemPoolItemIdMax = 256;
 
 export const timelineAnalysisRequestWordsItemSourceStartMin = 0;
@@ -25,21 +28,22 @@ export const timelineAnalysisRequestWordsItemSourceEndMin = 0;
 
 export const timelineAnalysisRequestWordsItemSpeakerIdOneMax = 256;
 
+export const timelineAnalysisRequestWordsMin = 1;
 export const timelineAnalysisRequestWordsMax = 12000;
 
 
 
 export const TimelineAnalysisRequest = zod.strictObject({
   "words": zod.array(zod.strictObject({
-  "text": zod.string().min(1).max(timelineAnalysisRequestWordsItemTextMax),
+  "text": zod.string().min(timelineAnalysisRequestWordsItemTextMin).max(timelineAnalysisRequestWordsItemTextMax),
   "timelineStart": zod.number().min(timelineAnalysisRequestWordsItemTimelineStartMin),
   "timelineEnd": zod.number().min(timelineAnalysisRequestWordsItemTimelineEndMin),
-  "clipId": zod.string().min(1).max(timelineAnalysisRequestWordsItemClipIdMax),
-  "poolItemId": zod.string().min(1).max(timelineAnalysisRequestWordsItemPoolItemIdMax),
+  "clipId": zod.string().min(timelineAnalysisRequestWordsItemClipIdMin).max(timelineAnalysisRequestWordsItemClipIdMax),
+  "poolItemId": zod.string().min(timelineAnalysisRequestWordsItemPoolItemIdMin).max(timelineAnalysisRequestWordsItemPoolItemIdMax),
   "sourceStart": zod.number().min(timelineAnalysisRequestWordsItemSourceStartMin),
   "sourceEnd": zod.number().min(timelineAnalysisRequestWordsItemSourceEndMin),
   "speakerId": zod.union([zod.string().max(timelineAnalysisRequestWordsItemSpeakerIdOneMax),zod.null()])
-})).min(1).max(timelineAnalysisRequestWordsMax)
+})).min(timelineAnalysisRequestWordsMin).max(timelineAnalysisRequestWordsMax)
 }).describe('A bounded merged timeline transcript for CueFrame edit analysis. The server selects the model; clients cannot provide a provider, API key, or model override.');
 
 export type TimelineAnalysisRequest = zod.input<typeof TimelineAnalysisRequest>;

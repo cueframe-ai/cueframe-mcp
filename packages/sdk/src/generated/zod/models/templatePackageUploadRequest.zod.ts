@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const templatePackageUploadRequestIdempotencyKeyMin = 1;
 export const templatePackageUploadRequestIdempotencyKeyMax = 128;
 
 export const templatePackageUploadRequestArchiveSha256RegExp = new RegExp('^[a-f0-9]{64}$');
@@ -18,7 +19,7 @@ export const templatePackageUploadRequestArchiveBytesMax = 134217728;
 
 
 export const TemplatePackageUploadRequest = zod.strictObject({
-  "idempotencyKey": zod.string().min(1).max(templatePackageUploadRequestIdempotencyKeyMax),
+  "idempotencyKey": zod.string().min(templatePackageUploadRequestIdempotencyKeyMin).max(templatePackageUploadRequestIdempotencyKeyMax),
   "archiveSha256": zod.string().regex(templatePackageUploadRequestArchiveSha256RegExp),
   "archiveBytes": zod.int().gt(templatePackageUploadRequestArchiveBytesExclusiveMin).max(templatePackageUploadRequestArchiveBytesMax)
 });

@@ -9,18 +9,21 @@
  */
 import * as zod from 'zod';
 
+export const editorialRunCommandRequestCommandIdMin = 1;
 export const editorialRunCommandRequestCommandIdMax = 128;
 
+export const editorialRunCommandRequestRunIdMin = 1;
 export const editorialRunCommandRequestRunIdMax = 128;
 
+export const editorialRunCommandRequestExpectedRevisionMin = 1;
 export const editorialRunCommandRequestExpectedRevisionMax = 128;
 
 
 
 export const EditorialRunCommandRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialRunCommandRequestCommandIdMax),
-  "runId": zod.string().min(1).max(editorialRunCommandRequestRunIdMax),
-  "expectedRevision": zod.string().min(1).max(editorialRunCommandRequestExpectedRevisionMax)
+  "commandId": zod.string().min(editorialRunCommandRequestCommandIdMin).max(editorialRunCommandRequestCommandIdMax),
+  "runId": zod.string().min(editorialRunCommandRequestRunIdMin).max(editorialRunCommandRequestRunIdMax),
+  "expectedRevision": zod.string().min(editorialRunCommandRequestExpectedRevisionMin).max(editorialRunCommandRequestExpectedRevisionMax)
 });
 
 export type EditorialRunCommandRequest = zod.input<typeof EditorialRunCommandRequest>;

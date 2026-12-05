@@ -12,6 +12,7 @@ import { ComponentManifest } from './componentManifest.zod';
 import { ComponentPlacement } from './componentPlacement.zod';
 import { Format } from './format.zod';
 
+export const componentUpdateResponseNameMin = 1;
 export const componentUpdateResponseNameMax = 200;
 
 export const componentUpdateResponseDescriptionMax = 2000;
@@ -30,7 +31,7 @@ export const componentUpdateResponsePlacementsPinnedToPreviousMax = 900719925474
 
 
 export const ComponentUpdateResponse = zod.strictObject({
-  "name": zod.string().min(1).max(componentUpdateResponseNameMax),
+  "name": zod.string().min(componentUpdateResponseNameMin).max(componentUpdateResponseNameMax),
   "description": zod.string().max(componentUpdateResponseDescriptionMax),
   "category": zod.enum(['text', 'effects', 'transitions', 'layouts', 'backgrounds', 'ui-blocks', 'scenes']),
   "propSchema": zod.record(zod.string(), zod.unknown()),

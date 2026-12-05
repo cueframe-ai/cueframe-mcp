@@ -9,11 +9,12 @@
  */
 import * as zod from 'zod';
 
+export const muxCancelRequestJobIdMin = 1;
 
 
 
 export const MuxCancelRequest = zod.strictObject({
-  "jobId": zod.string().min(1)
+  "jobId": zod.string().min(muxCancelRequestJobIdMin)
 }).describe('Cancel only this admitted mux attempt. A later retry has a different jobId.');
 
 export type MuxCancelRequest = zod.input<typeof MuxCancelRequest>;

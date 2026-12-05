@@ -9,10 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const resourceSearchRequestQueryMin = 1;
 export const resourceSearchRequestQueryMax = 200;
 
+export const resourceSearchRequestQueriesItemMin = 1;
 export const resourceSearchRequestQueriesItemMax = 200;
 
+export const resourceSearchRequestQueriesMin = 1;
 export const resourceSearchRequestQueriesMax = 10;
 
 export const resourceSearchRequestLimitExclusiveMin = 0;
@@ -31,8 +34,8 @@ export const resourceSearchRequestDurationSecMaxExclusiveMin = 0;
 
 
 export const ResourceSearchRequest = zod.strictObject({
-  "query": zod.string().min(1).max(resourceSearchRequestQueryMax).optional(),
-  "queries": zod.array(zod.string().min(1).max(resourceSearchRequestQueriesItemMax)).min(1).max(resourceSearchRequestQueriesMax).optional(),
+  "query": zod.string().min(resourceSearchRequestQueryMin).max(resourceSearchRequestQueryMax).optional(),
+  "queries": zod.array(zod.string().min(resourceSearchRequestQueriesItemMin).max(resourceSearchRequestQueriesItemMax)).min(resourceSearchRequestQueriesMin).max(resourceSearchRequestQueriesMax).optional(),
   "kind": zod.enum(['video', 'photo', 'sfx', 'gif']).optional(),
   "provider": zod.enum(['pexels', 'pixabay', 'freesound', 'klipy']).optional(),
   "limit": zod.int().gt(resourceSearchRequestLimitExclusiveMin).max(resourceSearchRequestLimitMax).optional(),

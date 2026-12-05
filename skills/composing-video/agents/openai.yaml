@@ -1,6 +1,6 @@
 interface:
   display_name: "Composing video"
-  short_description: "Use when choosing how to author or assemble a CueFrame video from footage…"
+  short_description: "Use when making a new video with CueFrame from footage, product actions, type…"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $composing-video when choosing how to author or assemble a CueFrame video from footage, product actions, typography, diagrams, original motion or mixed media."
+  default_prompt: "Use $composing-video when making a new video with CueFrame from footage, product actions, type, diagrams, original motion or mixed media: a launch, promo, teaser, reel, explainer, demo or talking-head piece."

@@ -9,8 +9,10 @@
  */
 import * as zod from 'zod';
 
+export const editorialInspectFrameRequestCommandIdMin = 1;
 export const editorialInspectFrameRequestCommandIdMax = 128;
 
+export const editorialInspectFrameRequestMediaIdMin = 1;
 export const editorialInspectFrameRequestMediaIdMax = 128;
 
 export const editorialInspectFrameRequestFrameMin = 0;
@@ -19,8 +21,8 @@ export const editorialInspectFrameRequestFrameMax = 9007199254740991;
 
 
 export const EditorialInspectFrameRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialInspectFrameRequestCommandIdMax),
-  "mediaId": zod.string().min(1).max(editorialInspectFrameRequestMediaIdMax),
+  "commandId": zod.string().min(editorialInspectFrameRequestCommandIdMin).max(editorialInspectFrameRequestCommandIdMax),
+  "mediaId": zod.string().min(editorialInspectFrameRequestMediaIdMin).max(editorialInspectFrameRequestMediaIdMax),
   "frame": zod.int().min(editorialInspectFrameRequestFrameMin).max(editorialInspectFrameRequestFrameMax)
 });
 

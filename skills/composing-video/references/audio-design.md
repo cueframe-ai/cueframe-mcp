@@ -11,8 +11,8 @@ perceived immersion than without (Kock & Louven), and audio-aware models consist
 beat vision-only models at predicting short-video engagement (VQualA 2025) — the
 soundtrack is a measurable share of whether anyone keeps watching.
 
-0. **Who owns time — pick the rhythm authority FIRST.** Before any hit or bed,
-   decide what the cut serves. A film has ONE rhythm authority (word timings, beat
+0. **Who owns time — pick the rhythm authority first.** Hits and beds follow
+   from what the cut serves. A film has ONE rhythm authority (word timings, beat
    maps, and shot boundaries are the same TYPE — a temporal grid; pick which one
    drives). **VO-driven** (a narration film): cut every beat boundary to the
    *voice* (author the script first for a narrated piece, then read the word grid

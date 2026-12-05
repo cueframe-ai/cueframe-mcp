@@ -9,12 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const exemplarUploadsRequestCountMin = 1;
 export const exemplarUploadsRequestCountMax = 24;
 
 
 
 export const ExemplarUploadsRequest = zod.strictObject({
-  "count": zod.int().min(1).max(exemplarUploadsRequestCountMax),
+  "count": zod.int().min(exemplarUploadsRequestCountMin).max(exemplarUploadsRequestCountMax),
   "contentType": zod.enum(['image/jpeg', 'image/png']).optional(),
   "includeContactSheet": zod.boolean().optional()
 }).describe('POST /brand-kits/exemplar-uploads body. Reserve presigned PUT slots for curated reference frames (≤720px recommended — they are vision input tokens downstream).');

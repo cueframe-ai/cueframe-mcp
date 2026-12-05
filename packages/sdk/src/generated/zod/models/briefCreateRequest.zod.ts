@@ -15,9 +15,11 @@ import { BriefGates } from './briefGates.zod';
 import { Format } from './format.zod';
 import { TimelineClip } from './timelineClip.zod';
 
+export const briefCreateRequestProjectIdMin = 1;
 
 export const briefCreateRequestNameMax = 200;
 
+export const briefCreateRequestGoalMin = 1;
 export const briefCreateRequestGoalMax = 2000;
 
 export const briefCreateRequestAudienceMax = 500;
@@ -39,12 +41,15 @@ export const briefCreateRequestCaptionMax = 2000;
 
 export const briefCreateRequestBeatsMax = 24;
 
+export const briefCreateRequestMustIncludesItemMin = 1;
 
 export const briefCreateRequestMustIncludesMax = 24;
 
 export const briefCreateRequestReferencesMax = 12;
 
+export const briefCreateRequestCaptionsStyleIdMin = 1;
 
+export const briefCreateRequestCaptionsEmphasisPhrasesItemMin = 1;
 
 export const briefCreateRequestCaptionsEmphasisPhrasesMax = 24;
 
@@ -55,9 +60,9 @@ export const briefCreateRequestExclusionsMax = 8;
 
 
 export const BriefCreateRequest = zod.strictObject({
-  "projectId": zod.string().min(1),
+  "projectId": zod.string().min(briefCreateRequestProjectIdMin),
   "name": zod.string().max(briefCreateRequestNameMax).optional(),
-  "goal": zod.string().min(1).max(briefCreateRequestGoalMax).describe('What the video must accomplish.'),
+  "goal": zod.string().min(briefCreateRequestGoalMin).max(briefCreateRequestGoalMax).describe('What the video must accomplish.'),
   "audience": zod.string().max(briefCreateRequestAudienceMax).optional(),
   "platform": zod.string().max(briefCreateRequestPlatformMax).optional(),
   "format": Format.optional(),
@@ -68,11 +73,11 @@ export const BriefCreateRequest = zod.strictObject({
   "hook": zod.string().max(briefCreateRequestHookMax).optional(),
   "caption": zod.string().max(briefCreateRequestCaptionMax).optional(),
   "beats": zod.array(BriefBeat).max(briefCreateRequestBeatsMax).optional(),
-  "mustIncludes": zod.array(zod.string().min(1)).max(briefCreateRequestMustIncludesMax).optional(),
+  "mustIncludes": zod.array(zod.string().min(briefCreateRequestMustIncludesItemMin)).max(briefCreateRequestMustIncludesMax).optional(),
   "references": zod.array(zod.string()).max(briefCreateRequestReferencesMax).optional(),
   "captions": zod.strictObject({
-  "styleId": zod.string().min(1).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
-  "emphasisPhrases": zod.array(zod.string().min(1)).max(briefCreateRequestCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
+  "styleId": zod.string().min(briefCreateRequestCaptionsStyleIdMin).optional().describe('Caption style id (e.g. \'serif-emphasis@1\').'),
+  "emphasisPhrases": zod.array(zod.string().min(briefCreateRequestCaptionsEmphasisPhrasesItemMin)).max(briefCreateRequestCaptionsEmphasisPhrasesMax).optional().describe('Phrases rendered in the caption EMPHASIS style (the big-serif treatment). Matched against the transcript; drives CaptionWord.emphasis.')
 }).optional(),
   "motionStyle": zod.strictObject({
   "textAnimation": zod.string().optional(),
