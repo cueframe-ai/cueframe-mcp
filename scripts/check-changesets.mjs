@@ -21,6 +21,8 @@
 //
 // Baseline: `--base <rev>` / CHANGESET_BASE (CI passes the pull request's base sha, or the push's `before`),
 // else the merge-base with origin/main. Everything in base...HEAD counts, so each commit of a PR is covered.
+// A main → staging sync (HEAD contains origin/main, the base does not) carries main's released versions and
+// CHANGELOGs: there only what differs from main counts, covered by the changesets pending beyond main.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -122,11 +124,35 @@ function resolveBase(root, requested) {
   return git(root, ['merge-base', 'HEAD', originMain]).trim();
 }
 
-/** Run the check for the branch at `root` against `base`. */
-export async function checkChangesets(root, { base = process.env.CHANGESET_BASE } = {}) {
+/**
+ * `main`'s commit when this branch syncs it into another base (a main → staging sync PR): HEAD contains
+ * `main` and the base does not. Otherwise null.
+ */
+function syncedMain(root, baseSha, main) {
+  let mainSha;
+  try { mainSha = git(root, ['rev-parse', '--verify', '--quiet', `${main}^{commit}`]).trim(); } catch { return null; }
+  const isAncestor = (a, b) => { try { git(root, ['merge-base', '--is-ancestor', a, b]); return true; } catch { return false; } };
+  return isAncestor(mainSha, 'HEAD') && !isAncestor(mainSha, baseSha) ? mainSha : null;
+}
+
+/**
+ * Run the check for the branch at `root` against `base`. On a sync of `main` into another base, what the
+ * branch shares with `main` was reviewed and released there: a file whose content at HEAD equals `main`'s,
+ * and a `version` equal to `main`'s, are not this branch's change, and the changesets pending on the branch
+ * beyond `main` (the base's own, plus any it adds) cover what the merge combines.
+ */
+export async function checkChangesets(root, { base = process.env.CHANGESET_BASE, main = 'origin/main' } = {}) {
   const baseSha = resolveBase(root, base);
-  const changedFiles = git(root, ['diff', '--name-only', '--no-renames', `${baseSha}...HEAD`]).split('\n').filter(Boolean);
-  const changesets = changedFiles
+  const diffNames = (range) => git(root, ['diff', '--name-only', '--no-renames', range]).split('\n').filter(Boolean);
+  let changedFiles = diffNames(`${baseSha}...HEAD`);
+  let changesetFiles = changedFiles;
+  const mainSha = syncedMain(root, baseSha, main);
+  if (mainSha) {
+    changesetFiles = diffNames(`${mainSha}...HEAD`);
+    const beyondMain = new Set(changesetFiles);
+    changedFiles = changedFiles.filter((f) => beyondMain.has(f));
+  }
+  const changesets = changesetFiles
     .filter((f) => /^\.changeset\/[^/]+\.md$/.test(f) && f !== '.changeset/README.md' && existsSync(resolve(root, f)))
     .map((file) => ({ file, ...parseChangeset(readFileSync(resolve(root, file), 'utf8')) }));
   const versionEdits = [];
@@ -135,7 +161,9 @@ export async function checkChangesets(root, { base = process.env.CHANGESET_BASE 
     try { from = JSON.parse(git(root, ['show', `${baseSha}:${file}`])).version; } catch { /* new package */ }
     const current = existsSync(resolve(root, file)) ? JSON.parse(readFileSync(resolve(root, file), 'utf8')) : null;
     const to = current?.version ?? null;
-    if (from !== null && to !== null && from !== to) versionEdits.push({ file, name: current.name, from, to });
+    let onMain = null;
+    if (mainSha) try { onMain = JSON.parse(git(root, ['show', `${mainSha}:${file}`])).version; } catch { /* not on main */ }
+    if (from !== null && to !== null && from !== to && to !== onMain) versionEdits.push({ file, name: current.name, from, to });
   }
   const planned = versionEdits.length ? await plannedAt(root, baseSha) : new Map();
   return { base: baseSha, changedFiles, changesets, problems: changesetProblems({ changedFiles, changesets, versionEdits, planned }) };
