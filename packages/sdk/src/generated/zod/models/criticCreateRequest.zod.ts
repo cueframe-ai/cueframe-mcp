@@ -9,7 +9,9 @@
  */
 import * as zod from 'zod';
 
+export const criticCreateRequestCriticIdMin = 1;
 
+export const criticCreateRequestLabelMin = 1;
 
 export const criticCreateRequestFloorMin = 0;
 export const criticCreateRequestFloorMax = 10;
@@ -19,8 +21,8 @@ export const criticCreateRequestReferenceMediaIdsMax = 6;
 
 
 export const CriticCreateRequest = zod.strictObject({
-  "criticId": zod.string().min(1).describe('Stable client id; re-registering the same id UPSERTS.'),
-  "label": zod.string().min(1),
+  "criticId": zod.string().min(criticCreateRequestCriticIdMin).describe('Stable client id; re-registering the same id UPSERTS.'),
+  "label": zod.string().min(criticCreateRequestLabelMin),
   "tier": zod.enum(['rules', 'rubric', 'evaluator']),
   "floor": zod.number().min(criticCreateRequestFloorMin).max(criticCreateRequestFloorMax).optional().describe('Score below this routes a refine like a built-in criterion. Defaults to 6.'),
   "rules": zod.array(zod.record(zod.string(), zod.unknown())).optional().describe('tier "rules": declarative ClientRule[] (data).'),

@@ -19,31 +19,36 @@ import {
  * External source discovery through the pinned maintained client. Supply all exact snapshot fields or omit all to select the current organization snapshot. Results retain upstream ranking, search scope, limitations and unverified upstream preview provenance. Discovery never installs source or marks it CueFrame compatible.
  * @summary Discover external HyperFrames candidates
  */
+export const searchRegistryItemsQueryRegistryOriginMin = 1;
 export const searchRegistryItemsQueryRegistryOriginMax = 2048;
 
 export const searchRegistryItemsQuerySourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
 export const searchRegistryItemsQueryInventorySha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const searchRegistryItemsQueryCliArtifactSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const searchRegistryItemsQueryQueryMin = 1;
 export const searchRegistryItemsQueryQueryMax = 500;
 
+export const searchRegistryItemsQueryTagMin = 1;
 export const searchRegistryItemsQueryTagMax = 255;
 
+export const searchRegistryItemsQueryLimitMin = 1;
 export const searchRegistryItemsQueryLimitMax = 100;
 
+export const searchRegistryItemsQueryCursorMin = 1;
 export const searchRegistryItemsQueryCursorMax = 4096;
 
 
 
 export const SearchRegistryItemsQueryParams = zod.object({
-  "registryOrigin": zod.string().min(1).max(searchRegistryItemsQueryRegistryOriginMax).optional(),
+  "registryOrigin": zod.string().min(searchRegistryItemsQueryRegistryOriginMin).max(searchRegistryItemsQueryRegistryOriginMax).optional(),
   "sourceCommit": zod.string().regex(searchRegistryItemsQuerySourceCommitRegExp).optional(),
   "inventorySha256": zod.string().regex(searchRegistryItemsQueryInventorySha256RegExp).optional(),
   "cliArtifactSha256": zod.string().regex(searchRegistryItemsQueryCliArtifactSha256RegExp).optional(),
-  "query": zod.string().min(1).max(searchRegistryItemsQueryQueryMax).optional(),
+  "query": zod.string().min(searchRegistryItemsQueryQueryMin).max(searchRegistryItemsQueryQueryMax).optional(),
   "itemType": zod.enum(['block', 'component', 'example']).optional(),
-  "tag": zod.string().min(1).max(searchRegistryItemsQueryTagMax).optional(),
-  "limit": zod.int().min(1).max(searchRegistryItemsQueryLimitMax).optional(),
-  "cursor": zod.string().min(1).max(searchRegistryItemsQueryCursorMax).optional()
+  "tag": zod.string().min(searchRegistryItemsQueryTagMin).max(searchRegistryItemsQueryTagMax).optional(),
+  "limit": zod.int().min(searchRegistryItemsQueryLimitMin).max(searchRegistryItemsQueryLimitMax).optional(),
+  "cursor": zod.string().min(searchRegistryItemsQueryCursorMin).max(searchRegistryItemsQueryCursorMax).optional()
 })
 
 /**
@@ -57,6 +62,7 @@ export const GetRegistryItemParams = zod.object({
   "name": zod.string().regex(getRegistryItemPathNameRegExp)
 })
 
+export const getRegistryItemQueryRegistryOriginMin = 1;
 export const getRegistryItemQueryRegistryOriginMax = 2048;
 
 export const getRegistryItemQuerySourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
@@ -65,7 +71,7 @@ export const getRegistryItemQueryCliArtifactSha256RegExp = new RegExp('^[a-f0-9]
 
 
 export const GetRegistryItemQueryParams = zod.object({
-  "registryOrigin": zod.string().min(1).max(getRegistryItemQueryRegistryOriginMax).optional(),
+  "registryOrigin": zod.string().min(getRegistryItemQueryRegistryOriginMin).max(getRegistryItemQueryRegistryOriginMax).optional(),
   "sourceCommit": zod.string().regex(getRegistryItemQuerySourceCommitRegExp).optional(),
   "inventorySha256": zod.string().regex(getRegistryItemQueryInventorySha256RegExp).optional(),
   "cliArtifactSha256": zod.string().regex(getRegistryItemQueryCliArtifactSha256RegExp).optional()
@@ -81,12 +87,13 @@ export const AcquireRegistryItemBody = AcquireRegistryItemRequest
  * Reads only this organization’s immutable receipt, verifies archive/source closure, and returns exact bounded source text plus an expiring owned archive link. Large or binary files remain explicitly identified in the file manifest.
  * @summary Read an owned acquisition and bounded source bytes
  */
+export const getRegistryAcquisitionPathReceiptIdMin = 1;
 export const getRegistryAcquisitionPathReceiptIdMax = 128;
 
 
 
 export const GetRegistryAcquisitionParams = zod.object({
-  "receiptId": zod.string().min(1).max(getRegistryAcquisitionPathReceiptIdMax)
+  "receiptId": zod.string().min(getRegistryAcquisitionPathReceiptIdMin).max(getRegistryAcquisitionPathReceiptIdMax)
 })
 
 /**

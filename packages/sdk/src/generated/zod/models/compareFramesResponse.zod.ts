@@ -84,11 +84,13 @@ export const compareFramesResponseComparisonImagesItemHeightExclusiveMin = 0;
 export const compareFramesResponseComparisonImagesItemHeightMax = 9007199254740991;
 
 export const compareFramesResponseComparisonImagesItemArtifactSha256RegExp = new RegExp('^sha256:[0-9a-f]{64}$');
+export const compareFramesResponseComparisonImagesItemPngBase64Min = 1;
 export const compareFramesResponseComparisonImagesItemPngBase64Max = 8388608;
 
 export const compareFramesResponseComparisonImagesItemByteLengthExclusiveMin = 0;
 export const compareFramesResponseComparisonImagesItemByteLengthMax = 6291456;
 
+export const compareFramesResponseComparisonImagesMin = 1;
 export const compareFramesResponseComparisonImagesMax = 3;
 
 
@@ -159,9 +161,9 @@ export const CompareFramesResponse = zod.strictObject({
   "width": zod.int().gt(compareFramesResponseComparisonImagesItemWidthExclusiveMin).max(compareFramesResponseComparisonImagesItemWidthMax),
   "height": zod.int().gt(compareFramesResponseComparisonImagesItemHeightExclusiveMin).max(compareFramesResponseComparisonImagesItemHeightMax),
   "artifactSha256": zod.string().regex(compareFramesResponseComparisonImagesItemArtifactSha256RegExp),
-  "pngBase64": zod.string().min(1).max(compareFramesResponseComparisonImagesItemPngBase64Max),
+  "pngBase64": zod.string().min(compareFramesResponseComparisonImagesItemPngBase64Min).max(compareFramesResponseComparisonImagesItemPngBase64Max),
   "byteLength": zod.int().gt(compareFramesResponseComparisonImagesItemByteLengthExclusiveMin).max(compareFramesResponseComparisonImagesItemByteLengthMax)
-})).min(1).max(compareFramesResponseComparisonImagesMax)
+})).min(compareFramesResponseComparisonImagesMin).max(compareFramesResponseComparisonImagesMax)
 })
 });
 

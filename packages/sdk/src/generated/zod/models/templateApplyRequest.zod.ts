@@ -13,16 +13,22 @@ import { TemplateMediaValue } from './templateMediaValue.zod';
 export const templateApplyRequestDocumentSha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const templateApplyRequestInsertStartTimeMin = 0;
 
+export const templateApplyRequestInsertIdPrefixMin = 1;
 
 export const templateApplyRequestExpectedRevisionMin = 0;
 export const templateApplyRequestExpectedRevisionMax = 9007199254740991;
 
+export const templateApplyRequestCommandIdMin = 1;
 export const templateApplyRequestCommandIdMax = 128;
 
 export const templateApplyRequestExpectedBrandIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const templateApplyRequestProjectIdMin = 1;
 
 export const templateApplyRequestValuesDefault = {};
 export const templateApplyRequestMediaDefault = {};
+export const templateApplyRequestPresetMin = 1;
+
+export const templateApplyRequestBrandKitIdMin = 1;
 
 
 
@@ -30,18 +36,18 @@ export const TemplateApplyRequest = zod.strictObject({
   "documentSha256": zod.string().regex(templateApplyRequestDocumentSha256RegExp).optional(),
   "insert": zod.strictObject({
   "startTime": zod.number().min(templateApplyRequestInsertStartTimeMin),
-  "idPrefix": zod.string().min(1)
+  "idPrefix": zod.string().min(templateApplyRequestInsertIdPrefixMin)
 }).optional(),
   "expectedRevision": zod.int().min(templateApplyRequestExpectedRevisionMin).max(templateApplyRequestExpectedRevisionMax).optional(),
-  "commandId": zod.string().min(1).max(templateApplyRequestCommandIdMax).optional(),
+  "commandId": zod.string().min(templateApplyRequestCommandIdMin).max(templateApplyRequestCommandIdMax).optional(),
   "componentExecutionVersions": zod.union([zod.tuple([zod.literal(3)]),zod.tuple([zod.literal(3),
 zod.literal(4)])]).optional(),
   "expectedBrandIdentity": zod.string().regex(templateApplyRequestExpectedBrandIdentityRegExp).optional(),
-  "projectId": zod.string().min(1),
+  "projectId": zod.string().min(templateApplyRequestProjectIdMin),
   "values": zod.record(zod.string(), zod.unknown()).default(templateApplyRequestValuesDefault),
   "media": zod.record(zod.string(), TemplateMediaValue).default(templateApplyRequestMediaDefault),
-  "preset": zod.string().min(1).optional(),
-  "brandKitId": zod.string().min(1).optional()
+  "preset": zod.string().min(templateApplyRequestPresetMin).optional(),
+  "brandKitId": zod.string().min(templateApplyRequestBrandKitIdMin).optional()
 });
 
 export type TemplateApplyRequest = zod.input<typeof TemplateApplyRequest>;

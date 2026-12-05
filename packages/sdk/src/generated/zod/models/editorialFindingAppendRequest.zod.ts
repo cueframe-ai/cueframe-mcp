@@ -9,14 +9,19 @@
  */
 import * as zod from 'zod';
 
+export const editorialFindingAppendRequestCommandIdMin = 1;
 export const editorialFindingAppendRequestCommandIdMax = 128;
 
+export const editorialFindingAppendRequestRunIdMin = 1;
 export const editorialFindingAppendRequestRunIdMax = 128;
 
+export const editorialFindingAppendRequestRangeMediaIdMin = 1;
 export const editorialFindingAppendRequestRangeMediaIdMax = 128;
 
+export const editorialFindingAppendRequestRangeRepresentationIdentityMin = 1;
 export const editorialFindingAppendRequestRangeRepresentationIdentityMax = 128;
 
+export const editorialFindingAppendRequestRangeRepresentationRevisionMin = 1;
 export const editorialFindingAppendRequestRangeRepresentationRevisionMax = 128;
 
 export const editorialFindingAppendRequestRangeFrames0ItemMin = 0;
@@ -31,43 +36,50 @@ export const editorialFindingAppendRequestRangeTimebaseNumMax = 9007199254740991
 export const editorialFindingAppendRequestRangeTimebaseDenExclusiveMin = 0;
 export const editorialFindingAppendRequestRangeTimebaseDenMax = 9007199254740991;
 
+export const editorialFindingAppendRequestEvidenceIdsItemMin = 1;
 export const editorialFindingAppendRequestEvidenceIdsItemMax = 128;
 
+export const editorialFindingAppendRequestEvidenceIdsMin = 1;
 export const editorialFindingAppendRequestEvidenceIdsMax = 12;
 
+export const editorialFindingAppendRequestObservationMin = 1;
 export const editorialFindingAppendRequestObservationMax = 1000;
 
+export const editorialFindingAppendRequestRationaleMin = 1;
 export const editorialFindingAppendRequestRationaleMax = 1000;
 
+export const editorialFindingAppendRequestUncertaintyMin = 1;
 export const editorialFindingAppendRequestUncertaintyMax = 1000;
 
+export const editorialFindingAppendRequestProvenanceRuntimeSessionIdMin = 1;
 export const editorialFindingAppendRequestProvenanceRuntimeSessionIdMax = 128;
 
+export const editorialFindingAppendRequestSupersedesIdMin = 1;
 export const editorialFindingAppendRequestSupersedesIdMax = 128;
 
 
 
 export const EditorialFindingAppendRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialFindingAppendRequestCommandIdMax),
-  "runId": zod.string().min(1).max(editorialFindingAppendRequestRunIdMax),
+  "commandId": zod.string().min(editorialFindingAppendRequestCommandIdMin).max(editorialFindingAppendRequestCommandIdMax),
+  "runId": zod.string().min(editorialFindingAppendRequestRunIdMin).max(editorialFindingAppendRequestRunIdMax),
   "range": zod.strictObject({
-  "mediaId": zod.string().min(1).max(editorialFindingAppendRequestRangeMediaIdMax),
-  "representationIdentity": zod.string().min(1).max(editorialFindingAppendRequestRangeRepresentationIdentityMax),
-  "representationRevision": zod.string().min(1).max(editorialFindingAppendRequestRangeRepresentationRevisionMax),
+  "mediaId": zod.string().min(editorialFindingAppendRequestRangeMediaIdMin).max(editorialFindingAppendRequestRangeMediaIdMax),
+  "representationIdentity": zod.string().min(editorialFindingAppendRequestRangeRepresentationIdentityMin).max(editorialFindingAppendRequestRangeRepresentationIdentityMax),
+  "representationRevision": zod.string().min(editorialFindingAppendRequestRangeRepresentationRevisionMin).max(editorialFindingAppendRequestRangeRepresentationRevisionMax),
   "frames": zod.tuple([zod.int().min(editorialFindingAppendRequestRangeFrames0ItemMin).max(editorialFindingAppendRequestRangeFrames0ItemMax),
 zod.int().min(editorialFindingAppendRequestRangeFrames1ItemMin).max(editorialFindingAppendRequestRangeFrames1ItemMax)]),
   "timebaseNum": zod.int().gt(editorialFindingAppendRequestRangeTimebaseNumExclusiveMin).max(editorialFindingAppendRequestRangeTimebaseNumMax),
   "timebaseDen": zod.int().gt(editorialFindingAppendRequestRangeTimebaseDenExclusiveMin).max(editorialFindingAppendRequestRangeTimebaseDenMax)
 }),
-  "evidenceIds": zod.array(zod.string().min(1).max(editorialFindingAppendRequestEvidenceIdsItemMax)).min(1).max(editorialFindingAppendRequestEvidenceIdsMax),
-  "observation": zod.string().min(1).max(editorialFindingAppendRequestObservationMax),
+  "evidenceIds": zod.array(zod.string().min(editorialFindingAppendRequestEvidenceIdsItemMin).max(editorialFindingAppendRequestEvidenceIdsItemMax)).min(editorialFindingAppendRequestEvidenceIdsMin).max(editorialFindingAppendRequestEvidenceIdsMax),
+  "observation": zod.string().min(editorialFindingAppendRequestObservationMin).max(editorialFindingAppendRequestObservationMax),
   "outcome": zod.enum(['useful', 'nothing_useful', 'uncertain']),
-  "rationale": zod.string().min(1).max(editorialFindingAppendRequestRationaleMax).optional(),
-  "uncertainty": zod.string().min(1).max(editorialFindingAppendRequestUncertaintyMax).optional(),
+  "rationale": zod.string().min(editorialFindingAppendRequestRationaleMin).max(editorialFindingAppendRequestRationaleMax).optional(),
+  "uncertainty": zod.string().min(editorialFindingAppendRequestUncertaintyMin).max(editorialFindingAppendRequestUncertaintyMax).optional(),
   "provenance": zod.strictObject({
-  "runtimeSessionId": zod.string().min(1).max(editorialFindingAppendRequestProvenanceRuntimeSessionIdMax).optional()
+  "runtimeSessionId": zod.string().min(editorialFindingAppendRequestProvenanceRuntimeSessionIdMin).max(editorialFindingAppendRequestProvenanceRuntimeSessionIdMax).optional()
 }).optional(),
-  "supersedesId": zod.string().min(1).max(editorialFindingAppendRequestSupersedesIdMax).optional()
+  "supersedesId": zod.string().min(editorialFindingAppendRequestSupersedesIdMin).max(editorialFindingAppendRequestSupersedesIdMax).optional()
 });
 
 export type EditorialFindingAppendRequest = zod.input<typeof EditorialFindingAppendRequest>;

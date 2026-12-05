@@ -31,14 +31,16 @@ export const RepinComponentBody = NativeUpgradeRequest
  * Fetch the exact saved version of a builtin library item by collection, id, and 64-character revision hash. Call it with an identity from the component library to pin a graphic or template's source before using it.
  * @summary Resolve an exact builtin library artifact
  */
+export const resolveBuiltinComponentQueryCollectionMin = 1;
 
+export const resolveBuiltinComponentQueryIdMin = 1;
 
 export const resolveBuiltinComponentQueryRevisionRegExp = new RegExp('^[a-f0-9]{64}$');
 
 
 export const ResolveBuiltinComponentQueryParams = zod.object({
-  "collection": zod.string().min(1),
-  "id": zod.string().min(1),
+  "collection": zod.string().min(resolveBuiltinComponentQueryCollectionMin),
+  "id": zod.string().min(resolveBuiltinComponentQueryIdMin),
   "revision": zod.string().regex(resolveBuiltinComponentQueryRevisionRegExp)
 })
 

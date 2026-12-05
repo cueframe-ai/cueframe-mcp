@@ -11,8 +11,10 @@ import * as zod from 'zod';
 import { CompositionConcurrency } from './compositionConcurrency.zod';
 import { Format } from './format.zod';
 
+export const componentUpdateRequestComponentIdMin = 1;
 export const componentUpdateRequestComponentIdMax = 200;
 
+export const componentUpdateRequestNameMin = 1;
 export const componentUpdateRequestNameMax = 200;
 
 export const componentUpdateRequestDescriptionMax = 2000;
@@ -21,13 +23,17 @@ export const componentUpdateRequestEjectedFromMax = 200;
 
 export const componentUpdateRequestDurationInFramesExclusiveMin = 0;
 
+export const componentUpdateRequestSourceComponentIdMin = 1;
 export const componentUpdateRequestSourceComponentIdMax = 128;
 
 
 export const componentUpdateRequestSourceComponentIdRegExp = new RegExp('^[a-zA-Z0-9][a-zA-Z0-9._-]*$');
+export const componentUpdateRequestSourceTemplateMin = 1;
 export const componentUpdateRequestSourceTemplateMax = 2000000;
 
+export const componentUpdateRequestSourceManifestAssetsMimeTypesItemMin = 1;
 
+export const componentUpdateRequestSourceManifestAssetsMimeTypesMin = 1;
 
 export const componentUpdateRequestSourceManifestAssetsMediaDemandThreeMaxProjectedWidthRatioExclusiveMin = 0;
 export const componentUpdateRequestSourceManifestAssetsMediaDemandThreeMaxProjectedWidthRatioMax = 64;
@@ -43,10 +49,13 @@ export const componentUpdateRequestSourceManifestAssetsMediaDemandThreeMinVisibl
 export const componentUpdateRequestSourceManifestAssetsMediaDemandThreeMinVisibleSourceHeightRatioExclusiveMin = 0;
 export const componentUpdateRequestSourceManifestAssetsMediaDemandThreeMinVisibleSourceHeightRatioMax = 1;
 
+export const componentUpdateRequestSourceDefinitionBrandBindingsItemPropPathMin = 1;
 export const componentUpdateRequestSourceDefinitionBrandBindingsItemPropPathMax = 128;
 
+export const componentUpdateRequestSourceDefinitionBrandBindingsItemCssVarMin = 1;
 export const componentUpdateRequestSourceDefinitionBrandBindingsItemCssVarMax = 128;
 
+export const componentUpdateRequestSourceDefinitionBrandBindingsItemBrandKitPathMin = 1;
 export const componentUpdateRequestSourceDefinitionBrandBindingsItemBrandKitPathMax = 128;
 
 export const componentUpdateRequestSourceDefinitionTimingDefaultDurationFramesExclusiveMin = 0;
@@ -58,6 +67,7 @@ export const componentUpdateRequestSourceDefinitionTimingMinDurationSecExclusive
 
 export const componentUpdateRequestSourceDefinitionTimingMaxDurationSecExclusiveMin = 0;
 
+export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemNameMin = 1;
 export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemNameMax = 128;
 
 export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMinMin = 0;
@@ -66,12 +76,17 @@ export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsIte
 export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMaxExclusiveMin = 0;
 export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMaxMax = 9007199254740991;
 
+export const componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsMin = 1;
 
+export const componentUpdateRequestSourceDefinitionCapabilitiesMin = 1;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsItemNameMin = 1;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemNameMax = 128;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathItemMin = 1;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathItemMax = 128;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathMin = 1;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathMax = 16;
 
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMinMin = 0;
@@ -80,7 +95,9 @@ export const componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityM
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMaxExclusiveMin = 0;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMaxMax = 9007199254740991;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsItemMimeTypesItemMin = 1;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsItemMimeTypesMin = 1;
 
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMaxProjectedWidthRatioExclusiveMin = 0;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMaxProjectedWidthRatioMax = 64;
@@ -96,17 +113,21 @@ export const componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandT
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceHeightRatioExclusiveMin = 0;
 export const componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceHeightRatioMax = 1;
 
+export const componentUpdateRequestSourceDefinitionMediaBindingsMin = 1;
 
 export const componentUpdateRequestSourceDefinitionPreviewAssetsOneUrlRegExp = new RegExp('^https:\\/\\/.*');
 export const componentUpdateRequestSourceDefinitionPreviewAssetsOneSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentUpdateRequestSourceDefinitionPreviewAssetsOneMimeTypeMin = 1;
 
 export const componentUpdateRequestSourceDefinitionPreviewAssetsOneFrameRateExclusiveMin = 0;
 
 export const componentUpdateRequestSourceDefinitionPreviewAssetsOneDurationSecExclusiveMin = 0;
 
+export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoMediaIdMin = 1;
 export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoMediaIdMax = 128;
 
 export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoMimeTypeMin = 1;
 
 export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoFrameRateExclusiveMin = 0;
 
@@ -114,14 +135,17 @@ export const componentUpdateRequestSourceDefinitionPreviewAssetsTwoDurationSecEx
 
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneUrlRegExp = new RegExp('^https:\\/\\/.*');
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneMimeTypeMin = 1;
 
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneFrameRateExclusiveMin = 0;
 
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneDurationSecExclusiveMin = 0;
 
+export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMediaIdMin = 1;
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMediaIdMax = 128;
 
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMimeTypeMin = 1;
 
 export const componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoFrameRateExclusiveMin = 0;
 
@@ -131,6 +155,7 @@ export const componentUpdateRequestRegistryProvenanceReceiptRefBundleSha256RegEx
 export const componentUpdateRequestRegistryProvenanceReceiptRefBundleBytesExclusiveMin = 0;
 export const componentUpdateRequestRegistryProvenanceReceiptRefBundleBytesMax = 134217728;
 
+export const componentUpdateRequestRegistryProvenanceReceiptRefReceiptIdMin = 1;
 export const componentUpdateRequestRegistryProvenanceReceiptRefReceiptIdMax = 128;
 
 export const componentUpdateRequestRegistryProvenanceAdaptationReceiptRefSha256RegExp = new RegExp('^[a-f0-9]{64}$');
@@ -138,13 +163,15 @@ export const componentUpdateRequestRegistryProvenanceAdaptationReceiptRefByteLen
 export const componentUpdateRequestRegistryProvenanceAdaptationReceiptRefByteLengthMax = 134217728;
 
 export const componentUpdateRequestExpectedHeadVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const componentUpdateRequestProjectIdMin = 1;
 
+export const componentUpdateRequestCompositionIdMin = 1;
 
 
 
 export const ComponentUpdateRequest = zod.strictObject({
-  "componentId": zod.string().min(1).max(componentUpdateRequestComponentIdMax).optional().describe('Caller-chosen stable component id. On create it names the new component. On PUT/PATCH it is optional and, when present, must equal the id in the path; a mismatch is a 400 naming both.'),
-  "name": zod.string().min(1).max(componentUpdateRequestNameMax).optional(),
+  "componentId": zod.string().min(componentUpdateRequestComponentIdMin).max(componentUpdateRequestComponentIdMax).optional().describe('Caller-chosen stable component id. On create it names the new component. On PUT/PATCH it is optional and, when present, must equal the id in the path; a mismatch is a 400 naming both.'),
+  "name": zod.string().min(componentUpdateRequestNameMin).max(componentUpdateRequestNameMax).optional(),
   "description": zod.string().max(componentUpdateRequestDescriptionMax).optional(),
   "category": zod.enum(['text', 'effects', 'transitions', 'layouts', 'backgrounds', 'ui-blocks', 'scenes']).optional(),
   "propSchema": zod.record(zod.string(), zod.unknown()).optional(),
@@ -155,8 +182,8 @@ export const ComponentUpdateRequest = zod.strictObject({
   "durationInFrames": zod.number().gt(componentUpdateRequestDurationInFramesExclusiveMin).optional(),
   "source": zod.strictObject({
   "version": zod.literal(4),
-  "componentId": zod.string().min(1).max(componentUpdateRequestSourceComponentIdMax).regex(componentUpdateRequestSourceComponentIdRegExp),
-  "template": zod.string().min(1).max(componentUpdateRequestSourceTemplateMax),
+  "componentId": zod.string().min(componentUpdateRequestSourceComponentIdMin).max(componentUpdateRequestSourceComponentIdMax).regex(componentUpdateRequestSourceComponentIdRegExp),
+  "template": zod.string().min(componentUpdateRequestSourceTemplateMin).max(componentUpdateRequestSourceTemplateMax),
   "manifest": zod.strictObject({
   "version": zod.literal(4),
   "runtime": zod.literal("hyperframes"),
@@ -168,7 +195,7 @@ export const ComponentUpdateRequest = zod.strictObject({
   "assets": zod.record(zod.string(), zod.strictObject({
   "kind": zod.enum(['image', 'video', 'audio', 'data', 'visual']),
   "required": zod.boolean(),
-  "mimeTypes": zod.array(zod.string().min(1)).min(1).optional(),
+  "mimeTypes": zod.array(zod.string().min(componentUpdateRequestSourceManifestAssetsMimeTypesItemMin)).min(componentUpdateRequestSourceManifestAssetsMimeTypesMin).optional(),
   "mediaDemand": zod.union([zod.strictObject({
   "mode": zod.literal("original")
 }),zod.strictObject({
@@ -193,10 +220,10 @@ export const ComponentUpdateRequest = zod.strictObject({
   "inputSchema": zod.record(zod.string(), zod.unknown()),
   "defaults": zod.record(zod.string(), zod.unknown()),
   "brandBindings": zod.array(zod.strictObject({
-  "propPath": zod.string().min(1).max(componentUpdateRequestSourceDefinitionBrandBindingsItemPropPathMax),
-  "cssVar": zod.string().min(1).max(componentUpdateRequestSourceDefinitionBrandBindingsItemCssVarMax),
+  "propPath": zod.string().min(componentUpdateRequestSourceDefinitionBrandBindingsItemPropPathMin).max(componentUpdateRequestSourceDefinitionBrandBindingsItemPropPathMax),
+  "cssVar": zod.string().min(componentUpdateRequestSourceDefinitionBrandBindingsItemCssVarMin).max(componentUpdateRequestSourceDefinitionBrandBindingsItemCssVarMax),
   "fallback": zod.string().optional(),
-  "brandKitPath": zod.string().min(1).max(componentUpdateRequestSourceDefinitionBrandBindingsItemBrandKitPathMax).optional()
+  "brandKitPath": zod.string().min(componentUpdateRequestSourceDefinitionBrandBindingsItemBrandKitPathMin).max(componentUpdateRequestSourceDefinitionBrandBindingsItemBrandKitPathMax).optional()
 })),
   "timing": zod.strictObject({
   "defaultDuration": zod.strictObject({
@@ -214,12 +241,12 @@ export const ComponentUpdateRequest = zod.strictObject({
 }),zod.strictObject({
   "kind": zod.literal("content-slots"),
   "slots": zod.array(zod.strictObject({
-  "name": zod.string().min(1).max(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemNameMax),
+  "name": zod.string().min(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemNameMin).max(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemNameMax),
   "min": zod.int().min(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMinMin).max(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMinMax),
   "max": zod.int().gt(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMaxExclusiveMin).max(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsItemMaxMax),
   "ownership": zod.enum(['reference', 'exclusive']),
   "sizing": zod.enum(['canvas', 'container'])
-})).min(1)
+})).min(componentUpdateRequestSourceDefinitionCapabilitiesItemThreeSlotsMin)
 }),zod.strictObject({
   "kind": zod.literal("clip-wrapper"),
   "ordering": zod.enum(['any', 'innermost']),
@@ -229,17 +256,17 @@ export const ComponentUpdateRequest = zod.strictObject({
   "scope": zod.literal("media-lanes"),
   "ordering": zod.enum(['any', 'innermost']),
   "acceptsWrappedTargets": zod.boolean()
-})])).min(1),
+})])).min(componentUpdateRequestSourceDefinitionCapabilitiesMin),
   "mediaBindings": zod.array(zod.strictObject({
-  "name": zod.string().min(1).max(componentUpdateRequestSourceDefinitionMediaBindingsItemNameMax),
-  "propPath": zod.array(zod.string().min(1).max(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathItemMax)).min(1).max(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathMax),
+  "name": zod.string().min(componentUpdateRequestSourceDefinitionMediaBindingsItemNameMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemNameMax),
+  "propPath": zod.array(zod.string().min(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathItemMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathItemMax)).min(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemPropPathMax),
   "kind": zod.enum(['image', 'video', 'visual']),
   "collection": zod.enum(['scalar', 'array']),
   "cardinality": zod.strictObject({
   "min": zod.int().min(componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMinMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMinMax),
   "max": zod.int().gt(componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMaxExclusiveMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemCardinalityMaxMax).optional()
 }),
-  "mimeTypes": zod.array(zod.string().min(1)).min(1).optional(),
+  "mimeTypes": zod.array(zod.string().min(componentUpdateRequestSourceDefinitionMediaBindingsItemMimeTypesItemMin)).min(componentUpdateRequestSourceDefinitionMediaBindingsItemMimeTypesMin).optional(),
   "mediaDemand": zod.union([zod.strictObject({
   "mode": zod.literal("original")
 }),zod.strictObject({
@@ -252,33 +279,33 @@ export const ComponentUpdateRequest = zod.strictObject({
   "minVisibleSourceWidthRatio": zod.number().gt(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceWidthRatioExclusiveMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceWidthRatioMax).default(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceWidthRatioDefault),
   "minVisibleSourceHeightRatio": zod.number().gt(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceHeightRatioExclusiveMin).max(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceHeightRatioMax).default(componentUpdateRequestSourceDefinitionMediaBindingsItemMediaDemandThreeMinVisibleSourceHeightRatioDefault)
 })]).optional()
-})).min(1).optional(),
+})).min(componentUpdateRequestSourceDefinitionMediaBindingsMin).optional(),
   "preview": zod.strictObject({
   "params": zod.record(zod.string(), zod.unknown()).optional(),
   "format": Format.optional(),
   "assets": zod.record(zod.string(), zod.union([zod.strictObject({
   "url": zod.url().regex(componentUpdateRequestSourceDefinitionPreviewAssetsOneUrlRegExp),
   "sha256": zod.string().regex(componentUpdateRequestSourceDefinitionPreviewAssetsOneSha256RegExp),
-  "mimeType": zod.string().min(1),
+  "mimeType": zod.string().min(componentUpdateRequestSourceDefinitionPreviewAssetsOneMimeTypeMin),
   "frameRate": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewAssetsOneFrameRateExclusiveMin).optional(),
   "durationSec": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewAssetsOneDurationSecExclusiveMin).optional()
 }),zod.strictObject({
-  "mediaId": zod.string().min(1).max(componentUpdateRequestSourceDefinitionPreviewAssetsTwoMediaIdMax),
+  "mediaId": zod.string().min(componentUpdateRequestSourceDefinitionPreviewAssetsTwoMediaIdMin).max(componentUpdateRequestSourceDefinitionPreviewAssetsTwoMediaIdMax),
   "sha256": zod.string().regex(componentUpdateRequestSourceDefinitionPreviewAssetsTwoSha256RegExp),
-  "mimeType": zod.string().min(1),
+  "mimeType": zod.string().min(componentUpdateRequestSourceDefinitionPreviewAssetsTwoMimeTypeMin),
   "frameRate": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewAssetsTwoFrameRateExclusiveMin).optional(),
   "durationSec": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewAssetsTwoDurationSecExclusiveMin).optional()
 })])).optional(),
   "mediaBindings": zod.record(zod.string(), zod.array(zod.union([zod.strictObject({
   "url": zod.url().regex(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneUrlRegExp),
   "sha256": zod.string().regex(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneSha256RegExp),
-  "mimeType": zod.string().min(1),
+  "mimeType": zod.string().min(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneMimeTypeMin),
   "frameRate": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneFrameRateExclusiveMin).optional(),
   "durationSec": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemOneDurationSecExclusiveMin).optional()
 }),zod.strictObject({
-  "mediaId": zod.string().min(1).max(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMediaIdMax),
+  "mediaId": zod.string().min(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMediaIdMin).max(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMediaIdMax),
   "sha256": zod.string().regex(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoSha256RegExp),
-  "mimeType": zod.string().min(1),
+  "mimeType": zod.string().min(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoMimeTypeMin),
   "frameRate": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoFrameRateExclusiveMin).optional(),
   "durationSec": zod.number().gt(componentUpdateRequestSourceDefinitionPreviewMediaBindingsItemTwoDurationSecExclusiveMin).optional()
 })]))).optional()
@@ -290,7 +317,7 @@ export const ComponentUpdateRequest = zod.strictObject({
   "bundleSha256": zod.string().regex(componentUpdateRequestRegistryProvenanceReceiptRefBundleSha256RegExp),
   "bundleBytes": zod.int().gt(componentUpdateRequestRegistryProvenanceReceiptRefBundleBytesExclusiveMin).max(componentUpdateRequestRegistryProvenanceReceiptRefBundleBytesMax),
   "format": zod.literal("cueframe-registry-provenance-v1"),
-  "receiptId": zod.string().min(1).max(componentUpdateRequestRegistryProvenanceReceiptRefReceiptIdMax)
+  "receiptId": zod.string().min(componentUpdateRequestRegistryProvenanceReceiptRefReceiptIdMin).max(componentUpdateRequestRegistryProvenanceReceiptRefReceiptIdMax)
 }),
   "adaptationReceiptRef": zod.strictObject({
   "format": zod.literal("cueframe-registry-adaptation-v1"),
@@ -299,8 +326,8 @@ export const ComponentUpdateRequest = zod.strictObject({
 }).optional()
 }).optional(),
   "expectedHeadVersionId": zod.string().regex(componentUpdateRequestExpectedHeadVersionIdRegExp).optional().describe('Exact source head observed before adoption, editing or rollback. A changed head refuses the write; project placements remain pinned unless explicitly guarded below.'),
-  "projectId": zod.string().min(1).optional().describe('A project whose explicitly named composition moves its placements atomically with the source write. Requires compositionId and concurrency.'),
-  "compositionId": zod.string().min(1).optional().describe('The exact composition observed by the caller. Required with projectId and concurrency.'),
+  "projectId": zod.string().min(componentUpdateRequestProjectIdMin).optional().describe('A project whose explicitly named composition moves its placements atomically with the source write. Requires compositionId and concurrency.'),
+  "compositionId": zod.string().min(componentUpdateRequestCompositionIdMin).optional().describe('The exact composition observed by the caller. Required with projectId and concurrency.'),
   "concurrency": CompositionConcurrency.optional().describe('Caller-observed placement guard, required with projectId and compositionId: a placement update without it is refused with 428 precondition_required. Atomic library edits with placement changes require explicit supported invocation admission.')
 }).describe('PUT /components/:id body: every writable field, all optional; an omitted field is carried forward. Org/user are server-resolved; never accepted from the body.');
 

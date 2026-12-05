@@ -9,11 +9,12 @@
  */
 import * as zod from 'zod';
 
+export const templateDryRunMediaValueOneMediaIdMin = 1;
 
 
 
 export const TemplateDryRunMediaValue = zod.union([zod.strictObject({
-  "mediaId": zod.string().min(1)
+  "mediaId": zod.string().min(templateDryRunMediaValueOneMediaIdMin)
 }),zod.strictObject({
   "sample": zod.literal(true)
 })]).describe('A media value a dry run can resolve without importing anything: `{ mediaId }` (one of this org\'s media rows) or `{ sample: true }` (the parameter\'s pinned sample).');

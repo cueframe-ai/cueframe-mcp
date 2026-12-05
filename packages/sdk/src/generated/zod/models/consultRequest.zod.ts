@@ -9,12 +9,13 @@
  */
 import * as zod from 'zod';
 
+export const consultRequestIntentMin = 1;
 export const consultRequestIntentMax = 2000;
 
 
 
 export const ConsultRequest = zod.strictObject({
-  "intent": zod.string().min(1).max(consultRequestIntentMax).describe('Plain-English goal — what you\'re trying to achieve with this edit.'),
+  "intent": zod.string().min(consultRequestIntentMin).max(consultRequestIntentMax).describe('Plain-English goal — what you\'re trying to achieve with this edit.'),
   "mode": zod.enum(['advise', 'amend', 'explore']).optional().describe('advise = proposer-only (no render/judge, no grounded assessment); amend (default) = grade the current composition + author the fix for the weakest criterion; explore = ranked slate of diverse directions. All modes are async — poll the returned job.'),
   "focus": zod.enum(['editorial', 'spatial', 'brand', 'caption']).optional().describe('Optional criterion to concentrate the advice on.'),
   "ifMatch": zod.string().optional().describe('Etag of the composition the advice is computed against. Proposals are bound to it; apply a proposal BEFORE any other edit or it will 409.')

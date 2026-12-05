@@ -9,11 +9,12 @@
  */
 import * as zod from 'zod';
 
+export const exportCreateRequestClipSuggestionIdMin = 1;
 
 
 
 export const ExportCreateRequest = zod.strictObject({
-  "clipSuggestionId": zod.string().min(1)
+  "clipSuggestionId": zod.string().min(exportCreateRequestClipSuggestionIdMin)
 }).describe('POST /projects/:id/exports/{fcpxml,premiere} body.');
 
 export type ExportCreateRequest = zod.input<typeof ExportCreateRequest>;

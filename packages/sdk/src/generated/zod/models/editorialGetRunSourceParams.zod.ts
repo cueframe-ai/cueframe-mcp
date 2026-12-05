@@ -9,12 +9,14 @@
  */
 import * as zod from 'zod';
 
+export const editorialGetRunSourceParamsProjectIdMin = 1;
 
+export const editorialGetRunSourceParamsMediaIdMin = 1;
 
 
 export const EditorialGetRunSourceParams = zod.strictObject({
-  "projectId": zod.string().min(1),
-  "mediaId": zod.string().min(1)
+  "projectId": zod.string().min(editorialGetRunSourceParamsProjectIdMin),
+  "mediaId": zod.string().min(editorialGetRunSourceParamsMediaIdMin)
 })
 
 export type EditorialGetRunSourceParams = zod.input<typeof EditorialGetRunSourceParams>;

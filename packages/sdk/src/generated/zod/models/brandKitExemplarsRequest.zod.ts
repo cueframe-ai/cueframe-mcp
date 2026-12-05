@@ -9,14 +9,16 @@
  */
 import * as zod from 'zod';
 
+export const brandKitExemplarsRequestMotifIdMin = 1;
 
+export const brandKitExemplarsRequestLimitMin = 1;
 export const brandKitExemplarsRequestLimitMax = 12;
 
 
 
 export const BrandKitExemplarsRequest = zod.strictObject({
-  "motifId": zod.string().min(1).optional(),
-  "limit": zod.int().min(1).max(brandKitExemplarsRequestLimitMax).optional()
+  "motifId": zod.string().min(brandKitExemplarsRequestMotifIdMin).optional(),
+  "limit": zod.int().min(brandKitExemplarsRequestLimitMin).max(brandKitExemplarsRequestLimitMax).optional()
 }).describe('POST /brand-kits/{id}/exemplars body — select which exemplar frames to presign.');
 
 export type BrandKitExemplarsRequest = zod.input<typeof BrandKitExemplarsRequest>;

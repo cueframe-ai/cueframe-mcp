@@ -9,16 +9,19 @@
  */
 import * as zod from 'zod';
 
+export const resourceImportRequestIdMin = 1;
 
+export const resourceImportRequestProjectIdMin = 1;
 
+export const resourceImportRequestCandidateIdMin = 1;
 
 
 
 export const ResourceImportRequest = zod.strictObject({
   "kind": zod.enum(['sfx-pack', 'music-pack']).optional(),
-  "id": zod.string().min(1).optional(),
-  "projectId": zod.string().min(1).optional(),
-  "candidateId": zod.string().min(1).optional()
+  "id": zod.string().min(resourceImportRequestIdMin).optional(),
+  "projectId": zod.string().min(resourceImportRequestProjectIdMin).optional(),
+  "candidateId": zod.string().min(resourceImportRequestCandidateIdMin).optional()
 }).describe('POST /resources/import body — stock candidate lane { projectId, candidateId } OR curated pack lane { kind:"sfx-pack"|"music-pack", id }.');
 
 export type ResourceImportRequest = zod.input<typeof ResourceImportRequest>;

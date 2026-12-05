@@ -9,13 +9,15 @@
  */
 import * as zod from 'zod';
 
+export const resolveBuiltinComponentParamsCollectionMin = 1;
 
+export const resolveBuiltinComponentParamsIdMin = 1;
 
 export const resolveBuiltinComponentParamsRevisionRegExp = new RegExp('^[a-f0-9]{64}$');
 
 export const ResolveBuiltinComponentParams = zod.strictObject({
-  "collection": zod.string().min(1),
-  "id": zod.string().min(1),
+  "collection": zod.string().min(resolveBuiltinComponentParamsCollectionMin),
+  "id": zod.string().min(resolveBuiltinComponentParamsIdMin),
   "revision": zod.string().regex(resolveBuiltinComponentParamsRevisionRegExp)
 })
 

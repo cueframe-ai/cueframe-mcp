@@ -10,16 +10,18 @@
 import * as zod from 'zod';
 import { Format } from './format.zod';
 
+export const projectPatchRequestNameMin = 1;
 export const projectPatchRequestNameMax = 200;
 
+export const projectPatchRequestBrandKitIdMin = 1;
 
 
 
 export const ProjectPatchRequest = zod.strictObject({
-  "name": zod.string().min(1).max(projectPatchRequestNameMax).optional(),
+  "name": zod.string().min(projectPatchRequestNameMin).max(projectPatchRequestNameMax).optional(),
   "description": zod.string().optional(),
   "format": Format.optional(),
-  "brandKitId": zod.string().min(1).optional()
+  "brandKitId": zod.string().min(projectPatchRequestBrandKitIdMin).optional()
 }).describe('PATCH /projects/:id body.');
 
 export type ProjectPatchRequest = zod.input<typeof ProjectPatchRequest>;

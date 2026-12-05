@@ -10,7 +10,9 @@
 import * as zod from 'zod';
 import { WebhookEvent } from './webhookEvent.zod';
 
+export const webhookCreateRequestUrlMin = 1;
 
+export const webhookCreateRequestEventsMin = 1;
 
 export const webhookCreateRequestSettleMsMin = 0;
 export const webhookCreateRequestSettleMsMax = 60000;
@@ -18,8 +20,8 @@ export const webhookCreateRequestSettleMsMax = 60000;
 
 
 export const WebhookCreateRequest = zod.strictObject({
-  "url": zod.url().min(1),
-  "events": zod.array(WebhookEvent).min(1),
+  "url": zod.url().min(webhookCreateRequestUrlMin),
+  "events": zod.array(WebhookEvent).min(webhookCreateRequestEventsMin),
   "settleMs": zod.int().min(webhookCreateRequestSettleMsMin).max(webhookCreateRequestSettleMsMax).optional()
 }).describe('POST /webhooks body.');
 

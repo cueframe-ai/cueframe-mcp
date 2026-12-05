@@ -12,6 +12,7 @@ import { ComponentManifest } from './componentManifest.zod';
 import { ComponentPlacement } from './componentPlacement.zod';
 import { Format } from './format.zod';
 
+export const componentResponseNameMin = 1;
 export const componentResponseNameMax = 200;
 
 export const componentResponseDescriptionMax = 2000;
@@ -23,7 +24,7 @@ export const componentResponseDurationInFramesExclusiveMin = 0;
 
 
 export const ComponentResponse = zod.strictObject({
-  "name": zod.string().min(1).max(componentResponseNameMax),
+  "name": zod.string().min(componentResponseNameMin).max(componentResponseNameMax),
   "description": zod.string().max(componentResponseDescriptionMax),
   "category": zod.enum(['text', 'effects', 'transitions', 'layouts', 'backgrounds', 'ui-blocks', 'scenes']),
   "propSchema": zod.record(zod.string(), zod.unknown()),

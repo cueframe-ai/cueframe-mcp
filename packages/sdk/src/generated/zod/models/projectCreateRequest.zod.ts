@@ -10,8 +10,10 @@
 import * as zod from 'zod';
 import { Format } from './format.zod';
 
+export const projectCreateRequestNameMin = 1;
 export const projectCreateRequestNameMax = 200;
 
+export const projectCreateRequestBrandKitIdMin = 1;
 
 export const projectCreateRequestWidthExclusiveMin = 0;
 
@@ -20,10 +22,10 @@ export const projectCreateRequestHeightExclusiveMin = 0;
 
 
 export const ProjectCreateRequest = zod.strictObject({
-  "name": zod.string().min(1).max(projectCreateRequestNameMax),
+  "name": zod.string().min(projectCreateRequestNameMin).max(projectCreateRequestNameMax),
   "description": zod.string().optional(),
   "format": Format.optional(),
-  "brandKitId": zod.string().min(1).optional(),
+  "brandKitId": zod.string().min(projectCreateRequestBrandKitIdMin).optional(),
   "width": zod.number().gt(projectCreateRequestWidthExclusiveMin).optional(),
   "height": zod.number().gt(projectCreateRequestHeightExclusiveMin).optional()
 }).describe('POST /projects body.');

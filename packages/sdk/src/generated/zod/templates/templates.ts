@@ -50,12 +50,13 @@ export const GetTemplatePackageDownloadParams = zod.object({
   "receiptId": zod.string()
 })
 
+export const getTemplatePackageDownloadQueryJobIdMin = 1;
 export const getTemplatePackageDownloadQueryJobIdMax = 256;
 
 
 
 export const GetTemplatePackageDownloadQueryParams = zod.object({
-  "jobId": zod.string().min(1).max(getTemplatePackageDownloadQueryJobIdMax).optional()
+  "jobId": zod.string().min(getTemplatePackageDownloadQueryJobIdMin).max(getTemplatePackageDownloadQueryJobIdMax).optional()
 })
 
 /**

@@ -9,20 +9,24 @@
  */
 import * as zod from 'zod';
 
+export const searchLibraryParamsProjectIdMin = 1;
 
+export const searchLibraryParamsMediaIdItemMin = 1;
 
 export const searchLibraryParamsMediaIdMax = 32;
 
+export const searchLibraryParamsQMin = 1;
 
 export const searchLibraryParamsLimitDefault = 10;
+export const searchLibraryParamsLimitMin = 1;
 export const searchLibraryParamsLimitMax = 25;
 
 
 export const SearchLibraryParams = zod.strictObject({
-  "projectId": zod.string().min(1).optional(),
-  "mediaId": zod.array(zod.string().min(1)).max(searchLibraryParamsMediaIdMax).optional(),
-  "q": zod.string().min(1),
-  "limit": zod.int().min(1).max(searchLibraryParamsLimitMax).default(searchLibraryParamsLimitDefault)
+  "projectId": zod.string().min(searchLibraryParamsProjectIdMin).optional(),
+  "mediaId": zod.array(zod.string().min(searchLibraryParamsMediaIdItemMin)).max(searchLibraryParamsMediaIdMax).optional(),
+  "q": zod.string().min(searchLibraryParamsQMin),
+  "limit": zod.int().min(searchLibraryParamsLimitMin).max(searchLibraryParamsLimitMax).default(searchLibraryParamsLimitDefault)
 })
 
 export type SearchLibraryParams = zod.input<typeof SearchLibraryParams>;

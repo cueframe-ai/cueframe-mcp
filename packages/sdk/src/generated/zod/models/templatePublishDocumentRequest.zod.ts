@@ -11,6 +11,7 @@ import * as zod from 'zod';
 import { TemplateDocument } from './templateDocument.zod';
 import { TemplateDryRunMediaValue } from './templateDryRunMediaValue.zod';
 
+export const templatePublishDocumentRequestPresetMin = 1;
 
 
 
@@ -19,7 +20,7 @@ export const TemplatePublishDocumentRequest = zod.strictObject({
   "dryRun": zod.boolean().optional().describe('When true, store nothing: answer 200 with the kernel\'s verdict on the document as `TemplateValidateResponse`. Without `values`, `media` or `preset` the document itself is checked (every preset binds against the parameters\' samples and placeholder values for required parameters that have no default). With any of them, only the caller\'s inputs are bound, `{ mediaId }` values against this org\'s real media rows.'),
   "values": zod.record(zod.string(), zod.unknown()).optional().describe('Dry run only (400 without `dryRun: true`): parameter values to bind, by parameter name.'),
   "media": zod.record(zod.string(), TemplateDryRunMediaValue).optional().describe('Dry run only (400 without `dryRun: true`): media values to bind, by media parameter name.'),
-  "preset": zod.string().min(1).optional().describe('Dry run only (400 without `dryRun: true`): the preset whose values the bind starts from.')
+  "preset": zod.string().min(templatePublishDocumentRequestPresetMin).optional().describe('Dry run only (400 without `dryRun: true`): the preset whose values the bind starts from.')
 });
 
 export type TemplatePublishDocumentRequest = zod.input<typeof TemplatePublishDocumentRequest>;

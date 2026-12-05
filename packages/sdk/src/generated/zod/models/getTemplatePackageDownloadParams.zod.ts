@@ -9,11 +9,12 @@
  */
 import * as zod from 'zod';
 
+export const getTemplatePackageDownloadParamsJobIdMin = 1;
 export const getTemplatePackageDownloadParamsJobIdMax = 256;
 
 
 export const GetTemplatePackageDownloadParams = zod.strictObject({
-  "jobId": zod.string().min(1).max(getTemplatePackageDownloadParamsJobIdMax).optional()
+  "jobId": zod.string().min(getTemplatePackageDownloadParamsJobIdMin).max(getTemplatePackageDownloadParamsJobIdMax).optional()
 })
 
 export type GetTemplatePackageDownloadParams = zod.input<typeof GetTemplatePackageDownloadParams>;

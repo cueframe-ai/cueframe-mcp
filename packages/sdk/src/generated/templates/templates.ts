@@ -30,6 +30,26 @@ import type {
 
 import { request } from '../../client';
 
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
+
 export const getCreateTemplatePackageUploadUrl = () => {
 
 
@@ -44,25 +64,11 @@ export const getCreateTemplatePackageUploadUrl = () => {
  */
 export const createTemplatePackageUpload = async (templatePackageUploadRequest: TemplatePackageUploadRequest, options?: Parameters<typeof request>[1]): Promise<TemplatePackageUploadResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplatePackageUploadResponse>(getCreateTemplatePackageUploadUrl(),
+  return request<TemplatePackageUploadResponse>(getCreateTemplatePackageUploadUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templatePackageUploadRequest)
   }
 );}
@@ -82,25 +88,11 @@ export const getImportTemplatePackageUrl = () => {
  */
 export const importTemplatePackage = async (templatePackageImportRequest: TemplatePackageImportRequest, options?: Parameters<typeof request>[1]): Promise<TemplateInstantiationJobResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateInstantiationJobResponse>(getImportTemplatePackageUrl(),
+  return request<TemplateInstantiationJobResponse>(getImportTemplatePackageUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templatePackageImportRequest)
   }
 );}
@@ -121,25 +113,11 @@ export const getExportProjectTemplatePackageUrl = (projectId: string,) => {
 export const exportProjectTemplatePackage = async (projectId: string,
     templatePackageExportRequest: TemplatePackageExportRequest, options?: Parameters<typeof request>[1]): Promise<TemplateInstantiationJobResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateInstantiationJobResponse>(getExportProjectTemplatePackageUrl(projectId),
+  return request<TemplateInstantiationJobResponse>(getExportProjectTemplatePackageUrl(projectId),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templatePackageExportRequest)
   }
 );}
@@ -192,25 +170,11 @@ export const getPublishTemplateUrl = () => {
  */
 export const publishTemplate = async (templatePublishRequest: TemplatePublishRequest, options?: Parameters<typeof request>[1]): Promise<TemplateValidateResponse | TemplateResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateValidateResponse | TemplateResponse>(getPublishTemplateUrl(),
+  return request<TemplateValidateResponse | TemplateResponse>(getPublishTemplateUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templatePublishRequest)
   }
 );}
@@ -310,25 +274,11 @@ export const getInstantiateTemplateUrl = (id: string,) => {
 export const instantiateTemplate = async (id: string,
     templateInstantiateRequest: TemplateInstantiateRequest, options?: Parameters<typeof request>[1]): Promise<TemplateInstantiationJobResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateInstantiationJobResponse>(getInstantiateTemplateUrl(id),
+  return request<TemplateInstantiationJobResponse>(getInstantiateTemplateUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templateInstantiateRequest)
   }
 );}
@@ -421,25 +371,11 @@ export const getApplyTemplateUrl = (id: string,) => {
 export const applyTemplate = async (id: string,
     templateApplyRequest: TemplateApplyRequest, options?: Parameters<typeof request>[1]): Promise<TemplateApplyResponse | TemplateApplyPendingResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateApplyResponse | TemplateApplyPendingResponse>(getApplyTemplateUrl(id),
+  return request<TemplateApplyResponse | TemplateApplyPendingResponse>(getApplyTemplateUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templateApplyRequest)
   }
 );}
@@ -460,25 +396,11 @@ export const getCreateTemplateRenderUrl = (id: string,) => {
 export const createTemplateRender = async (id: string,
     templateRenderCreateRequest: TemplateRenderCreateRequest, options?: Parameters<typeof request>[1]): Promise<TemplateRenderResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TemplateRenderResponse>(getCreateTemplateRenderUrl(id),
+  return request<TemplateRenderResponse>(getCreateTemplateRenderUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(templateRenderCreateRequest)
   }
 );}

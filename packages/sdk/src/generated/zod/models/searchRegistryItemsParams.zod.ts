@@ -9,30 +9,35 @@
  */
 import * as zod from 'zod';
 
+export const searchRegistryItemsParamsRegistryOriginMin = 1;
 export const searchRegistryItemsParamsRegistryOriginMax = 2048;
 
 export const searchRegistryItemsParamsSourceCommitRegExp = new RegExp('^[0-9a-f]{40}$');
 export const searchRegistryItemsParamsInventorySha256RegExp = new RegExp('^[a-f0-9]{64}$');
 export const searchRegistryItemsParamsCliArtifactSha256RegExp = new RegExp('^[a-f0-9]{64}$');
+export const searchRegistryItemsParamsQueryMin = 1;
 export const searchRegistryItemsParamsQueryMax = 500;
 
+export const searchRegistryItemsParamsTagMin = 1;
 export const searchRegistryItemsParamsTagMax = 255;
 
+export const searchRegistryItemsParamsLimitMin = 1;
 export const searchRegistryItemsParamsLimitMax = 100;
 
+export const searchRegistryItemsParamsCursorMin = 1;
 export const searchRegistryItemsParamsCursorMax = 4096;
 
 
 export const SearchRegistryItemsParams = zod.strictObject({
-  "registryOrigin": zod.string().min(1).max(searchRegistryItemsParamsRegistryOriginMax).optional(),
+  "registryOrigin": zod.string().min(searchRegistryItemsParamsRegistryOriginMin).max(searchRegistryItemsParamsRegistryOriginMax).optional(),
   "sourceCommit": zod.string().regex(searchRegistryItemsParamsSourceCommitRegExp).optional(),
   "inventorySha256": zod.string().regex(searchRegistryItemsParamsInventorySha256RegExp).optional(),
   "cliArtifactSha256": zod.string().regex(searchRegistryItemsParamsCliArtifactSha256RegExp).optional(),
-  "query": zod.string().min(1).max(searchRegistryItemsParamsQueryMax).optional(),
+  "query": zod.string().min(searchRegistryItemsParamsQueryMin).max(searchRegistryItemsParamsQueryMax).optional(),
   "itemType": zod.enum(['block', 'component', 'example']).optional(),
-  "tag": zod.string().min(1).max(searchRegistryItemsParamsTagMax).optional(),
-  "limit": zod.int().min(1).max(searchRegistryItemsParamsLimitMax).optional(),
-  "cursor": zod.string().min(1).max(searchRegistryItemsParamsCursorMax).optional()
+  "tag": zod.string().min(searchRegistryItemsParamsTagMin).max(searchRegistryItemsParamsTagMax).optional(),
+  "limit": zod.int().min(searchRegistryItemsParamsLimitMin).max(searchRegistryItemsParamsLimitMax).optional(),
+  "cursor": zod.string().min(searchRegistryItemsParamsCursorMin).max(searchRegistryItemsParamsCursorMax).optional()
 })
 
 export type SearchRegistryItemsParams = zod.input<typeof SearchRegistryItemsParams>;
