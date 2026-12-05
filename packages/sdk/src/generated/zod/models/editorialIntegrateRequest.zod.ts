@@ -9,48 +9,57 @@
  */
 import * as zod from 'zod';
 
+export const editorialIntegrateRequestCommandIdMin = 1;
 export const editorialIntegrateRequestCommandIdMax = 128;
 
+export const editorialIntegrateRequestRunIdMin = 1;
 export const editorialIntegrateRequestRunIdMax = 128;
 
+export const editorialIntegrateRequestExpectedRevisionMin = 1;
 export const editorialIntegrateRequestExpectedRevisionMax = 128;
 
+export const editorialIntegrateRequestIntegrationSelectedFindingIdsItemMin = 1;
 export const editorialIntegrateRequestIntegrationSelectedFindingIdsItemMax = 128;
 
 export const editorialIntegrateRequestIntegrationSelectedFindingIdsMax = 100;
 
+export const editorialIntegrateRequestIntegrationOmittedReasonsItemFindingIdMin = 1;
 export const editorialIntegrateRequestIntegrationOmittedReasonsItemFindingIdMax = 128;
 
+export const editorialIntegrateRequestIntegrationOmittedReasonsItemReasonMin = 1;
 export const editorialIntegrateRequestIntegrationOmittedReasonsItemReasonMax = 1000;
 
 export const editorialIntegrateRequestIntegrationOmittedReasonsMax = 100;
 
+export const editorialIntegrateRequestIntegrationUnresolvedGapsItemMin = 1;
 export const editorialIntegrateRequestIntegrationUnresolvedGapsItemMax = 1000;
 
 export const editorialIntegrateRequestIntegrationUnresolvedGapsMax = 20;
 
 export const editorialIntegrateRequestIntegrationTransitionIntentMax = 100000;
 
+export const editorialIntegrateRequestIntegrationCompositionIdMin = 1;
 export const editorialIntegrateRequestIntegrationCompositionIdMax = 128;
 
+export const editorialIntegrateRequestIntegrationCompositionVersionMin = 1;
 export const editorialIntegrateRequestIntegrationCompositionVersionMax = 128;
 
 
 
 export const EditorialIntegrateRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialIntegrateRequestCommandIdMax),
-  "runId": zod.string().min(1).max(editorialIntegrateRequestRunIdMax),
-  "expectedRevision": zod.string().min(1).max(editorialIntegrateRequestExpectedRevisionMax),
+  "commandId": zod.string().min(editorialIntegrateRequestCommandIdMin).max(editorialIntegrateRequestCommandIdMax),
+  "runId": zod.string().min(editorialIntegrateRequestRunIdMin).max(editorialIntegrateRequestRunIdMax),
+  "expectedRevision": zod.string().min(editorialIntegrateRequestExpectedRevisionMin).max(editorialIntegrateRequestExpectedRevisionMax),
   "integration": zod.strictObject({
-  "selectedFindingIds": zod.array(zod.string().min(1).max(editorialIntegrateRequestIntegrationSelectedFindingIdsItemMax)).max(editorialIntegrateRequestIntegrationSelectedFindingIdsMax),
+  "selectedFindingIds": zod.array(zod.string().min(editorialIntegrateRequestIntegrationSelectedFindingIdsItemMin).max(editorialIntegrateRequestIntegrationSelectedFindingIdsItemMax)).max(editorialIntegrateRequestIntegrationSelectedFindingIdsMax),
   "omittedReasons": zod.array(zod.strictObject({
-  "findingId": zod.string().min(1).max(editorialIntegrateRequestIntegrationOmittedReasonsItemFindingIdMax),
-  "reason": zod.string().min(1).max(editorialIntegrateRequestIntegrationOmittedReasonsItemReasonMax)
+  "findingId": zod.string().min(editorialIntegrateRequestIntegrationOmittedReasonsItemFindingIdMin).max(editorialIntegrateRequestIntegrationOmittedReasonsItemFindingIdMax),
+  "reason": zod.string().min(editorialIntegrateRequestIntegrationOmittedReasonsItemReasonMin).max(editorialIntegrateRequestIntegrationOmittedReasonsItemReasonMax)
 })).max(editorialIntegrateRequestIntegrationOmittedReasonsMax),
-  "unresolvedGaps": zod.array(zod.string().min(1).max(editorialIntegrateRequestIntegrationUnresolvedGapsItemMax)).max(editorialIntegrateRequestIntegrationUnresolvedGapsMax),
+  "unresolvedGaps": zod.array(zod.string().min(editorialIntegrateRequestIntegrationUnresolvedGapsItemMin).max(editorialIntegrateRequestIntegrationUnresolvedGapsItemMax)).max(editorialIntegrateRequestIntegrationUnresolvedGapsMax),
   "transitionIntent": zod.string().max(editorialIntegrateRequestIntegrationTransitionIntentMax).optional(),
-  "compositionId": zod.string().min(1).max(editorialIntegrateRequestIntegrationCompositionIdMax).optional(),
-  "compositionVersion": zod.string().min(1).max(editorialIntegrateRequestIntegrationCompositionVersionMax).optional()
+  "compositionId": zod.string().min(editorialIntegrateRequestIntegrationCompositionIdMin).max(editorialIntegrateRequestIntegrationCompositionIdMax).optional(),
+  "compositionVersion": zod.string().min(editorialIntegrateRequestIntegrationCompositionVersionMin).max(editorialIntegrateRequestIntegrationCompositionVersionMax).optional()
 })
 });
 

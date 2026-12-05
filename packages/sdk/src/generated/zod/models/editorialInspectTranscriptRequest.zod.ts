@@ -9,12 +9,16 @@
  */
 import * as zod from 'zod';
 
+export const editorialInspectTranscriptRequestCommandIdMin = 1;
 export const editorialInspectTranscriptRequestCommandIdMax = 128;
 
+export const editorialInspectTranscriptRequestRangeMediaIdMin = 1;
 export const editorialInspectTranscriptRequestRangeMediaIdMax = 128;
 
+export const editorialInspectTranscriptRequestRangeRepresentationIdentityMin = 1;
 export const editorialInspectTranscriptRequestRangeRepresentationIdentityMax = 128;
 
+export const editorialInspectTranscriptRequestRangeRepresentationRevisionMin = 1;
 export const editorialInspectTranscriptRequestRangeRepresentationRevisionMax = 128;
 
 export const editorialInspectTranscriptRequestRangeFrames0ItemMin = 0;
@@ -38,11 +42,11 @@ export const editorialInspectTranscriptRequestWordSpan1ItemMax = 900719925474099
 
 
 export const EditorialInspectTranscriptRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialInspectTranscriptRequestCommandIdMax),
+  "commandId": zod.string().min(editorialInspectTranscriptRequestCommandIdMin).max(editorialInspectTranscriptRequestCommandIdMax),
   "range": zod.strictObject({
-  "mediaId": zod.string().min(1).max(editorialInspectTranscriptRequestRangeMediaIdMax),
-  "representationIdentity": zod.string().min(1).max(editorialInspectTranscriptRequestRangeRepresentationIdentityMax),
-  "representationRevision": zod.string().min(1).max(editorialInspectTranscriptRequestRangeRepresentationRevisionMax),
+  "mediaId": zod.string().min(editorialInspectTranscriptRequestRangeMediaIdMin).max(editorialInspectTranscriptRequestRangeMediaIdMax),
+  "representationIdentity": zod.string().min(editorialInspectTranscriptRequestRangeRepresentationIdentityMin).max(editorialInspectTranscriptRequestRangeRepresentationIdentityMax),
+  "representationRevision": zod.string().min(editorialInspectTranscriptRequestRangeRepresentationRevisionMin).max(editorialInspectTranscriptRequestRangeRepresentationRevisionMax),
   "frames": zod.tuple([zod.int().min(editorialInspectTranscriptRequestRangeFrames0ItemMin).max(editorialInspectTranscriptRequestRangeFrames0ItemMax),
 zod.int().min(editorialInspectTranscriptRequestRangeFrames1ItemMin).max(editorialInspectTranscriptRequestRangeFrames1ItemMax)]),
   "timebaseNum": zod.int().gt(editorialInspectTranscriptRequestRangeTimebaseNumExclusiveMin).max(editorialInspectTranscriptRequestRangeTimebaseNumMax),

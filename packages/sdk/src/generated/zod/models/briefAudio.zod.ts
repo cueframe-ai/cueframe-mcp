@@ -11,6 +11,7 @@ import * as zod from 'zod';
 
 export const briefAudioMusicMoodMax = 300;
 
+export const briefAudioMusicMediaIdMin = 1;
 
 
 
@@ -18,7 +19,7 @@ export const BriefAudio = zod.strictObject({
   "music": zod.strictObject({
   "enabled": zod.boolean().describe('Whether the compose carries a music bed.'),
   "mood": zod.string().max(briefAudioMusicMoodMax).optional().describe('Freeform mood/genre prompt for the GENERATED bed (e.g. \'understated editorial, warm\'). Ignored when mediaId pins a track.'),
-  "mediaId": zod.string().min(1).optional().describe('Pin a client-imported track as the bed. HONOR-OR-REFUSE: must be an org-owned kind:\'audio\' media item, else 422 — never accept-and-ignore. Absent ⇒ generate from mood.')
+  "mediaId": zod.string().min(briefAudioMusicMediaIdMin).optional().describe('Pin a client-imported track as the bed. HONOR-OR-REFUSE: must be an org-owned kind:\'audio\' media item, else 422 — never accept-and-ignore. Absent ⇒ generate from mood.')
 }).optional(),
   "sfx": zod.strictObject({
   "intensity": zod.enum(['off', 'light', 'standard', 'dense']).describe('SFX placement density. Real-footage content keeps restraint caps regardless (\'dense\' is the explicit opt-out); generated/graphic-led content unlocks the standard tier.')

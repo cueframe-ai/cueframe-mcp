@@ -9,13 +9,14 @@
  */
 import * as zod from 'zod';
 
+export const composeSessionOpenRequestLeaseJobIdMin = 1;
 export const composeSessionOpenRequestLeaseJobIdMax = 64;
 
 
 
 export const ComposeSessionOpenRequest = zod.strictObject({
   "seedComposition": zod.record(zod.string(), zod.unknown()).optional(),
-  "leaseJobId": zod.string().min(1).max(composeSessionOpenRequestLeaseJobIdMax).optional()
+  "leaseJobId": zod.string().min(composeSessionOpenRequestLeaseJobIdMin).max(composeSessionOpenRequestLeaseJobIdMax).optional()
 });
 
 export type ComposeSessionOpenRequest = zod.input<typeof ComposeSessionOpenRequest>;

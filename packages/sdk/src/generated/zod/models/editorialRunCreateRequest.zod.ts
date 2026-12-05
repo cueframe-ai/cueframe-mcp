@@ -9,14 +9,19 @@
  */
 import * as zod from 'zod';
 
+export const editorialRunCreateRequestCommandIdMin = 1;
 export const editorialRunCreateRequestCommandIdMax = 128;
 
+export const editorialRunCreateRequestBriefIdMin = 1;
 export const editorialRunCreateRequestBriefIdMax = 128;
 
+export const editorialRunCreateRequestInputsItemRangeMediaIdMin = 1;
 export const editorialRunCreateRequestInputsItemRangeMediaIdMax = 128;
 
+export const editorialRunCreateRequestInputsItemRangeRepresentationIdentityMin = 1;
 export const editorialRunCreateRequestInputsItemRangeRepresentationIdentityMax = 128;
 
+export const editorialRunCreateRequestInputsItemRangeRepresentationRevisionMin = 1;
 export const editorialRunCreateRequestInputsItemRangeRepresentationRevisionMax = 128;
 
 export const editorialRunCreateRequestInputsItemRangeFrames0ItemMin = 0;
@@ -31,10 +36,13 @@ export const editorialRunCreateRequestInputsItemRangeTimebaseNumMax = 9007199254
 export const editorialRunCreateRequestInputsItemRangeTimebaseDenExclusiveMin = 0;
 export const editorialRunCreateRequestInputsItemRangeTimebaseDenMax = 9007199254740991;
 
+export const editorialRunCreateRequestInputsMin = 1;
 export const editorialRunCreateRequestInputsMax = 100;
 
+export const editorialRunCreateRequestOutlineItemIdMin = 1;
 export const editorialRunCreateRequestOutlineItemIdMax = 128;
 
+export const editorialRunCreateRequestOutlineItemPurposeMin = 1;
 export const editorialRunCreateRequestOutlineItemPurposeMax = 1000;
 
 export const editorialRunCreateRequestOutlineItemOrderMin = 0;
@@ -42,6 +50,7 @@ export const editorialRunCreateRequestOutlineItemOrderMax = 9007199254740991;
 
 export const editorialRunCreateRequestOutlineItemTargetDurationSecMin = 0;
 
+export const editorialRunCreateRequestOutlineMin = 1;
 export const editorialRunCreateRequestOutlineMax = 20;
 
 export const editorialRunCreateRequestAllowanceUsdMicrosMin = 0;
@@ -50,25 +59,25 @@ export const editorialRunCreateRequestAllowanceUsdMicrosMax = 1000000000;
 
 
 export const EditorialRunCreateRequest = zod.strictObject({
-  "commandId": zod.string().min(1).max(editorialRunCreateRequestCommandIdMax),
-  "briefId": zod.string().min(1).max(editorialRunCreateRequestBriefIdMax),
+  "commandId": zod.string().min(editorialRunCreateRequestCommandIdMin).max(editorialRunCreateRequestCommandIdMax),
+  "briefId": zod.string().min(editorialRunCreateRequestBriefIdMin).max(editorialRunCreateRequestBriefIdMax),
   "inputs": zod.array(zod.strictObject({
   "range": zod.strictObject({
-  "mediaId": zod.string().min(1).max(editorialRunCreateRequestInputsItemRangeMediaIdMax),
-  "representationIdentity": zod.string().min(1).max(editorialRunCreateRequestInputsItemRangeRepresentationIdentityMax),
-  "representationRevision": zod.string().min(1).max(editorialRunCreateRequestInputsItemRangeRepresentationRevisionMax),
+  "mediaId": zod.string().min(editorialRunCreateRequestInputsItemRangeMediaIdMin).max(editorialRunCreateRequestInputsItemRangeMediaIdMax),
+  "representationIdentity": zod.string().min(editorialRunCreateRequestInputsItemRangeRepresentationIdentityMin).max(editorialRunCreateRequestInputsItemRangeRepresentationIdentityMax),
+  "representationRevision": zod.string().min(editorialRunCreateRequestInputsItemRangeRepresentationRevisionMin).max(editorialRunCreateRequestInputsItemRangeRepresentationRevisionMax),
   "frames": zod.tuple([zod.int().min(editorialRunCreateRequestInputsItemRangeFrames0ItemMin).max(editorialRunCreateRequestInputsItemRangeFrames0ItemMax),
 zod.int().min(editorialRunCreateRequestInputsItemRangeFrames1ItemMin).max(editorialRunCreateRequestInputsItemRangeFrames1ItemMax)]),
   "timebaseNum": zod.int().gt(editorialRunCreateRequestInputsItemRangeTimebaseNumExclusiveMin).max(editorialRunCreateRequestInputsItemRangeTimebaseNumMax),
   "timebaseDen": zod.int().gt(editorialRunCreateRequestInputsItemRangeTimebaseDenExclusiveMin).max(editorialRunCreateRequestInputsItemRangeTimebaseDenMax)
 })
-})).min(1).max(editorialRunCreateRequestInputsMax),
+})).min(editorialRunCreateRequestInputsMin).max(editorialRunCreateRequestInputsMax),
   "outline": zod.array(zod.strictObject({
-  "id": zod.string().min(1).max(editorialRunCreateRequestOutlineItemIdMax),
-  "purpose": zod.string().min(1).max(editorialRunCreateRequestOutlineItemPurposeMax),
+  "id": zod.string().min(editorialRunCreateRequestOutlineItemIdMin).max(editorialRunCreateRequestOutlineItemIdMax),
+  "purpose": zod.string().min(editorialRunCreateRequestOutlineItemPurposeMin).max(editorialRunCreateRequestOutlineItemPurposeMax),
   "order": zod.int().min(editorialRunCreateRequestOutlineItemOrderMin).max(editorialRunCreateRequestOutlineItemOrderMax),
   "targetDurationSec": zod.number().min(editorialRunCreateRequestOutlineItemTargetDurationSecMin)
-})).min(1).max(editorialRunCreateRequestOutlineMax),
+})).min(editorialRunCreateRequestOutlineMin).max(editorialRunCreateRequestOutlineMax),
   "allowanceUsdMicros": zod.int().min(editorialRunCreateRequestAllowanceUsdMicrosMin).max(editorialRunCreateRequestAllowanceUsdMicrosMax).optional()
 });
 

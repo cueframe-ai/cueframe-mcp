@@ -10,10 +10,13 @@
 import * as zod from 'zod';
 import { Format } from './format.zod';
 
+export const composeCreateRequestSuggestionIdMin = 1;
 
+export const composeCreateRequestBriefIdMin = 1;
 
 export const composeCreateRequestCritiqueMax = 2000;
 
+export const composeCreateRequestMaxCandidatesMin = 1;
 export const composeCreateRequestMaxCandidatesMax = 5;
 
 export const composeCreateRequestBudgetUsdExclusiveMin = 0;
@@ -31,14 +34,14 @@ export const composeCreateRequestHoldAtMax = 3;
 
 
 export const ComposeCreateRequest = zod.strictObject({
-  "suggestionId": zod.string().min(1).optional(),
+  "suggestionId": zod.string().min(composeCreateRequestSuggestionIdMin).optional(),
   "fromComposition": zod.boolean().optional().describe('Reuse the project\'s current composition as the compose starting point (critique-retry path). The Director RE-AUTHORS graphics: if the current composition is client-authored and contains graphic clips (overlay/component/card), the request is refused (validation_error naming the clips) — render it verbatim with create_render instead. The director\'s own output (critique-retry) is exempt.'),
-  "briefId": zod.string().min(1).optional().describe('Compose from a persisted Brief (create_brief) — the intent-first door: every Brief field is HONORED or the request is refused loudly naming the field (window from beat moment-pinning; seeded graphics carried VERBATIM as locked clips; exclusions enforced; locale + caption emphasis threaded to the Director). Exactly ONE of suggestionId | fromComposition | briefId.'),
+  "briefId": zod.string().min(composeCreateRequestBriefIdMin).optional().describe('Compose from a persisted Brief (create_brief) — the intent-first door: every Brief field is HONORED or the request is refused loudly naming the field (window from beat moment-pinning; seeded graphics carried VERBATIM as locked clips; exclusions enforced; locale + caption emphasis threaded to the Director). Exactly ONE of suggestionId | fromComposition | briefId.'),
   "format": Format.optional().describe('Optional format override. Phase 2 ignores this — format precedence is project.compositionFormat → 9:16 fhd 30fps default.'),
   "scope": zod.unknown().optional().describe('RequestScope discriminated union (per compose-api-contract.md). Editor-only scopes (captions/overlay-track/broll/overlay-instance/segment) require an editor-session token; API tokens get 403 on those.'),
   "critique": zod.string().max(composeCreateRequestCritiqueMax).optional().describe('Structured critique block (per compose-api-contract.md decision #11). Capped at 2KB total; per-criterion blocks capped at 500 chars.'),
   "parentJobId": zod.string().optional().describe('Pointer to the prior compose job this run iterates on. Surfaced on the resulting compose job as baselineComposeJobId.'),
-  "maxCandidates": zod.int().min(1).max(composeCreateRequestMaxCandidatesMax).optional().describe('Ensemble size, 1–5. Defaults to one; explicit multi-candidate runs divide the job budget across candidates and admit at most two concurrently. A held editorial checkpoint always uses one candidate.'),
+  "maxCandidates": zod.int().min(composeCreateRequestMaxCandidatesMin).max(composeCreateRequestMaxCandidatesMax).optional().describe('Ensemble size, 1–5. Defaults to one; explicit multi-candidate runs divide the job budget across candidates and admit at most two concurrently. A held editorial checkpoint always uses one candidate.'),
   "budgetUsd": zod.number().gt(composeCreateRequestBudgetUsdExclusiveMin).optional().describe('Per-job budget cap (USD). Clamped at the route against the org\'s composeMaxBudgetUsdPerJob setting.'),
   "qualityThreshold": zod.number().min(composeCreateRequestQualityThresholdMin).max(composeCreateRequestQualityThresholdMax).optional().describe('Composite-score accept threshold. Server default per contract.'),
   "seed": zod.int().min(composeCreateRequestSeedMin).max(composeCreateRequestSeedMax).optional().describe('Deterministic seed for replay.'),

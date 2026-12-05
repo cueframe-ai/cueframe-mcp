@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const checkpointCommentAnchorOneBeatIdMin = 1;
 
 export const checkpointCommentAnchorTwoTimecodeMsMin = 0;
 export const checkpointCommentAnchorTwoTimecodeMsMax = 9007199254740991;
@@ -19,7 +20,7 @@ export const checkpointCommentNoteMax = 2000;
 
 export const CheckpointComment = zod.strictObject({
   "anchor": zod.union([zod.strictObject({
-  "beatId": zod.string().min(1)
+  "beatId": zod.string().min(checkpointCommentAnchorOneBeatIdMin)
 }),zod.strictObject({
   "timecodeMs": zod.int().min(checkpointCommentAnchorTwoTimecodeMsMin).max(checkpointCommentAnchorTwoTimecodeMsMax)
 })]).describe('What the comment is about: a plan beat (content gate) or a timecode on the artifact (layout/motion gates).'),

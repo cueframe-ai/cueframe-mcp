@@ -11,23 +11,30 @@ import * as zod from 'zod';
 import { CompositionConcurrency } from './compositionConcurrency.zod';
 import { CompositionOp } from './compositionOp.zod';
 
+export const editorialApplyRequestRunExpectedRevisionMin = 1;
 export const editorialApplyRequestRunExpectedRevisionMax = 128;
 
+export const editorialApplyRequestCompositionProjectIdMin = 1;
 export const editorialApplyRequestCompositionProjectIdMax = 128;
 
+export const editorialApplyRequestCompositionBuiltinSourcesItemScopeCollectionMin = 1;
 export const editorialApplyRequestCompositionBuiltinSourcesItemScopeCollectionMax = 256;
 
+export const editorialApplyRequestCompositionBuiltinSourcesItemComponentIdMin = 1;
 export const editorialApplyRequestCompositionBuiltinSourcesItemComponentIdMax = 256;
 
 export const editorialApplyRequestCompositionBuiltinSourcesItemSourceVersionIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const editorialApplyRequestCompositionBuiltinSourcesMin = 1;
 export const editorialApplyRequestCompositionBuiltinSourcesMax = 512;
 
 export const editorialApplyRequestCompositionExpectedBrandIdentityRegExp = new RegExp('^[a-f0-9]{64}$');
+export const editorialApplyRequestCompositionCommandIdMin = 1;
 export const editorialApplyRequestCompositionCommandIdMax = 128;
 
 export const editorialApplyRequestCompositionExpectedRevisionMin = 0;
 export const editorialApplyRequestCompositionExpectedRevisionMax = 9007199254740991;
 
+export const editorialApplyRequestCompositionClientIdMin = 1;
 export const editorialApplyRequestCompositionClientIdMax = 128;
 
 
@@ -35,38 +42,40 @@ export const editorialApplyRequestCompositionClientIdRegExp = new RegExp('^[^:]+
 export const editorialApplyRequestCompositionSequenceExclusiveMin = 0;
 export const editorialApplyRequestCompositionSequenceMax = 9007199254740991;
 
+export const editorialApplyRequestCompositionOperationsItemOperationIdMin = 1;
 export const editorialApplyRequestCompositionOperationsItemOperationIdMax = 128;
 
+export const editorialApplyRequestCompositionOperationsMin = 1;
 export const editorialApplyRequestCompositionOperationsMax = 100;
 
 
 
 export const EditorialApplyRequest = zod.strictObject({
-  "runExpectedRevision": zod.string().min(1).max(editorialApplyRequestRunExpectedRevisionMax),
+  "runExpectedRevision": zod.string().min(editorialApplyRequestRunExpectedRevisionMin).max(editorialApplyRequestRunExpectedRevisionMax),
   "composition": zod.strictObject({
-  "projectId": zod.string().min(1).max(editorialApplyRequestCompositionProjectIdMax),
+  "projectId": zod.string().min(editorialApplyRequestCompositionProjectIdMin).max(editorialApplyRequestCompositionProjectIdMax),
   "componentExecutionVersions": zod.union([zod.tuple([zod.literal(3)]),zod.tuple([zod.literal(3),
 zod.literal(4)])]).optional(),
   "builtinSources": zod.array(zod.strictObject({
   "scope": zod.strictObject({
   "kind": zod.literal("builtin"),
-  "collection": zod.string().min(1).max(editorialApplyRequestCompositionBuiltinSourcesItemScopeCollectionMax)
+  "collection": zod.string().min(editorialApplyRequestCompositionBuiltinSourcesItemScopeCollectionMin).max(editorialApplyRequestCompositionBuiltinSourcesItemScopeCollectionMax)
 }),
-  "componentId": zod.string().min(1).max(editorialApplyRequestCompositionBuiltinSourcesItemComponentIdMax),
+  "componentId": zod.string().min(editorialApplyRequestCompositionBuiltinSourcesItemComponentIdMin).max(editorialApplyRequestCompositionBuiltinSourcesItemComponentIdMax),
   "sourceVersionId": zod.string().regex(editorialApplyRequestCompositionBuiltinSourcesItemSourceVersionIdRegExp),
   "sourceVersion": zod.union([zod.literal(3),zod.literal(4)])
-})).min(1).max(editorialApplyRequestCompositionBuiltinSourcesMax).optional(),
+})).min(editorialApplyRequestCompositionBuiltinSourcesMin).max(editorialApplyRequestCompositionBuiltinSourcesMax).optional(),
   "expectedBrandIdentity": zod.string().regex(editorialApplyRequestCompositionExpectedBrandIdentityRegExp).optional(),
-  "commandId": zod.string().min(1).max(editorialApplyRequestCompositionCommandIdMax),
+  "commandId": zod.string().min(editorialApplyRequestCompositionCommandIdMin).max(editorialApplyRequestCompositionCommandIdMax),
   "expectedRevision": zod.int().min(editorialApplyRequestCompositionExpectedRevisionMin).max(editorialApplyRequestCompositionExpectedRevisionMax),
-  "clientId": zod.string().min(1).max(editorialApplyRequestCompositionClientIdMax).regex(editorialApplyRequestCompositionClientIdRegExp),
+  "clientId": zod.string().min(editorialApplyRequestCompositionClientIdMin).max(editorialApplyRequestCompositionClientIdMax).regex(editorialApplyRequestCompositionClientIdRegExp),
   "sequence": zod.int().gt(editorialApplyRequestCompositionSequenceExclusiveMin).max(editorialApplyRequestCompositionSequenceMax),
   "concurrency": CompositionConcurrency.optional(),
   "operations": zod.array(zod.strictObject({
-  "operationId": zod.string().min(1).max(editorialApplyRequestCompositionOperationsItemOperationIdMax),
+  "operationId": zod.string().min(editorialApplyRequestCompositionOperationsItemOperationIdMin).max(editorialApplyRequestCompositionOperationsItemOperationIdMax),
   "operation": CompositionOp,
   "concurrency": CompositionConcurrency.optional()
-})).min(1).max(editorialApplyRequestCompositionOperationsMax)
+})).min(editorialApplyRequestCompositionOperationsMin).max(editorialApplyRequestCompositionOperationsMax)
 })
 });
 

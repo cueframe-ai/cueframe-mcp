@@ -47,6 +47,26 @@ import type {
 
 import { request } from '../../client';
 
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
+
 export const getSearchLibraryUrl = (params: SearchLibraryParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -101,25 +121,11 @@ export const getStartHostedProcessingRunUrl = (id: string,) => {
 export const startHostedProcessingRun = async (id: string,
     hostedProcessingRunStartRequest: HostedProcessingRunStartRequest, options?: Parameters<typeof request>[1]): Promise<void> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<void>(getStartHostedProcessingRunUrl(id),
+  return request<void>(getStartHostedProcessingRunUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(hostedProcessingRunStartRequest)
   }
 );}
@@ -219,25 +225,11 @@ export const getCreateUploadTokenUrl = () => {
  */
 export const createUploadToken = async (uploadTokenRequest: UploadTokenRequest, options?: Parameters<typeof request>[1]): Promise<UploadTokenResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<UploadTokenResponse>(getCreateUploadTokenUrl(),
+  return request<UploadTokenResponse>(getCreateUploadTokenUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(uploadTokenRequest)
   }
 );}
@@ -257,25 +249,11 @@ export const getCreateMediaUploadUrl = () => {
  */
 export const createMediaUpload = async (mediaUploadRequest: MediaUploadRequest, options?: Parameters<typeof request>[1]): Promise<MediaDirectUploadResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MediaDirectUploadResponse>(getCreateMediaUploadUrl(),
+  return request<MediaDirectUploadResponse>(getCreateMediaUploadUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(mediaUploadRequest)
   }
 );}
@@ -327,25 +305,11 @@ export const getFinalizeMediaUrl = (id: string,) => {
 export const finalizeMedia = async (id: string,
     mediaFinalizeRequest?: MediaFinalizeRequest, options?: Parameters<typeof request>[1]): Promise<MediaFinalizeResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MediaFinalizeResponse>(getFinalizeMediaUrl(id),
+  return request<MediaFinalizeResponse>(getFinalizeMediaUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(mediaFinalizeRequest)
   }
 );}
@@ -365,25 +329,11 @@ export const getGenerateMediaUrl = () => {
  */
 export const generateMedia = async (mediaGenerateRequest: MediaGenerateRequest, options?: Parameters<typeof request>[1]): Promise<MediaGenerateResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MediaGenerateResponse>(getGenerateMediaUrl(),
+  return request<MediaGenerateResponse>(getGenerateMediaUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(mediaGenerateRequest)
   }
 );}
@@ -403,25 +353,11 @@ export const getImportMediaUrl = () => {
  */
 export const importMedia = async (mediaImportRequest: MediaImportRequest, options?: Parameters<typeof request>[1]): Promise<MediaImportResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MediaImportResponse>(getImportMediaUrl(),
+  return request<MediaImportResponse>(getImportMediaUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(mediaImportRequest)
   }
 );}
@@ -631,25 +567,11 @@ export const getTriggerMatteBakeUrl = (id: string,) => {
 export const triggerMatteBake = async (id: string,
     matteBakeRequest: MatteBakeRequest, options?: Parameters<typeof request>[1]): Promise<MatteBakeTriggerResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MatteBakeTriggerResponse>(getTriggerMatteBakeUrl(id),
+  return request<MatteBakeTriggerResponse>(getTriggerMatteBakeUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(matteBakeRequest)
   }
 );}
@@ -703,25 +625,11 @@ export const getPurchaseMediaFactUrl = (id: string,) => {
 export const purchaseMediaFact = async (id: string,
     mediaFactPurchaseRequest: MediaFactPurchaseRequest, options?: Parameters<typeof request>[1]): Promise<MediaFactPurchaseResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<MediaFactPurchaseResponse>(getPurchaseMediaFactUrl(id),
+  return request<MediaFactPurchaseResponse>(getPurchaseMediaFactUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(mediaFactPurchaseRequest)
   }
 );}
@@ -742,25 +650,11 @@ export const getAnalyzeTranscriptUrl = (id: string,) => {
 export const analyzeTranscript = async (id: string,
     transcriptAnalyzeRequest: TranscriptAnalyzeRequest, options?: Parameters<typeof request>[1]): Promise<TranscriptAnalyzeResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TranscriptAnalyzeResponse>(getAnalyzeTranscriptUrl(id),
+  return request<TranscriptAnalyzeResponse>(getAnalyzeTranscriptUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(transcriptAnalyzeRequest)
   }
 );}
@@ -780,25 +674,11 @@ export const getAnalyzeTimelineUrl = () => {
  */
 export const analyzeTimeline = async (timelineAnalysisRequest: TimelineAnalysisRequest, options?: Parameters<typeof request>[1]): Promise<TimelineAnalysisResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return request<TimelineAnalysisResponse>(getAnalyzeTimelineUrl(),
+  return request<TimelineAnalysisResponse>(getAnalyzeTimelineUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(timelineAnalysisRequest)
   }
 );}

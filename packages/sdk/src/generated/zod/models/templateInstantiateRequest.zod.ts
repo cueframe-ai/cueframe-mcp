@@ -10,19 +10,23 @@
 import * as zod from 'zod';
 import { TemplateMediaValue } from './templateMediaValue.zod';
 
+export const templateInstantiateRequestProjectNameMin = 1;
 export const templateInstantiateRequestProjectNameMax = 200;
 
 export const templateInstantiateRequestValuesDefault = {};
 export const templateInstantiateRequestMediaDefault = {};
+export const templateInstantiateRequestPresetMin = 1;
+
+export const templateInstantiateRequestBrandKitIdMin = 1;
 
 
 
 export const TemplateInstantiateRequest = zod.strictObject({
-  "projectName": zod.string().min(1).max(templateInstantiateRequestProjectNameMax),
+  "projectName": zod.string().min(templateInstantiateRequestProjectNameMin).max(templateInstantiateRequestProjectNameMax),
   "values": zod.record(zod.string(), zod.unknown()).default(templateInstantiateRequestValuesDefault),
   "media": zod.record(zod.string(), TemplateMediaValue).default(templateInstantiateRequestMediaDefault),
-  "preset": zod.string().min(1).optional(),
-  "brandKitId": zod.string().min(1).optional()
+  "preset": zod.string().min(templateInstantiateRequestPresetMin).optional(),
+  "brandKitId": zod.string().min(templateInstantiateRequestBrandKitIdMin).optional()
 });
 
 export type TemplateInstantiateRequest = zod.input<typeof TemplateInstantiateRequest>;

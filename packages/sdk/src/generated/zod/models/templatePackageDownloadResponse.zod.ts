@@ -9,6 +9,7 @@
  */
 import * as zod from 'zod';
 
+export const templatePackageDownloadResponseReceiptIdMin = 1;
 export const templatePackageDownloadResponseReceiptIdMax = 256;
 
 export const templatePackageDownloadResponseArchiveSha256RegExp = new RegExp('^[a-f0-9]{64}$');
@@ -24,7 +25,7 @@ export const templatePackageDownloadResponseWarningsMax = 256;
 
 
 export const TemplatePackageDownloadResponse = zod.strictObject({
-  "receiptId": zod.string().min(1).max(templatePackageDownloadResponseReceiptIdMax),
+  "receiptId": zod.string().min(templatePackageDownloadResponseReceiptIdMin).max(templatePackageDownloadResponseReceiptIdMax),
   "archiveSha256": zod.string().regex(templatePackageDownloadResponseArchiveSha256RegExp),
   "archiveBytes": zod.int().gt(templatePackageDownloadResponseArchiveBytesExclusiveMin).max(templatePackageDownloadResponseArchiveBytesMax),
   "documentSha256": zod.string().regex(templatePackageDownloadResponseDocumentSha256RegExp),

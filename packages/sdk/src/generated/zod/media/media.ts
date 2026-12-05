@@ -27,21 +27,25 @@ import {
  * Find MOMENTS in your library by describing what they look like. The query uses the same visual-semantic index as the footage, so it matches on visual content — "wide shot of a speaker at a whiteboard", "hands on a keyboard", "city skyline at dusk" — including shots nobody talks about (which is where transcript search fails). Results are time-ranged: feed `mediaId` + `startSec`/`endSec` straight into apply_composition as a clip. `q` is required; `limit` defaults to 10 and caps at 25. `indexing` reports missing chunks observed in a bounded membership window; false does not prove complete coverage. Inspect `coverage` for scope and limits. Empty results mean retrieval returned no hits, not that no suitable footage exists. Optional repeated `mediaId` parameters restrict retrieval before top-k truncation (maximum 32).
  * @summary Semantic search over the org's own footage
  */
+export const searchLibraryQueryProjectIdMin = 1;
 
+export const searchLibraryQueryMediaIdItemMin = 1;
 
 export const searchLibraryQueryMediaIdMax = 32;
 
+export const searchLibraryQueryQMin = 1;
 
 export const searchLibraryQueryLimitDefault = 10;
+export const searchLibraryQueryLimitMin = 1;
 export const searchLibraryQueryLimitMax = 25;
 
 
 
 export const SearchLibraryQueryParams = zod.object({
-  "projectId": zod.string().min(1).optional().describe('Restrict search to project membership before ranking.'),
-  "mediaId": zod.array(zod.string().min(1)).max(searchLibraryQueryMediaIdMax).optional().describe('Optional explicit media scope, applied before candidate truncation. Up to 32 distinct IDs.'),
-  "q": zod.string().min(1).describe('What the moment should look like, in plain language. Describe the IMAGE, not the words spoken.'),
-  "limit": zod.int().min(1).max(searchLibraryQueryLimitMax).default(searchLibraryQueryLimitDefault).describe('Maximum moments to return. Default 10, maximum 25.')
+  "projectId": zod.string().min(searchLibraryQueryProjectIdMin).optional().describe('Restrict search to project membership before ranking.'),
+  "mediaId": zod.array(zod.string().min(searchLibraryQueryMediaIdItemMin)).max(searchLibraryQueryMediaIdMax).optional().describe('Optional explicit media scope, applied before candidate truncation. Up to 32 distinct IDs.'),
+  "q": zod.string().min(searchLibraryQueryQMin).describe('What the moment should look like, in plain language. Describe the IMAGE, not the words spoken.'),
+  "limit": zod.int().min(searchLibraryQueryLimitMin).max(searchLibraryQueryLimitMax).default(searchLibraryQueryLimitDefault).describe('Maximum moments to return. Default 10, maximum 25.')
 })
 
 /**
@@ -98,13 +102,14 @@ export const CreateMediaUploadBody = MediaUploadRequest
  * Paginated library list. Filter with ?kind= (video|audio|image|gif|asset|source|stock), ?source= (upload|generated|import-url|stock), ?tag= (exact tag) so a real library isn't an undifferentiated soup.
  * @summary List media items
  */
+export const listMediaQueryProjectIdMin = 1;
 
 
 
 export const ListMediaQueryParams = zod.object({
   "limit": zod.unknown().optional().describe('Page size (1..100), default 20. Out-of-range or unparseable clamps into the range.'),
   "after": zod.string().optional().describe('Opaque cursor from the previous page\'s `pagination.nextCursor`. Forward-only.'),
-  "projectId": zod.string().min(1).optional(),
+  "projectId": zod.string().min(listMediaQueryProjectIdMin).optional(),
   "kind": zod.enum(['video', 'audio', 'image', 'gif', 'asset', 'source', 'stock']).optional().describe('Filter to one media kind.'),
   "source": zod.enum(['upload', 'generated', 'import-url', 'stock']).optional().describe('Filter by how the item entered the library.'),
   "tag": zod.string().optional().describe('Filter to items carrying this EXACT tag (not a prefix or substring match).')
@@ -148,11 +153,12 @@ export const GetMediaParams = zod.object({
   "id": zod.string()
 })
 
+export const getMediaQueryProjectIdMin = 1;
 
 
 
 export const GetMediaQueryParams = zod.object({
-  "projectId": zod.string().min(1).optional()
+  "projectId": zod.string().min(getMediaQueryProjectIdMin).optional()
 })
 
 /**
@@ -163,11 +169,12 @@ export const GetMediaDownloadUrlParams = zod.object({
   "id": zod.string()
 })
 
+export const getMediaDownloadUrlQueryProjectIdMin = 1;
 
 
 
 export const GetMediaDownloadUrlQueryParams = zod.object({
-  "projectId": zod.string().min(1).optional()
+  "projectId": zod.string().min(getMediaDownloadUrlQueryProjectIdMin).optional()
 })
 
 /**
@@ -183,6 +190,7 @@ export const getMediaTranscriptQueryAfterMin = 0;
 export const getMediaTranscriptQueryBeforeMin = 0;
 
 export const getMediaTranscriptQueryLimitDefault = 20;
+export const getMediaTranscriptQueryLimitMin = 1;
 export const getMediaTranscriptQueryLimitMax = 100;
 
 
@@ -190,7 +198,7 @@ export const getMediaTranscriptQueryLimitMax = 100;
 export const GetMediaTranscriptQueryParams = zod.object({
   "after": zod.int().min(getMediaTranscriptQueryAfterMin).optional().describe('Zero-based utterance cursor returned as pagination.nextCursor.'),
   "before": zod.int().min(getMediaTranscriptQueryBeforeMin).optional().describe('Zero-based utterance cursor for a backward page. Do not combine with after.'),
-  "limit": zod.int().min(1).max(getMediaTranscriptQueryLimitMax).default(getMediaTranscriptQueryLimitDefault).describe('Utterances per page.')
+  "limit": zod.int().min(getMediaTranscriptQueryLimitMin).max(getMediaTranscriptQueryLimitMax).default(getMediaTranscriptQueryLimitDefault).describe('Utterances per page.')
 })
 
 /**
@@ -201,15 +209,17 @@ export const GetMediaContextParams = zod.object({
   "id": zod.string()
 })
 
+export const getMediaContextQueryLimitMin = 1;
 export const getMediaContextQueryLimitMax = 100;
 
+export const getMediaContextQueryProjectIdMin = 1;
 
 
 
 export const GetMediaContextQueryParams = zod.object({
-  "limit": zod.int().min(1).max(getMediaContextQueryLimitMax).optional().describe('Transcript utterances per context page (default 20, maximum 100).'),
+  "limit": zod.int().min(getMediaContextQueryLimitMin).max(getMediaContextQueryLimitMax).optional().describe('Transcript utterances per context page (default 20, maximum 100).'),
   "after": zod.string().optional().describe('Zero-based utterance cursor from transcript.data.pagination.nextCursor.'),
-  "projectId": zod.string().min(1).optional().describe('Read the item through this project, for media shared into it.')
+  "projectId": zod.string().min(getMediaContextQueryProjectIdMin).optional().describe('Read the item through this project, for media shared into it.')
 })
 
 /**

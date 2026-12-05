@@ -9,16 +9,18 @@
  */
 import * as zod from 'zod';
 
+export const templateMediaValueOneMediaIdMin = 1;
 
 export const templateMediaValueTwoUrlRegExp = new RegExp('^https:\\/\\/.*');
+export const templateMediaValueTwoMimeTypeMin = 1;
 
 
 
 export const TemplateMediaValue = zod.union([zod.strictObject({
-  "mediaId": zod.string().min(1)
+  "mediaId": zod.string().min(templateMediaValueOneMediaIdMin)
 }),zod.strictObject({
   "url": zod.url().regex(templateMediaValueTwoUrlRegExp),
-  "mimeType": zod.string().min(1).optional()
+  "mimeType": zod.string().min(templateMediaValueTwoMimeTypeMin).optional()
 }),zod.strictObject({
   "sample": zod.literal(true)
 })]);

@@ -12,11 +12,13 @@ import * as zod from 'zod';
 export const compositionConcurrencyOneExpectedRevisionMin = 0;
 export const compositionConcurrencyOneExpectedRevisionMax = 9007199254740991;
 
+export const compositionConcurrencyTwoCompositionIdMin = 1;
 export const compositionConcurrencyTwoCompositionIdMax = 128;
 
 export const compositionConcurrencyTwoObservedRevisionMin = 0;
 export const compositionConcurrencyTwoObservedRevisionMax = 9007199254740991;
 
+export const compositionConcurrencyTwoBasisItemKeyMin = 1;
 export const compositionConcurrencyTwoBasisItemKeyMax = 256;
 
 export const compositionConcurrencyTwoBasisItemTokenMax = 65536;
@@ -30,10 +32,10 @@ export const CompositionConcurrency = zod.union([zod.strictObject({
   "expectedRevision": zod.int().min(compositionConcurrencyOneExpectedRevisionMin).max(compositionConcurrencyOneExpectedRevisionMax)
 }),zod.strictObject({
   "mode": zod.literal("guarded"),
-  "compositionId": zod.string().min(1).max(compositionConcurrencyTwoCompositionIdMax).optional(),
+  "compositionId": zod.string().min(compositionConcurrencyTwoCompositionIdMin).max(compositionConcurrencyTwoCompositionIdMax).optional(),
   "observedRevision": zod.int().min(compositionConcurrencyTwoObservedRevisionMin).max(compositionConcurrencyTwoObservedRevisionMax),
   "basis": zod.array(zod.strictObject({
-  "key": zod.string().min(1).max(compositionConcurrencyTwoBasisItemKeyMax),
+  "key": zod.string().min(compositionConcurrencyTwoBasisItemKeyMin).max(compositionConcurrencyTwoBasisItemKeyMax),
   "token": zod.string().max(compositionConcurrencyTwoBasisItemTokenMax)
 })).max(compositionConcurrencyTwoBasisMax)
 })]);

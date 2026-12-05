@@ -9,15 +9,18 @@
  */
 import * as zod from 'zod';
 
+export const editorialListBriefsParamsProjectIdMin = 1;
 
+export const editorialListBriefsParamsLimitMin = 1;
 export const editorialListBriefsParamsLimitMax = 20;
 
+export const editorialListBriefsParamsCursorMin = 1;
 
 
 export const EditorialListBriefsParams = zod.strictObject({
-  "projectId": zod.string().min(1),
-  "limit": zod.int().min(1).max(editorialListBriefsParamsLimitMax).optional(),
-  "cursor": zod.string().min(1).optional()
+  "projectId": zod.string().min(editorialListBriefsParamsProjectIdMin),
+  "limit": zod.int().min(editorialListBriefsParamsLimitMin).max(editorialListBriefsParamsLimitMax).optional(),
+  "cursor": zod.string().min(editorialListBriefsParamsCursorMin).optional()
 })
 
 export type EditorialListBriefsParams = zod.input<typeof EditorialListBriefsParams>;

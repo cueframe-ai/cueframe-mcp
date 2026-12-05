@@ -9,21 +9,25 @@
  */
 import * as zod from 'zod';
 
+export const sessionCreateRequestNameMin = 1;
 export const sessionCreateRequestNameMax = 200;
 
+export const sessionCreateRequestFilesItemMediaIdMin = 1;
 
+export const sessionCreateRequestFilesItemRoleMin = 1;
 export const sessionCreateRequestFilesItemRoleMax = 50;
 
+export const sessionCreateRequestFilesMin = 1;
 export const sessionCreateRequestFilesMax = 20;
 
 
 
 export const SessionCreateRequest = zod.strictObject({
-  "name": zod.string().min(1).max(sessionCreateRequestNameMax),
+  "name": zod.string().min(sessionCreateRequestNameMin).max(sessionCreateRequestNameMax),
   "files": zod.array(zod.strictObject({
-  "mediaId": zod.string().min(1),
-  "role": zod.string().min(1).max(sessionCreateRequestFilesItemRoleMax)
-})).min(1).max(sessionCreateRequestFilesMax)
+  "mediaId": zod.string().min(sessionCreateRequestFilesItemMediaIdMin),
+  "role": zod.string().min(sessionCreateRequestFilesItemRoleMin).max(sessionCreateRequestFilesItemRoleMax)
+})).min(sessionCreateRequestFilesMin).max(sessionCreateRequestFilesMax)
 }).describe('POST /sessions body.');
 
 export type SessionCreateRequest = zod.input<typeof SessionCreateRequest>;
