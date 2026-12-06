@@ -45,7 +45,10 @@ test('pinned Changesets reports individual outcomes only after the batch complet
     };
     const full = run('complete');
     assert.equal(full.status, 0, full.stderr + full.stdout);
-    assert.equal(full.stdout, CLI3_TRANSCRIPT, 'the pinned cli still prints the captured transcript');
+    // Registry lookups run concurrently, so only the order of the "not found" lines may differ.
+    const sorted = (text) => text.split('\n').sort().join('\n');
+    assert.equal(sorted(full.stdout), sorted(CLI3_TRANSCRIPT), 'the pinned cli still prints the captured transcript');
+    assert.ok(full.stdout.endsWith(CLI3_TRANSCRIPT.slice(CLI3_TRANSCRIPT.indexOf('These packages'))), 'summary follows the plan, in order');
     assert.deepEqual(publishedFromSummary(full.stdout, ['fixture-alpha@1.0.0', 'fixture-beta@1.0.0'], full.status).sort(), ['fixture-alpha@1.0.0', 'fixture-beta@1.0.0']);
     const colored = run('complete', true);
     assert.equal(colored.status, 0);

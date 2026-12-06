@@ -269,6 +269,8 @@ test('the snapshot versions only this checkout, under the staging tag, and write
   const version = staging.steps[stepIndex(staging, 'pnpm release:version:staging')];
   assert.equal(version.if, undefined, 'a pull request rehearses the versioning too');
   assert.equal(version['timeout-minutes'], 10, 'a hung versioning step fails fast');
+  // Changesets 3 `changeset version` exits 1 with no pending changeset; a failed count still fails the step.
+  assert.match(runOf(version), /pending="\$\(node scripts\/release-plan\.mjs --pending\)"\n\s*if \[ "\$\{pending\}" -gt 0 \]; then\n\s*pnpm release:version:staging\n/);
   const guard = staging.steps.find((s) => s.id === 'plan');
   assert.match(runOf(guard), /releasing="\$\(node scripts\/check-public-packages\.mjs --snapshot\)"/);
   const step = staging.steps.find((s) => s.id === 'publish');
