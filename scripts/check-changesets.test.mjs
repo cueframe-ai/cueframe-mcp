@@ -93,6 +93,54 @@ test('against a real git history: the branch fails until it adds a changeset', a
   }
 });
 
+// A main → staging sync PR keeps the versions and CHANGELOGs main released, and staging's pending changesets
+// cover staging's side of each merged file. A staging PR that changes a package without a changeset still fails.
+test('against a real git history: a main → staging sync passes on main\'s releases; a staging change without a changeset fails', async () => {
+  const repo = scratch();
+  try {
+    const pkg = (version) => `${JSON.stringify({ name: '@cueframe/sdk', version }, null, 2)}\n`;
+    repo.git('checkout', '--quiet', '-b', 'staging');
+    repo.write('packages/sdk/src/client.ts', 'export const a = 1;\nexport const s = 1;\n');
+    repo.write('.changeset/staging-sdk.md', '---\n"@cueframe/sdk": patch\n"cueframe": patch\n---\n\nAdd s.\n');
+    repo.git('add', '-A'); repo.git('commit', '--quiet', '-m', 'staging feature');
+    const staging = repo.git('rev-parse', 'HEAD');
+    repo.git('checkout', '--quiet', 'main');
+    repo.write('packages/sdk/src/client.ts', 'export const m = 1;\nexport const a = 1;\n');
+    repo.write('packages/sdk/package.json', pkg('1.0.1'));
+    repo.write('packages/sdk/CHANGELOG.md', '# @cueframe/sdk\n\n## 1.0.1\n\n- Add m.\n');
+    repo.git('add', '-A'); repo.git('commit', '--quiet', '-m', 'main release 1.0.1');
+    repo.git('checkout', '--quiet', '-b', 'sync', staging);
+    repo.git('merge', '--quiet', '--no-ff', '-m', 'sync main into staging', 'main');
+    assert.deepEqual((await checkChangesets(repo.root, { base: staging, main: 'main' })).problems, []);
+    // The same files on an ordinary staging PR (main not merged) are a hand bump and an uncovered change.
+    repo.git('checkout', '--quiet', '-b', 'feature', staging);
+    repo.write('packages/sdk/src/client.ts', 'export const a = 2;\nexport const s = 1;\n');
+    repo.write('packages/sdk/package.json', pkg('1.0.1'));
+    repo.git('commit', '--quiet', '-am', 'staging change without a changeset');
+    const problems = (await checkChangesets(repo.root, { base: staging, main: 'main' })).problems.join('\n');
+    assert.match(problems, /@cueframe\/sdk has no changeset/);
+    assert.match(problems, /version 1\.0\.0 -> 1\.0\.1 edited by hand/);
+  } finally {
+    repo.dispose();
+  }
+});
+
+// A push to main runs with main at HEAD and the push's `before` as base: that is not a sync, and the full
+// check still applies (publish-npm.yml releases only after this push run succeeds).
+test('against a real git history: a push to main with main at HEAD still needs a changeset and refuses a hand bump', async () => {
+  const repo = scratch();
+  try {
+    repo.write('packages/sdk/src/client.ts', 'export const a = 2;\n');
+    repo.write('packages/sdk/package.json', `${JSON.stringify({ name: '@cueframe/sdk', version: '1.0.1' }, null, 2)}\n`);
+    repo.git('commit', '--quiet', '-am', 'push to main without a changeset');
+    const problems = (await checkChangesets(repo.root, { base: repo.base, main: 'main' })).problems.join('\n');
+    assert.match(problems, /@cueframe\/sdk has no changeset/);
+    assert.match(problems, /version 1\.0\.0 -> 1\.0\.1 edited by hand/);
+  } finally {
+    repo.dispose();
+  }
+});
+
 // Releases go through the Changesets "Version packages" pull
 // request. That branch is the one place a `version` changes: it is accepted when it is exactly what the
 // base's pending changesets plan, for every planned package.
