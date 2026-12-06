@@ -10,8 +10,12 @@ export function publishedFromSummary(output, planned, exitCode) {
   // it cannot confirm any package here.
   if (exitCode !== 0) return [];
   // picocolors treats FORCE_COLOR='0' as truthy under CI, and the spinner hides and shows the cursor.
-  // Accept only SGR color escapes and cursor show/hide; other control sequences leave the summary unmatched.
-  const lines = output.replace(/\x1b\[(?:[0-9;]*m|\?25[hl])/g, '').split(/\r?\n/);
+  // Once a publish outlasts its first 80 ms tick, the spinner redraws by starting the line with an optional
+  // cursor-up, then column 1 and erase-down (sisteransi `cursor.up(n)`, `cursor.to(0)`, `erase.down()`).
+  // Accept only SGR color escapes, cursor show/hide and that line-start redraw; any other control sequence
+  // leaves the summary unmatched.
+  const lines = output.replace(/\x1b\[(?:[0-9;]*m|\?25[hl])/g, '').split(/\r?\n/)
+    .map((line) => line.replace(/^(?:\x1b\[\d+A)?\x1b\[1G\x1b\[J/, ''));
   const marker = '◇  Successfully published:';
   if (lines.filter(line => line === marker).length !== 1) return [];
   const start = lines.indexOf(marker) + 1;
