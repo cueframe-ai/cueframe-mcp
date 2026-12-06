@@ -2,24 +2,24 @@ import { spawn } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// Changesets 2.31.1 emits this summary only for subprocesses that returned success.
+// Changesets 3 prints this summary on stdout, one `name@version` per line, listing only packages whose
+// publish subprocess returned success. It is a @clack/prompts spinner stop: `◇` with Unicode output.
 // No summary (including interruption), an unfamiliar format, or a skipped package is unknown.
 export function publishedFromSummary(output, planned, exitCode) {
-  // Changesets writes failed-package names to stdout but their heading to stderr;
-  // merged stream ordering is not reliable. A failed batch cannot confirm any package here.
+  // A failed batch still lists the packages that succeeded before the failure stopped it;
+  // it cannot confirm any package here.
   if (exitCode !== 0) return [];
-  // picocolors treats FORCE_COLOR='0' as truthy under CI. Accept only SGR color
-  // escapes; unfamiliar control sequences leave the summary unmatched.
-  const lines = output.replace(/\x1b\[[0-9;]*m/g, '').split(/\r?\n/);
-  const marker = '🦋  success packages published successfully:';
+  // picocolors treats FORCE_COLOR='0' as truthy under CI, and the spinner hides and shows the cursor.
+  // Accept only SGR color escapes and cursor show/hide; other control sequences leave the summary unmatched.
+  const lines = output.replace(/\x1b\[(?:[0-9;]*m|\?25[hl])/g, '').split(/\r?\n/);
+  const marker = '◇  Successfully published:';
   if (lines.filter(line => line === marker).length !== 1) return [];
   const start = lines.indexOf(marker) + 1;
   const found = [];
   for (const line of lines.slice(start)) {
-    if (!line.startsWith('🦋  ') || line.startsWith('🦋  info ') || line.startsWith('🦋  warn ') || line.startsWith('🦋  error ')) break;
-    const name = line.slice('🦋  '.length);
-    if (!planned.includes(name) || found.includes(name)) return [];
-    found.push(name);
+    if (!/^(?:@[^@\s/]+\/)?[^@\s/]+@\S+$/.test(line)) break;
+    if (!planned.includes(line) || found.includes(line)) return [];
+    found.push(line);
   }
   return found;
 }

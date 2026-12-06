@@ -114,17 +114,19 @@ test('publish runs only when main carries a version npm does not have, which onl
   assert.equal(checkout.with.ref, '${{ env.RELEASE_SHA }}', 'publish ships the CI head');
 });
 
-test('version-pr opens the Version packages PR with pinned changesets/action v1 and an App token, and never publishes', () => {
+test('version-pr opens the Version packages PR with pinned changesets/action v2 and an App token, and never publishes', () => {
   assert.equal(versionPr.needs, undefined);
   assert.deepEqual(versionPr.permissions, { contents: 'read' }, 'the write access is the App token, not GITHUB_TOKEN');
   const action = versionPr.steps.find((s) => String(s.uses).startsWith('changesets/action@'));
-  // v2 of the action refuses @changesets/cli 2.x; v1.9.0 is the line that supports it.
-  assert.equal(action.uses, 'changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d');
-  assert.match(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).devDependencies['@changesets/cli'], /^\^2\./);
-  assert.equal(action.with.publish, undefined, 'no publish input: the action only versions');
-  assert.equal(action.with.version, 'pnpm release:version');
-  assert.equal(action.with.commitMode, 'github-api');
-  assert.equal(String(action.with.createGithubReleases), 'false');
+  // v2 of the action requires @changesets/cli 3; they move together.
+  assert.equal(action.uses, 'changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51');
+  assert.match(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).devDependencies['@changesets/cli'], /^\^3\./);
+  assert.equal(action.with['publish-script'], undefined, 'no publish-script input: the action only versions');
+  assert.deepEqual(Object.keys(action.with).sort(), ['commit-message', 'create-github-releases', 'github-token', 'pr-title', 'push-git-tags', 'version-script'], 'only v2 input names');
+  assert.equal(action.with['version-script'], 'pnpm release:version');
+  assert.equal(action.with['push-with-git-cli'], undefined, 'commits go through the GitHub API');
+  assert.equal(String(action.with['create-github-releases']), 'false');
+  assert.equal(String(action.with['push-git-tags']), 'false');
   assert.equal(action.with['github-token'], '${{ steps.app-token.outputs.token }}');
   assert.doesNotMatch(versionPr.steps.map(runOf).join('\n'), /git push|changeset publish|npm publish|gh workflow run/);
   const script = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts['release:version'];
@@ -174,8 +176,8 @@ test('tag marks each published package on the released commit with the App token
 test('no skip-ci marker can reach the Version packages commit, title or merge commit', () => {
   const action = versionPr.steps.find((s) => String(s.uses).startsWith('changesets/action@'));
   const marker = /\[(skip ci|ci skip|no ci|skip actions|actions skip)\]/i;
-  assert.doesNotMatch(action.with.commit, marker);
-  assert.doesNotMatch(action.with.title, marker);
+  assert.doesNotMatch(action.with['commit-message'], marker);
+  assert.doesNotMatch(action.with['pr-title'], marker);
   assert.doesNotMatch(text.replace(/^\s*#.*$/gm, ''), marker, 'no marker anywhere outside comments');
 });
 
