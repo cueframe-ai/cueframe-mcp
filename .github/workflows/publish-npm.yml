@@ -90,7 +90,7 @@ jobs:
         with:
           ref: ${{ env.RELEASE_SHA }}
           fetch-depth: 0 # changesets/action switches to changeset-release/main when it exists
-          persist-credentials: false # with commitMode github-api the action commits through the API
+          persist-credentials: false # the action commits through the GitHub API (v2 default)
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         timeout-minutes: 3
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -105,18 +105,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/check-release-head.mjs
       - name: open or update the Version packages pull request
-        # v1.9.0: v2 of the action refuses @changesets/cli 2.x, which this repository uses. With no `publish`
-        # input the action never publishes: with pending changesets it resets changeset-release/main to this
-        # commit, runs the version script, commits the result through the API as the App and opens or
-        # updates the pull request; with none it does nothing.
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        # v2 requires @changesets/cli 3. With no `publish-script` input the action never publishes: with
+        # pending changesets it resets changeset-release/main to this commit, runs the version script, commits
+        # the result through the API as the App (v2's default push mode) and opens or updates the pull
+        # request; with none it does nothing. Releases and tags stay off; the tag job owns tags.
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           github-token: ${{ steps.app-token.outputs.token }}
-          version: pnpm release:version
-          commit: Version packages
-          title: Version packages
-          commitMode: github-api
-          createGithubReleases: false
+          version-script: pnpm release:version
+          commit-message: Version packages
+          pr-title: Version packages
+          create-github-releases: false
+          push-git-tags: false
 
   release-plan:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha
@@ -419,10 +419,16 @@ jobs:
         run: node scripts/check-release-head.mjs
       - name: snapshot versions on this checkout only
         # `changeset version --snapshot staging`, then the contract stamp and the plugin manifests, as release:version.
+        # Changesets 3 exits 1 when no changeset is pending; then there is nothing to snapshot and nothing publishes.
         timeout-minutes: 10
         run: |
           set -euo pipefail
-          pnpm release:version:staging
+          pending="$(node scripts/release-plan.mjs --pending)"
+          if [ "${pending}" -gt 0 ]; then
+            pnpm release:version:staging
+          else
+            echo "No pending changesets; nothing to snapshot."
+          fi
           git status --short
       # As publish does. The loop below skips a package with no snapshot, so its prepublishOnly never builds it, and the
       # CLI's build copies the built @cueframe/skills tree.
