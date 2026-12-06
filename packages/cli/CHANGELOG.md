@@ -1,5 +1,11 @@
 # cueframe
 
+## 0.12.14
+
+### Patch Changes
+
+- 363375c: Update the CLI's Better Auth dependency to 1.7.23.
+
 ## 0.12.13
 
 ### Patch Changes
