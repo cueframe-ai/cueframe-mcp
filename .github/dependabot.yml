@@ -7,11 +7,6 @@ updates:
     groups:
       actions:
         patterns: ['*']
-    ignore:
-      # changesets/action v2 refuses @changesets/cli 2.x, which this repository uses (see publish-npm.yml).
-      # Moving to v2 goes with the move to Changesets 3, as its own change.
-      - dependency-name: changesets/action
-        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /
     schedule:
