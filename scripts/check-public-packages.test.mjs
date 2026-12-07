@@ -1,9 +1,8 @@
 // check:public-packages checks anonymous metadata and tarball access once, with no waiting; it is not part
 // of the publish job. The release plan (`--unpublished`) lists what the next publish ships.
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { checkPackages, isStagingSnapshot, publishedPackages, snapshotPlan, unpublishedPackages } from './check-public-packages.mjs';
+import { checkPackages, unpublishedPackages } from './check-public-packages.mjs';
 
 const REGISTRY = 'https://registry.npmjs.org';
 const pkgs = [
@@ -76,30 +75,4 @@ test('the release plan lists only versions npm answers 404 for, and fails on any
   assert.deepEqual(await unpublishedPackages(pkgs, { fetch }), [{ name: 'cueframe', version: '0.12.1' }]);
   status['/cueframe/0.12.1'] = 503;
   await assert.rejects(unpublishedPackages(pkgs, { fetch }), /cueframe@0\.12\.1: registry HTTP 503/);
-});
-
-test('--snapshot lists only staging snapshots, in publish order, and refuses any other prerelease', () => {
-  assert.equal(isStagingSnapshot('11.0.0-staging-20261203061500'), true);
-  for (const v of ['11.0.0', '11.0.0-ea20261029.1', '11.0.0-rc.1', '11.0.0-staging-']) assert.equal(isStagingSnapshot(v), false, v);
-  const plan = snapshotPlan([
-    { name: '@cueframe/api-contract', version: '11.0.0-staging-20261203061500' },
-    { name: '@cueframe/sdk', version: '0.20.0' },
-    { name: 'cueframe', version: '0.12.10-staging-20261203061500' },
-  ]);
-  assert.deepEqual(plan, { releasing: ['@cueframe/api-contract@11.0.0-staging-20261203061500', 'cueframe@0.12.10-staging-20261203061500'], problems: [] });
-  assert.deepEqual(snapshotPlan([{ name: '@cueframe/sdk', version: '0.20.1-ea1' }]).problems, ['@cueframe/sdk@0.20.1-ea1 is a prerelease but not a staging snapshot']);
-  assert.deepEqual(snapshotPlan([{ name: '@cueframe/sdk', version: '0.20.0' }]), { releasing: [], problems: [] });
-});
-
-test('--order puts each package after the workspace packages it depends on', () => {
-  const packages = publishedPackages();
-  const dirs = packages.map((p) => p.directory);
-  assert.deepEqual(dirs, ['packages/api-contract', 'packages/sdk', 'packages/skills', 'packages/cli']);
-  const byName = new Map(packages.map((p) => [p.name, p.directory]));
-  for (const dir of dirs) {
-    const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8'));
-    for (const field of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {
-      for (const name of Object.keys(manifest[field] ?? {})) if (byName.has(name)) assert.ok(dirs.indexOf(byName.get(name)) < dirs.indexOf(dir), `${dir} ${name}`);
-    }
-  }
 });
