@@ -609,7 +609,7 @@ export const CompositionOp = zod.union([zod.strictObject({
   "keyframes": zod.union([zod.array(zod.strictObject({
   "time": zod.number().min(compositionOpThreeKeyframesOneItemTimeMin),
   "value": zod.number(),
-  "ease": zod.union([zod.enum(['none', 'power1.in', 'power1.out', 'power1.inOut', 'power2.in', 'power2.out', 'power2.inOut', 'power3.in', 'power3.out', 'power3.inOut', 'power4.in', 'power4.out', 'power4.inOut', 'back.in', 'back.out', 'back.inOut', 'elastic.in', 'elastic.out', 'elastic.inOut', 'bounce.in', 'bounce.out', 'bounce.inOut', 'circ.inOut', 'expo.in', 'expo.out', 'expo.inOut', 'elastic.out(1,0.3)', 'elastic.inOut(1,0.3)', 'spring-gentle', 'spring-bouncy', 'spring-stiff', 'spring-wobbly', 'spring-heavy', 'hold', 'steps(1)']),zod.unknown().describe('custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.')]).optional().describe('Easing for the segment arriving at this keyframe. Omitted or "none" is linear.')
+  "ease": zod.string().optional()
 })).min(compositionOpThreeKeyframesOneMin),zod.null()])
 }).describe('Set (or CLEAR, with `keyframes: null`) ONE keyframed channel of a clip: `opacity`, `scale`, `rotation`, `position.x`, `position.y` or `volume`, with at least two keyframes `{time, value, ease?}` in any order. `time` is seconds from the clip\'s own start (0 to its duration); `value` uses the property\'s own unit, as its scalar: opacity 0-1, scale a multiplier, rotation degrees, position.x/position.y a FRACTION of the frame (0.5 = centre, never px), volume 0-4. Each keyframe\'s optional `ease` shapes the segment ARRIVING at it, in HyperFrames\' vocabulary: `none` (linear, the default), named eases such as `power2.out`, `back.out`, `expo.inOut`, `spring-gentle`, `hold`, or `custom(M0,0 Cx1,y1 x2,y2 1,1)` (a cubic, x in [0,1]). Before its first keyframe a channel holds its first value, after its last it holds the last; a channel OVERRIDES the clip\'s scalar (`opacity`, `scale`, `rotation`, `position`). The op REPLACES that property\'s keyframes; other channels are untouched. Volume keyframes are linear and only for a video or audio media clip. Trims and splits keep every keyframe on its content. Keyframes are stored as HyperFrames tweens (`tweens`) and automation (`automation`) on the clip; author them with this op, not `clip.update`.'),zod.strictObject({
   "type": zod.literal("clip.update"),
@@ -780,7 +780,7 @@ export const CompositionOp = zod.union([zod.strictObject({
   "keyframes": zod.array(zod.strictObject({
   "percentage": zod.number(),
   "properties": zod.record(zod.string(), zod.number()),
-  "ease": zod.union([zod.enum(['none', 'power1.in', 'power1.out', 'power1.inOut', 'power2.in', 'power2.out', 'power2.inOut', 'power3.in', 'power3.out', 'power3.inOut', 'power4.in', 'power4.out', 'power4.inOut', 'back.in', 'back.out', 'back.inOut', 'elastic.in', 'elastic.out', 'elastic.inOut', 'bounce.in', 'bounce.out', 'bounce.inOut', 'circ.inOut', 'expo.in', 'expo.out', 'expo.inOut', 'elastic.out(1,0.3)', 'elastic.inOut(1,0.3)', 'spring-gentle', 'spring-bouncy', 'spring-stiff', 'spring-wobbly', 'spring-heavy', 'hold', 'steps(1)']),zod.unknown().describe('custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.')]).optional().describe('Easing for the segment arriving at this keyframe. Omitted or "none" is linear.')
+  "ease": zod.string().optional()
 })).min(compositionOpFourPatchTweensItemKeyframesKeyframesMin)
 })
 })).optional(),

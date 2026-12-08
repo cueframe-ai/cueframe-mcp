@@ -32,7 +32,6 @@ export type CompositionOp = {
   /** @minimum 0 */
   time: number;
   value: number;
-  /** Easing for the segment arriving at this keyframe. Omitted or "none" is linear. */
   ease?: string;
 }[] | null;
 } | {
@@ -352,7 +351,6 @@ export type CompositionOp = {
   keyframes: {
   percentage: number;
   properties: {[key: string]: number};
-  /** Easing for the segment arriving at this keyframe. Omitted or "none" is linear. */
   ease?: string;
 }[];
 };
