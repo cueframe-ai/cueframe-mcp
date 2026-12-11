@@ -384,7 +384,7 @@ export const TimelineClip = zod.strictObject({
   "keyframes": zod.array(zod.strictObject({
   "percentage": zod.number(),
   "properties": zod.record(zod.string(), zod.number()),
-  "ease": zod.union([zod.enum(['none', 'power1.in', 'power1.out', 'power1.inOut', 'power2.in', 'power2.out', 'power2.inOut', 'power3.in', 'power3.out', 'power3.inOut', 'power4.in', 'power4.out', 'power4.inOut', 'back.in', 'back.out', 'back.inOut', 'elastic.in', 'elastic.out', 'elastic.inOut', 'bounce.in', 'bounce.out', 'bounce.inOut', 'circ.inOut', 'expo.in', 'expo.out', 'expo.inOut', 'elastic.out(1,0.3)', 'elastic.inOut(1,0.3)', 'spring-gentle', 'spring-bouncy', 'spring-stiff', 'spring-wobbly', 'spring-heavy', 'hold', 'steps(1)']),zod.unknown().describe('custom(M0,0 Cx1,y1 x2,y2 1,1). All four controls must be finite, x1 and x2 in [0,1]. The y controls may overshoot.')]).optional().describe('Easing for the segment arriving at this keyframe. Omitted or "none" is linear.')
+  "ease": zod.string().optional()
 })).min(timelineClipTweensItemKeyframesKeyframesMin)
 })
 })).optional(),

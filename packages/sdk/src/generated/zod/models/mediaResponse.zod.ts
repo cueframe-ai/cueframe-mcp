@@ -31,11 +31,10 @@ export const MediaResponse = zod.strictObject({
   "kind": zod.string().nullable(),
   "tags": zod.union([zod.array(zod.string()),zod.null()]),
   "attribution": zod.union([zod.strictObject({
-  "provider": zod.enum(['pexels', 'pixabay', 'freesound', 'klipy', 'cueframe-pack']),
+  "provider": zod.enum(['pexels', 'pixabay', 'freesound', 'klipy']),
   "externalId": zod.string().nullable(),
   "assetUrl": zod.string().nullable(),
-  "license": zod.string().nullable(),
-  "author": zod.string().nullable().describe('Creator credit, recorded for built-in catalog sounds and music.')
+  "license": zod.string().nullable()
 }),zod.null()]),
   "processingStatus": zod.union([MediaProcessingStatus,zod.null()]),
   "createdAt": zod.string(),
