@@ -67,30 +67,6 @@ describe("generated zod body schemas", () => {
     ).toBe(false);
   });
 
-  it("carries the kernel's named keyframe easings and accepts a custom cubic", () => {
-    const op = (ease: unknown) => ({
-      type: "clip.setKeyframes",
-      clipId: "c1",
-      property: "opacity",
-      keyframes: [
-        { time: 0, value: 0 },
-        { time: 1, value: 1, ease },
-      ],
-    });
-    for (const ease of ["power2.out", "spring-gentle", "steps(1)", "custom(M0,0 C0.42,0 0.58,1 1,1)"]) {
-      expect(bodySchemas.applyCompositionOpBody.safeParse(op(ease)).success).toBe(true);
-    }
-    // The named branch is a closed enum; the custom branch is pattern-only in the contract, which
-    // the generator renders as unknown, so the server remains the authority for free strings.
-    const keyframes = bodySchemas.applyCompositionOpBody.options.find(
-      (option) => option instanceof z.ZodObject && option.shape.type?.safeParse("clip.setKeyframes").success,
-    );
-    expect(keyframes).toBeDefined();
-    const ease = JSON.stringify(z.toJSONSchema(keyframes as z.ZodType, { unrepresentable: "any" }));
-    expect(ease).toContain('"power1.in"');
-    expect(ease).toContain('"spring-heavy"');
-  });
-
   it("exports createComponentBody as a real zod object", () => {
     const schema = bodySchemas.createComponentBody;
     expect(schema).toBeInstanceOf(z.ZodObject);

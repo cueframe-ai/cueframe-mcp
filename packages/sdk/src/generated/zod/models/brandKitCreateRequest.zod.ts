@@ -36,16 +36,8 @@ export const brandKitCreateRequestExtraColorsItemHexMin = 1;
 export const brandKitCreateRequestExtraColorsItemLabelMin = 1;
 
 export const brandKitCreateRequestHeadingFontFontFamilyMin = 1;
-export const brandKitCreateRequestHeadingFontFontFamilyMax = 255;
-
-export const brandKitCreateRequestHeadingFontFontWeightMin = 1;
-export const brandKitCreateRequestHeadingFontFontWeightMax = 1000;
 
 export const brandKitCreateRequestBodyFontFontFamilyMin = 1;
-export const brandKitCreateRequestBodyFontFontFamilyMax = 255;
-
-export const brandKitCreateRequestBodyFontFontWeightMin = 1;
-export const brandKitCreateRequestBodyFontFontWeightMax = 1000;
 
 export const brandKitCreateRequestVoiceGuidelinesMax = 5000;
 
@@ -161,12 +153,12 @@ export const BrandKitCreateRequest = zod.strictObject({
   "usage": zod.string().optional()
 })).optional(),
   "headingFont": zod.strictObject({
-  "fontFamily": zod.string().min(brandKitCreateRequestHeadingFontFontFamilyMin).max(brandKitCreateRequestHeadingFontFontFamilyMax),
-  "fontWeight": zod.int().min(brandKitCreateRequestHeadingFontFontWeightMin).max(brandKitCreateRequestHeadingFontFontWeightMax)
+  "fontFamily": zod.string().min(brandKitCreateRequestHeadingFontFontFamilyMin),
+  "fontWeight": zod.number()
 }),
   "bodyFont": zod.strictObject({
-  "fontFamily": zod.string().min(brandKitCreateRequestBodyFontFontFamilyMin).max(brandKitCreateRequestBodyFontFontFamilyMax),
-  "fontWeight": zod.int().min(brandKitCreateRequestBodyFontFontWeightMin).max(brandKitCreateRequestBodyFontFontWeightMax)
+  "fontFamily": zod.string().min(brandKitCreateRequestBodyFontFontFamilyMin),
+  "fontWeight": zod.number()
 }),
   "voiceGuidelines": zod.string().max(brandKitCreateRequestVoiceGuidelinesMax).optional(),
   "syncCaptions": zod.boolean().optional(),
