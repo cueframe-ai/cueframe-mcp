@@ -36,7 +36,7 @@ jobs:
       - name: fetch the spec production serves
         run: node tools/spec-drift.mjs --emit-base prod-openapi.json
       - name: full drift report
-        uses: oasdiff/oasdiff-action/diff@533dbf3adf9462a3f4fe58bd61231c977d837342 # v0.2.3
+        uses: oasdiff/oasdiff-action/diff@4f50425ca28af94d3ece0bd23d5a59bc321eacd8 # v0.2.4
         with:
           base: prod-openapi.json
           revision: api/openapi.json
@@ -49,7 +49,7 @@ jobs:
       # Base is the live spec because that is the contract clients already hold,
       # so a breaking result means the repo copy promises something prod does not serve.
       - name: repo copy does not break the live contract
-        uses: oasdiff/oasdiff-action/breaking@533dbf3adf9462a3f4fe58bd61231c977d837342 # v0.2.3
+        uses: oasdiff/oasdiff-action/breaking@4f50425ca28af94d3ece0bd23d5a59bc321eacd8 # v0.2.4
         with:
           base: prod-openapi.json
           revision: api/openapi.json
