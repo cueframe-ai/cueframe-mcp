@@ -32,7 +32,7 @@
     "access": "public"
   },
   "dependencies": {
-    "add-mcp": "^2.6.0",
+    "add-mcp": "^2.8.0",
     "better-auth": "1.7.30",
     "commander": "^15.1.0",
     "open": "^11.0.4",
