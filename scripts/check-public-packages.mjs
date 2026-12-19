@@ -8,8 +8,6 @@
 // before a consumer installs a new version from the registry.
 //
 // `--unpublished` instead prints the versions npm does not have yet (the release plan of publish-npm.yml).
-// `--snapshot` prints the staging snapshot versions `pnpm release:version:staging` wrote and fails on any other
-// prerelease; `--order` prints the package directories in publish order (each after the packages it depends on).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -81,35 +79,13 @@ export function publishedPackages() {
   });
 }
 
-/** Whether `version` is a staging snapshot (`<next>-staging-<datetime>`, `.changeset/config.json` `snapshot`). */
-export const isStagingSnapshot = (version) => /^\d+\.\d+\.\d+-staging-\d+$/.test(version);
-
-/**
- * `{releasing, problems}`: `name@version` of each package at a staging snapshot, in publish order, and every
- * package at any other prerelease, which the staging publish never ships.
- */
-export function snapshotPlan(packages) {
-  const releasing = packages.filter((p) => isStagingSnapshot(p.version)).map((p) => `${p.name}@${p.version}`);
-  const problems = packages.filter((p) => !isStagingSnapshot(p.version) && p.version.includes('-'))
-    .map((p) => `${p.name}@${p.version} is a prerelease but not a staging snapshot`);
-  return { releasing, problems };
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--order') {
-  console.log(publishedPackages().map((p) => p.directory).join('\n'));
-} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--snapshot') {
-  // Prints `name@version` for each staging snapshot, space-separated (empty when none).
-  const { releasing, problems } = snapshotPlan(publishedPackages());
-  if (problems.length) {
-    console.error(problems.map((p) => `::error::${p}`).join('\n'));
-    process.exitCode = 1;
-  } else {
-    console.log(releasing.join(' '));
-  }
-} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--unpublished') {
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--unpublished') {
   // Prints `name@version` for each package npm does not have yet, space-separated (empty when none).
   const list = await unpublishedPackages(publishedPackages());
   console.log(list.map((p) => `${p.name}@${p.version}`).join(' '));
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2]) {
+  console.error(`Unknown option: ${process.argv[2]}`);
+  process.exitCode = 1;
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { missing } = await checkPackages(publishedPackages());
   process.exitCode = missing.length ? 1 : 0;

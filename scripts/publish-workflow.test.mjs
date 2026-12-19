@@ -184,9 +184,8 @@ test('no skip-ci marker can reach the Version packages commit, title or merge co
 test('write access and the OIDC token never share a job', () => {
   assert.deepEqual(publish.permissions, { contents: 'read', 'id-token': 'write' });
   assert.equal(appToken(publish), undefined, 'publish mints no App token');
-  assert.equal(appToken(workflow.jobs['staging-snapshot']), undefined, 'staging-snapshot mints no App token');
   for (const [name, job] of Object.entries(workflow.jobs)) {
-    if (name === 'publish' || name === 'staging-snapshot' || !job.permissions) continue;
+    if (name === 'publish' || !job.permissions) continue;
     assert.equal(job.permissions['id-token'], undefined, `${name} cannot mint an OIDC token`);
   }
 });
@@ -212,93 +211,9 @@ test('every workflow bounds Node and pnpm bootstrap', () => {
   }
 });
 
-// Staging snapshots: every push to staging publishes `<next>-staging-<datetime>` under the `staging` dist-tag only.
-const staging = workflow.jobs['staging-snapshot'];
-const rootPackage = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const changesetConfig = JSON.parse(readFileSync(new URL('../.changeset/config.json', import.meta.url), 'utf8'));
-const stepIndex = (job, needle) => job.steps.findIndex((s) => runOf(s).includes(needle));
-// Evaluates a workflow `if` or expression for a given event; an absent workflow_run payload reads as undefined.
-const evaluate = (expression, context) => {
-  let js = expression.replace(/^\$\{\{\s*|\s*\}\}$/g, '');
-  for (const [key, value] of Object.entries(context)) js = js.replaceAll(key, value === undefined ? 'undefined' : JSON.stringify(value));
-  js = js.replace(/github\.event\.workflow_run\.\w+/g, 'undefined');
-  js = js.replace(/format\('release-\{0\}', ([^)]+)\)/g, '("release-" + $1)').replaceAll("'", '"');
-  assert.match(js, /^[\w"' =!&|()./+-]+$/, js);
-  return Function(`"use strict"; return (${js})`)();
-};
-const EVENTS = {
-  stagingPush: { 'github.event_name': 'push', 'github.ref': 'refs/heads/staging' },
-  otherPush: { 'github.event_name': 'push', 'github.ref': 'refs/heads/feature' },
-  pullRequest: { 'github.event_name': 'pull_request', 'github.ref': 'refs/pull/1/merge' },
-};
-
-test('a staging push snapshots, a snapshot-path pull request rehearses, and main release jobs skip both', () => {
-  assert.deepEqual(workflow.on.push, { branches: ['staging'] }, 'every push to staging, and no push to main, starts a run');
-  assert.ok(workflow.on.pull_request.paths.includes('.github/workflows/publish-npm.yml'));
-  assert.equal(staging.if, "github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/staging')");
-  assert.equal(evaluate(staging.if, EVENTS.stagingPush), true);
-  assert.equal(evaluate(staging.if, EVENTS.pullRequest), true);
-  assert.equal(evaluate(staging.if, EVENTS.otherPush), false);
-  assert.equal(evaluate(staging.if, { 'github.event_name': 'workflow_run', 'github.ref': 'refs/heads/main' }), false);
-  // main's jobs gate on a green workflow_run; a push or pull_request carries none, so they skip.
-  for (const job of [versionPr, plan]) for (const event of ['stagingPush', 'pullRequest']) assert.equal(evaluate(job.if, EVENTS[event]), false);
-  assert.match(workflow.jobs['release-evidence'].if, /^always\(\) && github\.event\.workflow_run\.conclusion == 'success'/);
-  assert.equal(staging.needs, undefined, 'the snapshot depends on no main release job');
-  assert.equal(staging.environment, undefined, 'the npm trusted publisher names no environment');
-  assert.deepEqual(staging.permissions, { contents: 'read', 'id-token': 'write' });
-  assert.match(staging['runs-on'], /'ubuntu-latest' }}$/, 'trusted publishing needs a GitHub-hosted runner');
-});
-
-test('one release queue per branch: a staging run never replaces a pending main release', () => {
-  const group = (event, headBranch, ref) => evaluate(workflow.concurrency.group.replace(/^publish-npm-/, ''), {
-    'github.event.workflow_run.head_branch': headBranch, 'github.event_name': event, 'github.ref': ref,
-  });
-  assert.equal(group('workflow_run', 'main', 'refs/heads/main'), 'release-main');
-  assert.equal(group('push', undefined, 'refs/heads/staging'), 'refs/heads/staging');
-  assert.equal(workflow.concurrency['cancel-in-progress'], "${{ github.event_name == 'pull_request' }}");
-});
-
-test('the snapshot versions only this checkout, under the staging tag, and writes no commit, tag or latest dist-tag', () => {
-  assert.equal(rootPackage.scripts['release:version:staging'], rootPackage.scripts['release:version'].replace('changeset version', 'changeset version --snapshot staging'));
-  assert.deepEqual(changesetConfig.snapshot, { useCalculatedVersion: true, prereleaseTemplate: '{tag}-{datetime}' });
-  assert.doesNotMatch(JSON.stringify(staging), /secrets\.|changesets\/action|create-github-app-token|tag-release|git push|git commit|git tag|npm dist-tag|--tag latest|changeset publish|NPM_TOKEN|NODE_AUTH_TOKEN/);
-  const checkout = staging.steps.find((s) => String(s.uses).startsWith('actions/checkout@'));
-  assert.equal(checkout.with.ref, '${{ env.RELEASE_SHA }}');
-  assert.equal(checkout.with['fetch-depth'], 0, 'a shallow clone hangs changeset version in a credential-free deepen loop');
-  assert.equal(checkout.with['persist-credentials'], false);
-  const version = staging.steps[stepIndex(staging, 'pnpm release:version:staging')];
-  assert.equal(version.if, undefined, 'a pull request rehearses the versioning too');
-  assert.equal(version['timeout-minutes'], 10, 'a hung versioning step fails fast');
-  // Changesets 3 `changeset version` exits 1 with no pending changeset; a failed count still fails the step.
-  assert.match(runOf(version), /pending="\$\(node scripts\/release-plan\.mjs --pending\)"\n\s*if \[ "\$\{pending\}" -gt 0 \]; then\n\s*pnpm release:version:staging\n/);
-  const guard = staging.steps.find((s) => s.id === 'plan');
-  assert.match(runOf(guard), /releasing="\$\(node scripts\/check-public-packages\.mjs --snapshot\)"/);
-  const step = staging.steps.find((s) => s.id === 'publish');
-  assert.equal(step.if, "github.event_name == 'push' && steps.plan.outputs.releasing != ''");
-  for (const s of staging.steps) if (s.if?.includes('github.event_name')) assert.match(s.if, /^github\.event_name == 'push'( |$)/, `${s.name ?? s.id}: guarded by the staging push`);
-  assert.equal(staging.steps.at(-1), step);
-  assert.ok(staging.steps.indexOf(version) < staging.steps.indexOf(guard));
-  // The loop skips a package with no snapshot, so its prepublishOnly never builds it; the CLI copies the built skills.
-  const build = staging.steps.find((s) => runOf(s).trim() === 'pnpm build');
-  assert.ok(build, 'the workspace builds before the publish loop, as publish does');
-  assert.equal(build.if, undefined, 'a pull request rehearses the build too');
-  assert.ok(staging.steps.indexOf(version) < staging.steps.indexOf(build), 'build the snapshot versions');
-  assert.ok(staging.steps.indexOf(build) < staging.steps.indexOf(step));
-  assert.match(runOf(step), /for package_dir in \$\(node scripts\/check-public-packages\.mjs --order\)/);
-  assert.match(runOf(step), /\*-staging-\*\) ;; \*\) echo "::error::\$\{spec\} is not a staging snapshot"; exit 1/);
-  assert.match(runOf(step), /node scripts\/check-release-head\.mjs\n\s+\(cd "\$\{package_dir\}" && pnpm publish --no-git-checks --tag staging\)/);
-  assert.equal(step.env.RELEASE_BRANCH, 'staging');
-  assert.equal(step.env.NPM_CONFIG_PROVENANCE, '${{ github.event.repository.private == false }}');
-  const head = staging.steps[stepIndex(staging, 'node scripts/check-release-head.mjs')];
-  assert.equal(head.if, "github.event_name == 'push'");
-  assert.equal(head.env.RELEASE_BRANCH, 'staging');
-  assert.ok(staging.steps.indexOf(head) < staging.steps.indexOf(version));
-  const npm = stepIndex(staging, 'npm install --global npm@');
-  assert.ok(npm >= 0 && npm < staging.steps.indexOf(step), 'npm >= 11.5.1 before the OIDC publish');
-});
-
-test('CI refuses a staging snapshot version or pin everywhere but staging', () => {
-  const step = ci.jobs.node.steps.find((s) => runOf(s) === 'node scripts/check-cueframe-pins.mjs --no-snapshot');
-  assert.ok(step, 'the node job runs the no-snapshot check');
-  assert.equal(step.if, "github.base_ref != 'staging' && github.ref != 'refs/heads/staging'");
+test('only main CI can trigger publishing; staging has no snapshot path', () => {
+  assert.deepEqual(Object.keys(workflow.on), ['workflow_run']);
+  assert.equal(workflow.jobs['staging-snapshot'], undefined);
+  assert.doesNotMatch(text, /--snapshot|--tag staging|release:version:staging/);
+  assert.equal(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts['release:version:staging'], undefined);
 });
