@@ -119,7 +119,7 @@ test('version-pr opens the Version packages PR with pinned changesets/action v2 
   assert.deepEqual(versionPr.permissions, { contents: 'read' }, 'the write access is the App token, not GITHUB_TOKEN');
   const action = versionPr.steps.find((s) => String(s.uses).startsWith('changesets/action@'));
   // v2 of the action requires @changesets/cli 3; they move together.
-  assert.equal(action.uses, 'changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51');
+  assert.equal(action.uses, 'changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a');
   assert.match(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).devDependencies['@changesets/cli'], /^\^3\./);
   assert.equal(action.with['publish-script'], undefined, 'no publish-script input: the action only versions');
   assert.deepEqual(Object.keys(action.with).sort(), ['commit-message', 'create-github-releases', 'github-token', 'pr-title', 'push-git-tags', 'version-script'], 'only v2 input names');
