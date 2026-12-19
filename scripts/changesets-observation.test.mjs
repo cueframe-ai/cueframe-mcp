@@ -7,9 +7,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { publishedFromSummary } from './observe-changesets.mjs';
 
-// stdout of `changeset publish --no-git-tag` from @changesets/cli 3.1.0 under CI=true with NO_COLOR=1, for two
+// stdout of `changeset publish --no-git-tag` from @changesets/cli 3.2.0 under CI=true with NO_COLOR=1, for two
 // packages that were both published (captured with the mock registry and publisher below).
-const CLI3_TRANSCRIPT = '🦋 changeset v3.1.0\n\nPackage fixture-alpha was not found in the registry.\n\nPackage fixture-beta was not found in the registry.\n\nThese packages will be published as they were not found in the registry:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\n0 packages are already published.\n\x1b[?25l◇  Successfully published:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\n\x1b[?25h';
+const CLI3_TRANSCRIPT = '🦋 changeset v3.2.0\n\nPackage fixture-alpha was not found in the registry.\n\nPackage fixture-beta was not found in the registry.\n\nThese packages will be published as they were not found in the registry:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\n0 packages are already published.\n\x1b[?25l◇  Successfully published:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\n\x1b[?25h';
 
 test('a captured Changesets 3 publish transcript confirms every published package', () => {
   const published = ['fixture-alpha@1.0.0', 'fixture-beta@1.0.0'];
@@ -27,7 +27,7 @@ test('a captured Changesets 3 publish transcript confirms every published packag
 
 // The same, for three packages whose publish took 1 s each (longer than the spinner's 80 ms tick, as every real
 // npm publish does): the spinner draws a progress frame, and the summary line starts with its redraw.
-const CLI3_SLOW_TRANSCRIPT = '🦋 changeset v3.1.0\n\nPackage fixture-beta was not found in the registry.\n\nPackage fixture-alpha was not found in the registry.\n\nPackage fixture-gamma was not found in the registry.\n\nThese packages will be published as they were not found in the registry:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\nfixture-gamma@1.0.0\n0 packages are already published.\n\x1b[?25l◒  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Publishing packages...\n\x1b[1G\x1b[J◇  Successfully published:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\nfixture-gamma@1.0.0\n\x1b[?25h';
+const CLI3_SLOW_TRANSCRIPT = '🦋 changeset v3.2.0\n\nPackage fixture-beta was not found in the registry.\n\nPackage fixture-alpha was not found in the registry.\n\nPackage fixture-gamma was not found in the registry.\n\nThese packages will be published as they were not found in the registry:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\nfixture-gamma@1.0.0\n0 packages are already published.\n\x1b[?25l◒  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Publishing packages...\n\x1b[1G\x1b[J◇  Successfully published:\nfixture-alpha@1.0.0\nfixture-beta@1.0.0\nfixture-gamma@1.0.0\n\x1b[?25h';
 
 test('a captured slow Changesets 3 publish transcript, with spinner redraws, confirms every published package', () => {
   const published = ['fixture-alpha@1.0.0', 'fixture-beta@1.0.0', 'fixture-gamma@1.0.0'];
