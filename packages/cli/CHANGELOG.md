@@ -1,5 +1,11 @@
 # cueframe
 
+## 0.12.16
+
+### Patch Changes
+
+- b76cf26: Update the CLI's development type definitions for Node.js. Nothing changes at run time.
+
 ## 0.12.15
 
 ### Patch Changes
