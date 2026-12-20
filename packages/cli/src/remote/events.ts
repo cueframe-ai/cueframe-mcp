@@ -67,10 +67,13 @@ export const CLI_EVENTS = [
   'template_published',
   'template_run_complete',
   'template_run_prepare',
+  'upload_batch_complete',
   'upload_complete',
   'upload_dry_run',
+  'upload_failed',
   'upload_prepare',
   'upload_ready',
+  'upload_skipped',
 ] as const;
 
 export type CliEvent = (typeof CLI_EVENTS)[number];
