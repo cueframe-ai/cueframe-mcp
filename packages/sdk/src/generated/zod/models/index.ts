@@ -280,6 +280,7 @@ export * from './usageEventResponse.zod';
 export * from './usageListResponse.zod';
 export * from './validateCompositionBody.zod';
 export * from './verifyJobResult.zod';
+export * from './videoClipExportCreateRequest.zod';
 export * from './webhookCreateRequest.zod';
 export * from './webhookCreateResponse.zod';
 export * from './webhookEvent.zod';

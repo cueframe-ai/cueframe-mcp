@@ -10,7 +10,8 @@
 import * as zod from 'zod';
 
 import {
-  ExportCreateRequest
+  ExportCreateRequest,
+  VideoClipExportCreateRequest
 } from '../models';
 
 
@@ -42,7 +43,7 @@ export const CreateVideoClipExportParams = zod.object({
   "id": zod.string()
 })
 
-export const CreateVideoClipExportBody = ExportCreateRequest
+export const CreateVideoClipExportBody = VideoClipExportCreateRequest
 
 /**
  * Create a new keyed export from the original immutable snapshot in its admitted project. Use Idempotency-Key to safely replay the HTTP request. Priced like the export it repeats and charged when the retry completes.
