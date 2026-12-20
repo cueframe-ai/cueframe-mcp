@@ -963,6 +963,7 @@ export * from './validateComposition200ErrorsItem';
 export * from './validateComposition200ErrorsItemFix';
 export * from './validateComposition200Quote';
 export * from './verifyJobResult';
+export * from './videoClipExportCreateRequest';
 export * from './webhookCreateRequest';
 export * from './webhookCreateResponse';
 export * from './webhookCreateResponseStatus';

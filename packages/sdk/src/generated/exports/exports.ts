@@ -9,7 +9,8 @@
  */
 import type {
   ExportCreateRequest,
-  ExportResponse
+  ExportResponse,
+  VideoClipExportCreateRequest
 } from '../models';
 
 import { request } from '../../client';
@@ -97,14 +98,14 @@ export const getCreateVideoClipExportUrl = (id: string,) => {
  * @summary Create a video clip export
  */
 export const createVideoClipExport = async (id: string,
-    exportCreateRequest: ExportCreateRequest, options?: Parameters<typeof request>[1]): Promise<ExportResponse> => {
+    videoClipExportCreateRequest: VideoClipExportCreateRequest, options?: Parameters<typeof request>[1]): Promise<ExportResponse> => {
 
   return request<ExportResponse>(getCreateVideoClipExportUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(exportCreateRequest)
+    body: JSON.stringify(videoClipExportCreateRequest)
   }
 );}
 

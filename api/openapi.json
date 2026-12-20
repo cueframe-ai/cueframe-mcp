@@ -218497,6 +218497,21 @@
         "additionalProperties": false,
         "description": "POST /projects/:id/exports/{fcpxml,premiere} body."
       },
+      "VideoClipExportCreateRequest": {
+        "type": "object",
+        "properties": {
+          "clipSuggestionId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The clip suggestion to export."
+          }
+        },
+        "required": [
+          "clipSuggestionId"
+        ],
+        "additionalProperties": false,
+        "description": "POST /projects/:id/exports/videoClip body."
+      },
       "SessionFileEntry": {
         "type": "object",
         "properties": {
@@ -368523,7 +368538,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ExportCreateRequest"
+                "$ref": "#/components/schemas/VideoClipExportCreateRequest"
               }
             }
           }
