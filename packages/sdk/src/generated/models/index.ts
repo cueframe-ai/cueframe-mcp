@@ -618,6 +618,7 @@ export * from './jobResponseStatus';
 export * from './legacyComponentListResponse';
 export * from './librarySearchResponse';
 export * from './librarySearchResponseCoverage';
+export * from './librarySearchResponseCoverageFailedMediaItem';
 export * from './librarySearchResponseCoverageScope';
 export * from './librarySearchResult';
 export * from './listBrandKitsParams';
