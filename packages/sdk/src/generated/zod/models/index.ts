@@ -122,6 +122,7 @@ export * from './exemplarUploadsResponse.zod';
 export * from './exportCreateRequest.zod';
 export * from './exportError.zod';
 export * from './exportFormat.zod';
+export * from './exportOmission.zod';
 export * from './exportResponse.zod';
 export * from './exportStatus.zod';
 export * from './externalRegistryCandidate.zod';

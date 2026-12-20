@@ -10,6 +10,7 @@
 import * as zod from 'zod';
 import { ExportError } from './exportError.zod';
 import { ExportFormat } from './exportFormat.zod';
+import { ExportOmission } from './exportOmission.zod';
 import { ExportStatus } from './exportStatus.zod';
 
 export const exportResponseProgressMin = 0;
@@ -29,6 +30,7 @@ export const ExportResponse = zod.strictObject({
   "error": zod.union([ExportError,zod.null()]).describe('Set when status is `error`; null otherwise. The phase field localizes the failure to trim / build / upload / trigger.'),
   "trimCacheHit": zod.boolean().nullable(),
   "clipSuggestionId": zod.string().nullable(),
+  "omitted": zod.array(ExportOmission).describe('Timeline items the project file cannot carry, such as title cards or layered clips. Empty when nothing was left out.'),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 }).describe('NLE export job response.');

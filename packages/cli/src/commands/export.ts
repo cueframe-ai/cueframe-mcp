@@ -1,6 +1,7 @@
 
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
+import { relinkProjectFile, unzipToDir } from '../remote/nlePackage.js';
 import { exports as exportsSdk } from '@cueframe/sdk';
 import { initSdk, formatError, ApiError } from '../remote/sdkClient.js';
 import { ExitCode, exitCodeForError, exitWith } from '../remote/exitCodes.js';
@@ -12,7 +13,7 @@ type Format = 'fcpxml' | 'premiere';
 interface ExportOpts {
   target: string;
   projectId: string;
-  suggestionId: string;
+  suggestionId?: string;
   out?: string;
   wait?: boolean;
   timeoutMs?: number;
@@ -25,13 +26,13 @@ const DEFAULT_POLL_INTERVAL_MS = 5_000;
 
 export async function exportCommand(format: Format, opts: ExportOpts) {
   assertCleanIdentifier(opts.projectId, 'projectId', opts);
-  assertCleanIdentifier(opts.suggestionId, 'suggestionId', opts);
+  if (opts.suggestionId !== undefined) assertCleanIdentifier(opts.suggestionId, 'suggestionId', opts);
 
   initSdk(opts.target);
 
   emitEvent(opts, 'export_prepare', {
     projectId: opts.projectId,
-    suggestionId: opts.suggestionId,
+    suggestionId: opts.suggestionId ?? null,
     format,
     target: opts.target,
   });
@@ -40,7 +41,7 @@ export async function exportCommand(format: Format, opts: ExportOpts) {
   let exportId: string;
   try {
     const fn = format === 'fcpxml' ? exportsSdk.createFcpxmlExport : exportsSdk.createPremiereExport;
-    const row = await fn(opts.projectId, { clipSuggestionId: opts.suggestionId });
+    const row = await fn(opts.projectId, opts.suggestionId ? { clipSuggestionId: opts.suggestionId } : {});
     exportId = row.id;
     create.succeed(`Export queued: ${exportId}`);
   } catch (err) {
@@ -95,7 +96,19 @@ export async function exportCommand(format: Format, opts: ExportOpts) {
 
   const ext = 'zip';
   const outPath = opts.out ?? `./export-${exportId.slice(0, 8)}.${ext}`;
-  const saved = await downloadArtifact(result.outputUrl, outPath, opts.json);
+  const { path: saved, bytes } = await downloadArtifact(result.outputUrl, outPath, opts.json);
+  const folder = saved.replace(/\.zip$/i, '') + (saved.toLowerCase().endsWith('.zip') ? '' : '-unpacked');
+  let projectFile: string | null = null;
+  try {
+    unzipToDir(bytes, folder);
+    projectFile = relinkProjectFile(folder);
+    info(`Unpacked: ${folder}${projectFile ? `\n  Open ${projectFile}; its media links point at ${folder}/media.` : ''}`, opts);
+  } catch (err) {
+    info(`Could not unpack the zip (${formatError(err)}). Unzip ${saved} yourself and follow README.txt to relink the media.`, opts);
+  }
+  for (const item of result.omitted) {
+    info(`Left out: ${item.reason}`, opts);
+  }
 
   emitEvent(opts, 'export_complete', {
     exportId,
@@ -106,6 +119,9 @@ export async function exportCommand(format: Format, opts: ExportOpts) {
     outputSizeBytes: result.outputSizeBytes,
     trimCacheHit: result.trimCacheHit,
     outputPath: saved,
+    folder: projectFile ? folder : null,
+    projectFile,
+    omitted: result.omitted,
   });
 }
 
@@ -116,6 +132,7 @@ type TerminalResult =
       outputExpiresAt: string | null;
       outputSizeBytes: number | null;
       trimCacheHit: boolean | null;
+      omitted: Array<{ kind: string; reason: string; clipId?: string }>;
     }
   | {
       kind: 'failed';
@@ -166,6 +183,7 @@ async function pollUntilTerminal(
           outputExpiresAt: row.outputExpiresAt ?? null,
           outputSizeBytes: row.outputSizeBytes ?? null,
           trimCacheHit: row.trimCacheHit ?? null,
+          omitted: row.omitted ?? [],
         };
       }
       if (row.status === 'error' || row.status === 'cancelled') {
@@ -194,7 +212,11 @@ async function pollUntilTerminal(
   }
 }
 
-async function downloadArtifact(url: string, outPath: string, json: boolean | undefined): Promise<string> {
+async function downloadArtifact(
+  url: string,
+  outPath: string,
+  json: boolean | undefined,
+): Promise<{ path: string; bytes: Buffer }> {
   const resolved = resolve(outPath);
   const dl = oraSpinner(`Downloading → ${resolved}…`, json);
   try {
@@ -203,7 +225,7 @@ async function downloadArtifact(url: string, outPath: string, json: boolean | un
     const buf = Buffer.from(await res.arrayBuffer());
     writeFileSync(resolved, buf);
     dl.succeed(`Saved: ${resolved} (${(buf.length / 1024 / 1024).toFixed(1)} MB)`);
-    return resolved;
+    return { path: resolved, bytes: buf };
   } catch (err) {
     dl.fail(`Download failed: ${formatError(err)}`);
     if (!json) console.error(`\nExport URL (7-day TTL): ${url}`);

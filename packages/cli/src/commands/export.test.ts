@@ -70,6 +70,19 @@ describe('cueframe export', () => {
     expect(create).toHaveBeenCalledWith('proj_123', { clipSuggestionId: 'sug_xyz' });
   });
 
+  it('exports the saved timeline when no suggestion is given', async () => {
+    const create = vi
+      .spyOn(exportsSdk, 'createPremiereExport')
+      .mockResolvedValue({ id: 'exp_saved', format: 'premiere', status: 'queued', omitted: [] } as any);
+
+    const code = await run(
+      () => exportCommand('premiere', { target: 'prod', projectId: 'proj_123' }),
+      spies.exitSpy,
+    );
+    expect(code).toBe(0);
+    expect(create).toHaveBeenCalledWith('proj_123', {});
+  });
+
   it('rejects identifiers with control chars (exit 2)', async () => {
     const code = await run(
       () =>

@@ -12,6 +12,9 @@
  * POST /projects/:id/exports/{fcpxml,premiere} body.
  */
 export interface ExportCreateRequest {
-  /** @minLength 1 */
-  clipSuggestionId: string;
+  /**
+     * Export this clip suggestion. Omit it to export the project's saved timeline.
+     * @minLength 1
+     */
+  clipSuggestionId?: string;
 }
