@@ -546,6 +546,7 @@ export * from './exportCreateRequest';
 export * from './exportError';
 export * from './exportErrorPhase';
 export * from './exportFormat';
+export * from './exportOmission';
 export * from './exportResponse';
 export * from './exportStatus';
 export * from './externalRegistryCandidate';

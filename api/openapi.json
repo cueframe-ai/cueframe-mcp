@@ -218368,6 +218368,25 @@
         ],
         "additionalProperties": false
       },
+      "ExportOmission": {
+        "type": "object",
+        "properties": {
+          "clipId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
       "ExportResponse": {
         "type": "object",
         "properties": {
@@ -218433,6 +218452,13 @@
               "null"
             ]
           },
+          "omitted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportOmission"
+            },
+            "description": "Timeline items the project file cannot carry, such as title cards or layered clips. Empty when nothing was left out."
+          },
           "createdAt": {
             "type": "string"
           },
@@ -218452,6 +218478,7 @@
           "error",
           "trimCacheHit",
           "clipSuggestionId",
+          "omitted",
           "createdAt",
           "updatedAt"
         ],
@@ -218462,13 +218489,11 @@
         "type": "object",
         "properties": {
           "clipSuggestionId": {
+            "description": "Export this clip suggestion. Omit it to export the project's saved timeline.",
             "type": "string",
             "minLength": 1
           }
         },
-        "required": [
-          "clipSuggestionId"
-        ],
         "additionalProperties": false,
         "description": "POST /projects/:id/exports/{fcpxml,premiere} body."
       },

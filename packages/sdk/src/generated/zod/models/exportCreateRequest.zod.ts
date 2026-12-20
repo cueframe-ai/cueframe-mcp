@@ -14,7 +14,7 @@ export const exportCreateRequestClipSuggestionIdMin = 1;
 
 
 export const ExportCreateRequest = zod.strictObject({
-  "clipSuggestionId": zod.string().min(exportCreateRequestClipSuggestionIdMin)
+  "clipSuggestionId": zod.string().min(exportCreateRequestClipSuggestionIdMin).optional().describe('Export this clip suggestion. Omit it to export the project\'s saved timeline.')
 }).describe('POST /projects/:id/exports/{fcpxml,premiere} body.');
 
 export type ExportCreateRequest = zod.input<typeof ExportCreateRequest>;
