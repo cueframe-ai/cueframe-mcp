@@ -12,7 +12,7 @@ import { newComponentCommand } from './commands/newComponent.js';
 import { pushCommand, syncCommand } from './commands/push.js';
 import { keysCreateCommand, keysListCommand, keysRevokeCommand } from './commands/keys.js';
 import { listCommand } from './commands/list.js';
-import { uploadCommand } from './commands/upload.js';
+import { uploadPathsCommand } from './commands/upload.js';
 import { analyzeCommand } from './commands/analyze.js';
 import { clipsCommand } from './commands/clips.js';
 import { projectCreateCommand } from './commands/project.js';
@@ -279,22 +279,25 @@ export async function main() {
 
   program
     .command('upload')
-    .description('Upload a video file and process it')
-    .argument('<file>', 'Path to video file')
+    .description(
+      'Upload media files and process them. Several files or folders upload one after another while earlier ones process; a folder uploads the supported files directly inside it, in name order, and lists the ones it skips. Exits non-zero if any file failed.',
+    )
+    .argument('<paths...>', 'Media files or folders')
     .option('-t, --target <target>', 'Target environment: prod (default), local. CUEFRAME_API_URL overrides the host.')
     .option('-a, --analyze', 'Run clip analysis after processing completes')
     .option(
       '-r, --audio-role <role>',
       'Declare the audio role (vo|music|sfx|ambience) — routes ingest enrichment: vo→transcript, music→beat grid, sfx/ambience→envelope',
     )
-    .action(async (file: string, opts: { target?: string; analyze: boolean; audioRole?: string }) => {
-      await uploadCommand(file, {
+    .action(async (paths: string[], opts: { target?: string; analyze: boolean; audioRole?: string }) => {
+      const uploadOpts = {
         target: parseTarget(opts.target),
         analyze: opts.analyze,
         audioRole: opts.audioRole,
         json: globals().json,
         dryRun: globals().dryRun,
-      });
+      };
+      await uploadPathsCommand(paths, uploadOpts);
     });
 
   program

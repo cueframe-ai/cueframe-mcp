@@ -63,6 +63,7 @@ This uses the shared comparison operation without rendering the composition agai
 ```bash
 # 1. Register media (video / image / audio)
 npx -y cueframe@0.12 upload ./source.mp4 --json              # → mediaItemId
+npx -y cueframe@0.12 upload ./clips ./intro.mov --json        # several files or a folder → upload_batch_complete
 
 # 2. Create a project (sets aspect / format)
 npx -y cueframe@0.12 project create -n promo -a 9:16 --json  # → projectId
