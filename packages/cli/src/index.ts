@@ -482,7 +482,7 @@ export async function main() {
     .command('from-suggestion')
     .description('Build the composition from an existing clip suggestion')
     .argument('<projectId>', 'Project ID')
-    .option('-s, --suggestion <suggestionId>', 'Export one clip suggestion (sug_…) instead of the saved timeline')
+    .requiredOption('-s, --suggestion <suggestionId>', 'Clip suggestion publicId (sug_…)')
     .option('-t, --target <target>', 'Target environment: prod (default), local. CUEFRAME_API_URL overrides the host.')
     .option('--format <json>', 'Optional format override, e.g. \'{"aspectRatio":"9:16","fps":30,"resolution":"fhd"}\'')
     .option('--if-match <etag>', 'Use this ETag (skip the GET round-trip)')
