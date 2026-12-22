@@ -25,8 +25,10 @@ function enumerateSdkOperations(): string[] {
     for (const file of readdirSync(tagDir)) {
       if (!file.endsWith('.ts')) continue;
       const src = readFileSync(join(tagDir, file), 'utf8');
-      for (const m of src.matchAll(/export const ([a-zA-Z0-9_]+) = async/g)) {
-        ops.add(m[1]);
+      // Inferred mutators omit async; operations still call request, unlike URL/helper exports.
+      for (const declaration of src.split(/(?=^export const )/m)) {
+        const m = /^export const ([a-zA-Z0-9_]+) = (?:async )?\(/.exec(declaration);
+        if (m && /\breturn request</.test(declaration)) ops.add(m[1]);
       }
     }
   }
@@ -226,6 +228,9 @@ describe('CLI↔SDK coverage gate (the CLI arm of the SSOT drift gate)', () => {
 
   it('enumerates a non-trivial set of SDK operations (sanity)', () => {
     expect(ops.length).toBeGreaterThan(50);
+    expect(ops).toEqual(expect.arrayContaining(['streamCompose', 'streamRender', 'getMediaDownloadUrl']));
+    expect(ops).not.toContain('getStreamComposeUrl');
+    expect(ops).not.toContain('getStreamRenderUrl');
   });
 
   it('every CLI_WRAPPED / CLI_EXEMPT key references a REAL SDK operation (no stale entries)', () => {
