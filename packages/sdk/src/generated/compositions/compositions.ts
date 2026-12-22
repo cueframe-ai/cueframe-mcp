@@ -43,11 +43,27 @@ type UnionToIntersection<U> =
 type DistributeReadOnlyOverUnions<T> = T extends any ? NonReadonly<T> : never;
 
 type Writable<T> = Pick<T, WritableKeys<T>>;
-type NonReadonly<T> = [T] extends [UnionToIntersection<T>] ? {
-  [P in keyof Writable<T>]: T[P] extends object
+type NonReadonly<T> = T extends string | number | boolean | bigint | symbol | null | undefined ? T
+: T extends (...args: never[]) => unknown ? T
+: T extends Blob ? T
+: T extends readonly unknown[] ? (
+  number extends T['length']
+    ? '0' extends keyof T
+      ? { [P in keyof T]: NonReadonly<T[P]> }
+      : T extends readonly [...unknown[], unknown]
+        ? { [P in keyof T]: NonReadonly<T[P]> }
+        : T extends unknown[]
+          ? Array<NonReadonly<T[number]>>
+          : ReadonlyArray<NonReadonly<T[number]>>
+    : { [P in keyof T]: NonReadonly<T[P]> }
+)
+: T extends object ? [T] extends [UnionToIntersection<T>] ? {
+  [P in keyof Writable<T>]: T[P] extends Blob
+    ? T[P]
+    : T[P] extends object
     ? NonReadonly<NonNullable<T[P]>>
     : T[P];
-} : DistributeReadOnlyOverUnions<T>;
+} : DistributeReadOnlyOverUnions<T> : T;
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -69,6 +85,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   }
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
+
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
 
 export const getGetCompositionUrl = (id: string,
     params?: GetCompositionParams,) => {
@@ -129,9 +151,7 @@ export const putComposition = async (id: string,
   return request<void>(getPutCompositionUrl(id),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(compositionReplaceRequest)
+    ...jsonRequestOptions('PUT', compositionReplaceRequest, options?.headers)
   }
 );}
 
@@ -154,9 +174,7 @@ export const newComposition = async (id: string,
   return request<CompositionCreateResponse>(getNewCompositionUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(compositionCreateRequest)
+    ...jsonRequestOptions('POST', compositionCreateRequest, options?.headers)
   }
 );}
 
@@ -203,9 +221,7 @@ export const applyCompositionOp = async (id: string,
   return request<void>(getApplyCompositionOpUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(compositionOp)
+    ...jsonRequestOptions('POST', compositionOp, options?.headers)
   }
 );}
 
@@ -228,9 +244,7 @@ export const applyComposition = async (id: string,
   return request<void>(getApplyCompositionUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(compositionApplyRequest)
+    ...jsonRequestOptions('POST', compositionApplyRequest, options?.headers)
   }
 );}
 
@@ -253,9 +267,7 @@ export const deriveComposition = async (id: string,
   return request<DeriveCompositionResponse>(getDeriveCompositionUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(deriveCompositionRequest)
+    ...jsonRequestOptions('POST', deriveCompositionRequest, options?.headers)
   }
 );}
 
@@ -277,9 +289,7 @@ export const validateComposition = async (validateCompositionBody: unknown, opti
   return request<ValidateComposition200>(getValidateCompositionUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(validateCompositionBody)
+    ...jsonRequestOptions('POST', validateCompositionBody, options?.headers)
   }
 );}
 

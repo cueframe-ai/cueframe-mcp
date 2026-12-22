@@ -38,6 +38,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getListProjectsUrl = (params?: ListProjectsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -86,9 +92,7 @@ export const createProject = async (projectCreateRequest: ProjectCreateRequest, 
   return request<ProjectResponse>(getCreateProjectUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(projectCreateRequest)
+    ...jsonRequestOptions('POST', projectCreateRequest, options?.headers)
   }
 );}
 
@@ -135,9 +139,7 @@ export const patchProject = async (id: string,
   return request<ProjectResponse>(getPatchProjectUrl(id),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(projectPatchRequest)
+    ...jsonRequestOptions('PATCH', projectPatchRequest, options?.headers)
   }
 );}
 

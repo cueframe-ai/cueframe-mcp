@@ -50,6 +50,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getCreateTemplatePackageUploadUrl = () => {
 
 
@@ -67,9 +73,7 @@ export const createTemplatePackageUpload = async (templatePackageUploadRequest: 
   return request<TemplatePackageUploadResponse>(getCreateTemplatePackageUploadUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templatePackageUploadRequest)
+    ...jsonRequestOptions('POST', templatePackageUploadRequest, options?.headers)
   }
 );}
 
@@ -91,9 +95,7 @@ export const importTemplatePackage = async (templatePackageImportRequest: Templa
   return request<TemplateInstantiationJobResponse>(getImportTemplatePackageUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templatePackageImportRequest)
+    ...jsonRequestOptions('POST', templatePackageImportRequest, options?.headers)
   }
 );}
 
@@ -116,9 +118,7 @@ export const exportProjectTemplatePackage = async (projectId: string,
   return request<TemplateInstantiationJobResponse>(getExportProjectTemplatePackageUrl(projectId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templatePackageExportRequest)
+    ...jsonRequestOptions('POST', templatePackageExportRequest, options?.headers)
   }
 );}
 
@@ -173,9 +173,7 @@ export const publishTemplate = async (templatePublishRequest: TemplatePublishReq
   return request<TemplateValidateResponse | TemplateResponse>(getPublishTemplateUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templatePublishRequest)
+    ...jsonRequestOptions('POST', templatePublishRequest, options?.headers)
   }
 );}
 
@@ -277,9 +275,7 @@ export const instantiateTemplate = async (id: string,
   return request<TemplateInstantiationJobResponse>(getInstantiateTemplateUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templateInstantiateRequest)
+    ...jsonRequestOptions('POST', templateInstantiateRequest, options?.headers)
   }
 );}
 
@@ -374,9 +370,7 @@ export const applyTemplate = async (id: string,
   return request<TemplateApplyResponse | TemplateApplyPendingResponse>(getApplyTemplateUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templateApplyRequest)
+    ...jsonRequestOptions('POST', templateApplyRequest, options?.headers)
   }
 );}
 
@@ -399,9 +393,7 @@ export const createTemplateRender = async (id: string,
   return request<TemplateRenderResponse>(getCreateTemplateRenderUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(templateRenderCreateRequest)
+    ...jsonRequestOptions('POST', templateRenderCreateRequest, options?.headers)
   }
 );}
 

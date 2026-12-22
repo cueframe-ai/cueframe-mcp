@@ -46,6 +46,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getRepinComponentUrl = (id: string,) => {
 
 
@@ -64,9 +70,7 @@ export const repinComponent = async (id: string,
   return request<NativeUpgradeResponse>(getRepinComponentUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(nativeUpgradeRequest)
+    ...jsonRequestOptions('POST', nativeUpgradeRequest, options?.headers)
   }
 );}
 
@@ -174,9 +178,7 @@ export const createComponent = async (componentCreateRequest: ComponentCreateReq
   return request<ComponentResponse>(getCreateComponentUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(componentCreateRequest)
+    ...jsonRequestOptions('POST', componentCreateRequest, options?.headers)
   }
 );}
 
@@ -199,9 +201,7 @@ export const updateComponent = async (id: string,
   return request<ComponentUpdateResponse>(getUpdateComponentUrl(id),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(componentUpdateRequest)
+    ...jsonRequestOptions('PUT', componentUpdateRequest, options?.headers)
   }
 );}
 
@@ -224,9 +224,7 @@ export const patchComponent = async (id: string,
   return request<ComponentUpdateResponse>(getPatchComponentUrl(id),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(componentPatchRequest)
+    ...jsonRequestOptions('PATCH', componentPatchRequest, options?.headers)
   }
 );}
 
