@@ -1,5 +1,11 @@
 # cueframe
 
+## 0.12.19
+
+### Patch Changes
+
+- f46fc49: Describe upload processing without promising transcription when the server profile has it turned off.
+
 ## 0.12.18
 
 ### Patch Changes
