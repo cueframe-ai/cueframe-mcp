@@ -38,6 +38,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getCreateRenderUrl = (id: string,) => {
 
 
@@ -56,9 +62,7 @@ export const createRender = async (id: string,
   return request<RenderResponse>(getCreateRenderUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(renderCreateRequest)
+    ...jsonRequestOptions('POST', renderCreateRequest, options?.headers)
   }
 );}
 
@@ -114,9 +118,7 @@ export const previewClip = async (id: string,
   return request<RenderResponse>(getPreviewClipUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(previewClipRequest)
+    ...jsonRequestOptions('POST', previewClipRequest, options?.headers)
   }
 );}
 
@@ -238,8 +240,8 @@ export const getStreamRenderUrl = (id: string,
  * Server-Sent Events stream emitting `progress`, `complete`, and `error` frames until the render reaches a terminal state. Required scope: renders:read
  * @summary Stream render status (SSE)
  */
-export const streamRender = async (id: string,
-    renderId: string, options?: Parameters<typeof request>[1]): Promise<string> => {
+export const streamRender = (id: string,
+    renderId: string, options?: Parameters<typeof request>[1]) => {
 
   return request<string>(getStreamRenderUrl(id,renderId),
   {

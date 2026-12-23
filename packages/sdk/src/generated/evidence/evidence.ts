@@ -38,6 +38,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getCompareFramesUrl = (id: string,) => {
 
 
@@ -56,9 +62,7 @@ export const compareFrames = async (id: string,
   return request<CompareFramesResponse>(getCompareFramesUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(compareFramesRequest)
+    ...jsonRequestOptions('POST', compareFramesRequest, options?.headers)
   }
 );}
 
@@ -81,9 +85,7 @@ export const scoreComposition = async (id: string,
   return request<JobEnqueueResponse>(getScoreCompositionUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(scoreCompositionRequest)
+    ...jsonRequestOptions('POST', scoreCompositionRequest, options?.headers)
   }
 );}
 
@@ -106,9 +108,7 @@ export const previewFrameJob = async (id: string,
   return request<JobEnqueueResponse>(getPreviewFrameJobUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(previewFrameRequest)
+    ...jsonRequestOptions('POST', previewFrameRequest, options?.headers)
   }
 );}
 
@@ -131,8 +131,6 @@ export const previewComponent = async (id: string,
   return request<JobEnqueueResponse>(getPreviewComponentUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(componentPreviewRequest)
+    ...jsonRequestOptions('POST', componentPreviewRequest, options?.headers)
   }
 );}

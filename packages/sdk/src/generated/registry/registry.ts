@@ -41,6 +41,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getSearchRegistryItemsUrl = (params?: SearchRegistryItemsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -122,9 +128,7 @@ export const acquireRegistryItem = async (acquireRegistryItemRequest: AcquireReg
   return request<AcquireRegistryItemResponse>(getAcquireRegistryItemUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(acquireRegistryItemRequest)
+    ...jsonRequestOptions('POST', acquireRegistryItemRequest, options?.headers)
   }
 );}
 
@@ -170,8 +174,6 @@ export const refreshRegistrySnapshot = async (refreshRegistrySnapshotRequest: Re
   return request<RefreshRegistrySnapshotResponse>(getRefreshRegistrySnapshotUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(refreshRegistrySnapshotRequest)
+    ...jsonRequestOptions('POST', refreshRegistrySnapshotRequest, options?.headers)
   }
 );}

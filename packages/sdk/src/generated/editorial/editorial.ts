@@ -48,6 +48,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getEditorialGetBriefUrl = (briefId: string,) => {
 
 
@@ -90,9 +96,7 @@ export const editorialUpdateBrief = async (briefId: string,
   return request<void>(getEditorialUpdateBriefUrl(briefId),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialBriefUpdateRequest)
+    ...jsonRequestOptions('PUT', editorialBriefUpdateRequest, options?.headers)
   }
 );}
 
@@ -145,9 +149,7 @@ export const editorialCreateBrief = async (editorialBriefCreateRequest: Editoria
   return request<void>(getEditorialCreateBriefUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialBriefCreateRequest)
+    ...jsonRequestOptions('POST', editorialBriefCreateRequest, options?.headers)
   }
 );}
 
@@ -170,9 +172,7 @@ export const editorialAdoptLegacyBrief = async (briefId: string,
   return request<void>(getEditorialAdoptLegacyBriefUrl(briefId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialAdoptRequest)
+    ...jsonRequestOptions('POST', editorialAdoptRequest, options?.headers)
   }
 );}
 
@@ -225,9 +225,7 @@ export const editorialCreateRun = async (editorialRunCreateRequest: EditorialRun
   return request<void>(getEditorialCreateRunUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialRunCreateRequest)
+    ...jsonRequestOptions('POST', editorialRunCreateRequest, options?.headers)
   }
 );}
 
@@ -338,9 +336,7 @@ export const editorialInspectFrame = async (runId: string,
   return request<void>(getEditorialInspectFrameUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialInspectFrameRequest)
+    ...jsonRequestOptions('POST', editorialInspectFrameRequest, options?.headers)
   }
 );}
 
@@ -363,9 +359,7 @@ export const editorialSampleMotion = async (runId: string,
   return request<void>(getEditorialSampleMotionUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialInspectRangeRequest)
+    ...jsonRequestOptions('POST', editorialInspectRangeRequest, options?.headers)
   }
 );}
 
@@ -388,9 +382,7 @@ export const editorialInspectAudio = async (runId: string,
   return request<void>(getEditorialInspectAudioUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialInspectRangeRequest)
+    ...jsonRequestOptions('POST', editorialInspectRangeRequest, options?.headers)
   }
 );}
 
@@ -413,9 +405,7 @@ export const editorialInspectTranscript = async (runId: string,
   return request<void>(getEditorialInspectTranscriptUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialInspectTranscriptRequest)
+    ...jsonRequestOptions('POST', editorialInspectTranscriptRequest, options?.headers)
   }
 );}
 
@@ -438,9 +428,7 @@ export const editorialFindingsAppend = async (runId: string,
   return request<void>(getEditorialFindingsAppendUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialFindingAppendRequest)
+    ...jsonRequestOptions('POST', editorialFindingAppendRequest, options?.headers)
   }
 );}
 
@@ -496,9 +484,7 @@ export const editorialIntegrate = async (runId: string,
   return request<void>(getEditorialIntegrateUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialIntegrateRequest)
+    ...jsonRequestOptions('POST', editorialIntegrateRequest, options?.headers)
   }
 );}
 
@@ -521,9 +507,7 @@ export const editorialCancelRun = async (runId: string,
   return request<void>(getEditorialCancelRunUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialRunCommandRequest)
+    ...jsonRequestOptions('POST', editorialRunCommandRequest, options?.headers)
   }
 );}
 
@@ -546,8 +530,6 @@ export const editorialApplyComposition = async (runId: string,
   return request<void>(getEditorialApplyCompositionUrl(runId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(editorialApplyRequest)
+    ...jsonRequestOptions('POST', editorialApplyRequest, options?.headers)
   }
 );}

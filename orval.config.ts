@@ -6,6 +6,10 @@ import { defineConfig } from "orval";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OPENAPI = join(ROOT, "packages", "api-contract", "dist", "openapi.json");
 const SDK_GENERATED = join(ROOT, "packages", "sdk", "src", "generated");
+const REQUEST_MUTATOR = {
+  path: join(ROOT, "packages", "sdk", "src", "client.ts"),
+  name: "request",
+};
 
 export default defineConfig({
   cueframe: {
@@ -20,11 +24,14 @@ export default defineConfig({
       httpClient: "fetch",
       baseUrl: "",
       override: {
-        mutator: {
-          path: join(ROOT, "packages", "sdk", "src", "client.ts"),
-          name: "request",
-        },
+        mutator: REQUEST_MUTATOR,
         fetch: { includeHttpResponseReturnType: false },
+        operations: {
+          // The mutator returns the whole SSE body as text. Infer its Promise<string>
+          // instead of generating Orval's event iterator, which requires a raw Response.
+          streamRender: { mutator: { ...REQUEST_MUTATOR, inferred: true } },
+          streamCompose: { mutator: { ...REQUEST_MUTATOR, inferred: true } },
+        },
       },
       clean: true,
       prettier: false,

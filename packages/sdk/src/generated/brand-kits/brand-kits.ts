@@ -42,6 +42,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getListBrandKitsUrl = (params?: ListBrandKitsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -90,9 +96,7 @@ export const createBrandKit = async (brandKitCreateRequest: BrandKitCreateReques
   return request<BrandKitResponse>(getCreateBrandKitUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(brandKitCreateRequest)
+    ...jsonRequestOptions('POST', brandKitCreateRequest, options?.headers)
   }
 );}
 
@@ -114,9 +118,7 @@ export const extractBrandKit = async (extractBrandKitRequest: ExtractBrandKitReq
   return request<JobEnqueueResponse>(getExtractBrandKitUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(extractBrandKitRequest)
+    ...jsonRequestOptions('POST', extractBrandKitRequest, options?.headers)
   }
 );}
 
@@ -163,9 +165,7 @@ export const getBrandKitExemplars = async (id: string,
   return request<BrandKitExemplarsResponse>(getGetBrandKitExemplarsUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(brandKitExemplarsRequest)
+    ...jsonRequestOptions('POST', brandKitExemplarsRequest, options?.headers)
   }
 );}
 
@@ -187,8 +187,6 @@ export const createExemplarUploads = async (exemplarUploadsRequest: ExemplarUplo
   return request<ExemplarUploadsResponse>(getCreateExemplarUploadsUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(exemplarUploadsRequest)
+    ...jsonRequestOptions('POST', exemplarUploadsRequest, options?.headers)
   }
 );}
