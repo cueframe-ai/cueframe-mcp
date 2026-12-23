@@ -193,7 +193,7 @@ async function transfer(
 
 /** Poll one media item until its processing completes. */
 async function waitForProcessing(run: FileRun, mediaItemId: string): Promise<MediaResponse> {
-  const processSpinner = spin(run, 'Processing (transcription)…');
+  const processSpinner = spin(run, 'Processing…');
   const start = Date.now();
   let consecutivePollFailures = 0;
   const failure = (text: string, reason: unknown, exitCode: ExitCodeValue) => {
