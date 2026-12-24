@@ -1,5 +1,21 @@
 # @cueframe/api-contract
 
+## 11.1.0
+
+### Minor Changes
+
+- 3480275: Update the API contract and generated clients for caption staleness, dialogue-track identity and generation metadata, clip visual fade-out, and color key controls. Preserve failed-media search coverage and existing operations. Use the published kernel 0.11.0 for contract schema validation.
+- 789e8e0: updateComponent's response now carries `sourceVersionId`, the exact immutable source pin of the updated component, and the SDK's component update response model and validator include it. applyTemplate's description says that a builtin insertion binds each unset media parameter that has a pinned sample to that sample. The contract is synced from the private API with kernel 0.10.7-staging-20261204153844.
+- be74404: Edited projects can be exported to Final Cut Pro and Premiere Pro from the web editor and the CLI. `clipSuggestionId` is optional on the FCPXML and Premiere export routes. Without it, the saved timeline is exported. Export responses list `omitted` items the format cannot carry, such as title cards. `cueframe export fcpxml|premiere` no longer needs `--suggestion`. With `--wait`, it unpacks the zip next to the download, rewrites the media links to absolute `file://` URLs and prints anything that was left out. The contract is synced from the private API with kernel 0.10.7-staging-20261204153844.
+
+### Patch Changes
+
+- 7c5befd: The API key `name` length limit is no longer described in the contract, because the API does not declare it. The SDK's API key create validator no longer checks it. Keyframe `ease`, brand kit fonts and media `attribution` keep their published v1 shapes. The contract is synced from the private API with kernel 0.10.7-staging-20261204153844.
+- eb6110f: The contract manifest's source provenance now names the landed API commit that the contract was synced from. The OpenAPI document, scene schema and examples are byte-identical.
+- f8df05e: The contract manifest's source provenance now names the merged API commit the contract was synced from. The OpenAPI document, scene schema and examples are byte-identical.
+- 60fb0ff: Footage search coverage can list `failedMedia`: each clip that failed to index, with its reason, so a search says which clips it could not cover.
+- 64d458f: The videoClip export route has its own `VideoClipExportCreateRequest` body, which still requires `clipSuggestionId`. Only the FCPXML and Premiere routes accept a body without it.
+
 ## 11.0.1
 
 ### Patch Changes
