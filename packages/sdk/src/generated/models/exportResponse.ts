@@ -9,6 +9,7 @@
  */
 import type { ExportError } from './exportError';
 import type { ExportFormat } from './exportFormat';
+import type { ExportOmission } from './exportOmission';
 import type { ExportStatus } from './exportStatus';
 
 /**
@@ -38,6 +39,8 @@ export interface ExportResponse {
   trimCacheHit: boolean | null;
   /** @nullable */
   clipSuggestionId: string | null;
+  /** Timeline items the project file cannot carry, such as title cards or layered clips. Empty when nothing was left out. */
+  omitted: ExportOmission[];
   createdAt: string;
   updatedAt: string;
 }

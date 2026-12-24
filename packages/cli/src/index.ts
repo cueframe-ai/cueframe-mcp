@@ -527,11 +527,11 @@ export async function main() {
     .description('Hand the timeline off to a real NLE (Final Cut Pro / Premiere Pro)');
   exportCmd
     .command('fcpxml')
-    .description('Build a Final Cut Pro export zip and (optionally) wait to download it')
+    .description('Build a Final Cut Pro export of the saved timeline (or one clip suggestion with -s) and, with --wait, download and unpack it')
     .argument('<projectId>', 'Project ID')
-    .requiredOption('-s, --suggestion <suggestionId>', 'Clip suggestion publicId (sug_…)')
+    .option('-s, --suggestion <suggestionId>', 'Export one clip suggestion (sug_…) instead of the saved timeline')
     .option('-t, --target <target>', 'Target environment: prod (default), local. CUEFRAME_API_URL overrides the host.')
-    .option('-o, --out <path>', 'Output zip path (default: ./export-<id>.zip)')
+    .option('-o, --out <path>', 'Output zip path (default: ./export-<id>.zip); it is unpacked next to it with links made absolute')
     .option('--wait', 'Block until the export finishes, then download the artifact')
     .action((projectId: string, opts: any) =>
       exportCommand('fcpxml', {
@@ -545,11 +545,11 @@ export async function main() {
     );
   exportCmd
     .command('premiere')
-    .description('Build a Premiere Pro export zip and (optionally) wait to download it')
+    .description('Build a Premiere Pro export of the saved timeline (or one clip suggestion with -s) and, with --wait, download and unpack it')
     .argument('<projectId>', 'Project ID')
-    .requiredOption('-s, --suggestion <suggestionId>', 'Clip suggestion publicId (sug_…)')
+    .option('-s, --suggestion <suggestionId>', 'Export one clip suggestion (sug_…) instead of the saved timeline')
     .option('-t, --target <target>', 'Target environment: prod (default), local. CUEFRAME_API_URL overrides the host.')
-    .option('-o, --out <path>', 'Output zip path (default: ./export-<id>.zip)')
+    .option('-o, --out <path>', 'Output zip path (default: ./export-<id>.zip); it is unpacked next to it with links made absolute')
     .option('--wait', 'Block until the export finishes, then download the artifact')
     .action((projectId: string, opts: any) =>
       exportCommand('premiere', {

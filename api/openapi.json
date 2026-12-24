@@ -1123,6 +1123,46 @@
                       "front",
                       "behind-subject"
                     ]
+                  },
+                  "stale": {
+                    "description": "Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "dialogueTrackId": {
+                    "description": "The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "generation": {
+                    "type": "object",
+                    "properties": {
+                      "automatic": {
+                        "type": "boolean"
+                      },
+                      "inputSignature": {
+                        "type": "string"
+                      },
+                      "contentSignature": {
+                        "type": "string"
+                      },
+                      "wordKeys": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "automatic",
+                      "inputSignature",
+                      "contentSignature",
+                      "wordKeys"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -1702,6 +1742,46 @@
                       "front",
                       "behind-subject"
                     ]
+                  },
+                  "stale": {
+                    "description": "Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "dialogueTrackId": {
+                    "description": "The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "generation": {
+                    "type": "object",
+                    "properties": {
+                      "automatic": {
+                        "type": "boolean"
+                      },
+                      "inputSignature": {
+                        "type": "string"
+                      },
+                      "contentSignature": {
+                        "type": "string"
+                      },
+                      "wordKeys": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "automatic",
+                      "inputSignature",
+                      "contentSignature",
+                      "wordKeys"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -208237,6 +208317,10 @@
                       "duration"
                     ]
                   },
+                  "visualFadeOut": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "linkGroupId": {
                     "type": "string",
                     "minLength": 1
@@ -208653,6 +208737,54 @@
                           "amount",
                           "size",
                           "seed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "key": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "color": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "tolerance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "softness": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "color",
+                          "tolerance",
+                          "softness"
                         ],
                         "additionalProperties": false
                       }
@@ -209499,6 +209631,54 @@
                           "seed"
                         ],
                         "additionalProperties": false
+                      },
+                      "key": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "color": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "tolerance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "softness": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "color",
+                          "tolerance",
+                          "softness"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -209521,7 +209701,7 @@
               "color"
             ],
             "additionalProperties": false,
-            "description": "Set (or CLEAR, with `color: null`) a video media clip's color correction, WHOLESALE: `{version: 1, enabled, grade, looks, display?, creative?}`. `grade` holds every primary control: `exposure` in stops (-4..4) and `contrast`, `highlights`, `shadows`, `whites`, `blacks`, `temperature`, `tint`, `vibrance`, `saturation` each -1..1 (0 = neutral). `looks` (at most 2), `display` and `creative` name uploaded .cube LUTs as `{mediaId, sha256, enabled}`; `creative` adds `strength` 0..1. `display` may instead name a bundled film look as `{bundled, enabled}`, `bundled` one of daylight-negative, tungsten-negative, soft-negative, slide, black-and-white. `halation?: {enabled, amount 0..0.5, radius (picture heights) 0.0005..0.02, threshold 0..16, tint [r,g,b] 0..1}`; `grain?: {enabled, profile (a film look id), gauge super8|super16|super35|65mm, amount 0..2, size 0.5..4, seed uint32}`. Film presets are whole values, applied by replacing `display`, `halation` and `grain` with exactly what the preset names (absent = removed), writing only the grade keys it names, `display` as `{bundled, enabled: true}`, `halation`/`grain` with `enabled: true`, and grain `seed` kept or any uint32. Presets: {\"id\":\"daylight-negative\",\"name\":\"Daylight Negative\",\"display\":\"daylight-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"daylight-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"tungsten-negative\",\"name\":\"Tungsten Negative\",\"display\":\"tungsten-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"tungsten-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"soft-negative\",\"name\":\"Soft Negative\",\"display\":\"soft-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0034833869239013935,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"soft-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"slide\",\"name\":\"Slide\",\"display\":\"slide\",\"halation\":{\"amount\":0.015,\"radius\":0.0034833869239013935,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"slide\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"black-and-white\",\"name\":\"Black and White\",\"display\":\"black-and-white\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"black-and-white\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"grain-only-fine\",\"name\":\"Fine grain\",\"grain\":{\"profile\":\"daylight-negative\",\"gauge\":\"65mm\",\"amount\":1,\"size\":1}}; {\"id\":\"halation-only\",\"name\":\"Halation\",\"halation\":{\"amount\":0.08,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.25,0]}}. `enabled: false` bypasses the whole correction. Only a media clip on a video track takes color."
+            "description": "Set (or CLEAR, with `color: null`) a video or image media clip's color correction, WHOLESALE: `{version: 1, enabled, grade, looks, display?, creative?}`. `grade` holds every primary control: `exposure` in stops (-4..4) and `contrast`, `highlights`, `shadows`, `whites`, `blacks`, `temperature`, `tint`, `vibrance`, `saturation` each -1..1 (0 = neutral). `looks` (at most 2), `display` and `creative` name uploaded .cube LUTs as `{mediaId, sha256, enabled}`; `creative` adds `strength` 0..1. `display` may instead name a bundled film look as `{bundled, enabled}`, `bundled` one of daylight-negative, tungsten-negative, soft-negative, slide, black-and-white. `halation?: {enabled, amount 0..0.5, radius (picture heights) 0.0005..0.02, threshold 0..16, tint [r,g,b] 0..1}`; `grain?: {enabled, profile (a film look id), gauge super8|super16|super35|65mm, amount 0..2, size 0.5..4, seed uint32}`. `key?: {enabled, color [r,g,b] 0..1 (display code), tolerance 0..1, softness 0..1}` is a chroma key: where the graded picture's Rec.709 CbCr is within `tolerance` of `color`'s, the clip is transparent and the tracks below show through; opacity rises to full across the next `softness` (e.g. green screen `{enabled: true, color: [0, 1, 0], tolerance: 0.25, softness: 0.1}`). Film presets are whole values, applied by replacing `display`, `halation` and `grain` with exactly what the preset names (absent = removed), writing only the grade keys it names, `display` as `{bundled, enabled: true}`, `halation`/`grain` with `enabled: true`, and grain `seed` kept or any uint32. Presets: {\"id\":\"daylight-negative\",\"name\":\"Daylight Negative\",\"display\":\"daylight-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"daylight-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"tungsten-negative\",\"name\":\"Tungsten Negative\",\"display\":\"tungsten-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"tungsten-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"soft-negative\",\"name\":\"Soft Negative\",\"display\":\"soft-negative\",\"halation\":{\"amount\":0.015,\"radius\":0.0034833869239013935,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"soft-negative\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"slide\",\"name\":\"Slide\",\"display\":\"slide\",\"halation\":{\"amount\":0.015,\"radius\":0.0034833869239013935,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"slide\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"black-and-white\",\"name\":\"Black and White\",\"display\":\"black-and-white\",\"halation\":{\"amount\":0.015,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.33333333333333337,0]},\"grain\":{\"profile\":\"black-and-white\",\"gauge\":\"super35\",\"amount\":1,\"size\":1}}; {\"id\":\"grain-only-fine\",\"name\":\"Fine grain\",\"grain\":{\"profile\":\"daylight-negative\",\"gauge\":\"65mm\",\"amount\":1,\"size\":1}}; {\"id\":\"halation-only\",\"name\":\"Halation\",\"halation\":{\"amount\":0.08,\"radius\":0.0026795284030010718,\"threshold\":0,\"tint\":[1,0.25,0]}}. `enabled: false` bypasses the whole correction. Only a media clip on a video or image track takes color."
           },
           {
             "type": "object",
@@ -210271,6 +210451,40 @@
                     "maximum": 100
                   }
                 }
+              },
+              "dialogueTrackId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "generation": {
+                "type": "object",
+                "properties": {
+                  "automatic": {
+                    "type": "boolean"
+                  },
+                  "inputSignature": {
+                    "type": "string"
+                  },
+                  "contentSignature": {
+                    "type": "string"
+                  },
+                  "wordKeys": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "automatic",
+                  "inputSignature",
+                  "contentSignature",
+                  "wordKeys"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -210278,7 +210492,7 @@
               "segments"
             ],
             "additionalProperties": false,
-            "description": "Replace the caption SEGMENTS wholesale — author the word-timed caption layer directly (each segment = one sentence/page of `words` with timeline-ms `startMs`/`endMs`, optional `emphasis`). This is how a client with its OWN word timings (e.g. a generated VO take) gets word-synced captions without a source transcript; the compose lane's transcript slice writes the same layer. `style`, when given, merges with setCaptionStyle semantics; an omitted style keeps the existing one. Renderer paginates within a segment and never pools words across two — keep segments sentence-bounded."
+            "description": "Replace the caption SEGMENTS wholesale — author the word-timed caption layer directly (each segment = one sentence/page of `words` with timeline-ms `startMs`/`endMs`, optional `emphasis`). This is how a client with its OWN word timings (e.g. a generated VO take) gets word-synced captions without a source transcript; the compose lane's transcript slice writes the same layer. `style`, when given, merges with setCaptionStyle semantics; an omitted style keeps the existing one. Renderer paginates within a segment and never pools words across two — keep segments sentence-bounded. `dialogueTrackId`, when given, names the track the words follow: later timing edits to that track mark the captions `stale`, edits elsewhere do not; without it any dialogue edit marks them stale. Replacing the captions clears `stale`."
           },
           {
             "type": "object",
@@ -212059,6 +212273,10 @@
               "duration"
             ]
           },
+          "visualFadeOut": {
+            "type": "number",
+            "minimum": 0
+          },
           "linkGroupId": {
             "type": "string",
             "minLength": 1
@@ -212475,6 +212693,54 @@
                   "amount",
                   "size",
                   "seed"
+                ],
+                "additionalProperties": false
+              },
+              "key": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "color": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "softness": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "color",
+                  "tolerance",
+                  "softness"
                 ],
                 "additionalProperties": false
               }
@@ -214195,6 +214461,46 @@
                       "front",
                       "behind-subject"
                     ]
+                  },
+                  "stale": {
+                    "description": "Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "dialogueTrackId": {
+                    "description": "The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "generation": {
+                    "type": "object",
+                    "properties": {
+                      "automatic": {
+                        "type": "boolean"
+                      },
+                      "inputSignature": {
+                        "type": "string"
+                      },
+                      "contentSignature": {
+                        "type": "string"
+                      },
+                      "wordKeys": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "automatic",
+                      "inputSignature",
+                      "contentSignature",
+                      "wordKeys"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -214774,6 +215080,46 @@
                       "front",
                       "behind-subject"
                     ]
+                  },
+                  "stale": {
+                    "description": "Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "dialogueTrackId": {
+                    "description": "The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "generation": {
+                    "type": "object",
+                    "properties": {
+                      "automatic": {
+                        "type": "boolean"
+                      },
+                      "inputSignature": {
+                        "type": "string"
+                      },
+                      "contentSignature": {
+                        "type": "string"
+                      },
+                      "wordKeys": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "automatic",
+                      "inputSignature",
+                      "contentSignature",
+                      "wordKeys"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -218368,6 +218714,25 @@
         ],
         "additionalProperties": false
       },
+      "ExportOmission": {
+        "type": "object",
+        "properties": {
+          "clipId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
       "ExportResponse": {
         "type": "object",
         "properties": {
@@ -218433,6 +218798,13 @@
               "null"
             ]
           },
+          "omitted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportOmission"
+            },
+            "description": "Timeline items the project file cannot carry, such as title cards or layered clips. Empty when nothing was left out."
+          },
           "createdAt": {
             "type": "string"
           },
@@ -218452,6 +218824,7 @@
           "error",
           "trimCacheHit",
           "clipSuggestionId",
+          "omitted",
           "createdAt",
           "updatedAt"
         ],
@@ -218462,15 +218835,28 @@
         "type": "object",
         "properties": {
           "clipSuggestionId": {
+            "description": "Export this clip suggestion. Omit it to export the project's saved timeline.",
             "type": "string",
             "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "POST /projects/:id/exports/{fcpxml,premiere} body."
+      },
+      "VideoClipExportCreateRequest": {
+        "type": "object",
+        "properties": {
+          "clipSuggestionId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The clip suggestion to export."
           }
         },
         "required": [
           "clipSuggestionId"
         ],
         "additionalProperties": false,
-        "description": "POST /projects/:id/exports/{fcpxml,premiere} body."
+        "description": "POST /projects/:id/exports/videoClip body."
       },
       "SessionFileEntry": {
         "type": "object",
@@ -219660,6 +220046,11 @@
               "type": "string"
             }
           },
+          "sourceVersionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "The exact immutable source pin of the updated component."
+          },
           "repinned": {
             "description": "Present when the update named `projectId`: the composition whose placements moved to the new version.",
             "type": "object",
@@ -219705,6 +220096,7 @@
           "kind",
           "version",
           "placement",
+          "sourceVersionId",
           "placementsPinnedToPrevious"
         ],
         "additionalProperties": false,
@@ -231557,6 +231949,29 @@
               },
               "scopedIndexReady": {
                 "type": "boolean"
+              },
+              "failedMedia": {
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "mediaId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "mediaId",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -231799,8 +232214,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 32
+            "minLength": 1
           },
           "permissions": {
             "type": "object",
@@ -368493,7 +368907,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ExportCreateRequest"
+                "$ref": "#/components/schemas/VideoClipExportCreateRequest"
               }
             }
           }
@@ -371865,7 +372279,7 @@
           "templates"
         ],
         "summary": "Apply a template to a project",
-        "description": "Bind the template's parameters and write the result as the project's timeline, in one Studio command: the server installs the template's components, writes its brand kit (or the preset's, or `brandKitId`'s) onto the project and saves the bound composition. Media values are `{ mediaId }` (must be complete), `{ url }` (an https URL imported once per org) or `{ sample: true }` (the parameter's pinned sample). While an import runs the answer is 202 with `pendingMediaIds`; call again once they are complete. A public slug is imported into this org on first use. Builtin packages require the documentSha256 returned by resolveBuiltinComponent and insert with startTime/idPrefix, expectedRevision and commandId; insertion preserves existing tracks. Over an existing composition `expectedRevision` is required (428 precondition_required without it, 409 when stale); a project with none needs it only for insertion.",
+        "description": "Bind the template's parameters and write the result as the project's timeline, in one Studio command: the server installs the template's components, writes its brand kit (or the preset's, or `brandKitId`'s) onto the project and saves the bound composition. Media values are `{ mediaId }` (must be complete), `{ url }` (an https URL imported once per org) or `{ sample: true }` (the parameter's pinned sample). While an import runs the answer is 202 with `pendingMediaIds`; call again once they are complete. A public slug is imported into this org on first use. Builtin packages require the documentSha256 returned by resolveBuiltinComponent and insert with startTime/idPrefix, expectedRevision and commandId; insertion preserves existing tracks and binds each media parameter left unset that has a pinned sample to that sample, imported as project media. Over an existing composition `expectedRevision` is required (428 precondition_required without it, 409 when stale); a project with none needs it only for insertion.",
         "security": [
           {
             "bearerAuth": []

@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,8 +44,6 @@ function fixture() {
   writeFileSync(join(root, 'pnpm-workspace.yaml'), 'packages:\n  - packages/api-contract\n');
   writeFileSync(join(root, '.gitignore'), 'node_modules\ndist\n');
   symlinkSync(join(REPO_ROOT, 'node_modules'), join(root, 'node_modules'));
-  mkdirSync(join(root, 'packages/api-contract/node_modules/@cueframe'), { recursive: true });
-  symlinkSync(realpathSync(join(REPO_ROOT, 'packages/api-contract/node_modules/@cueframe/kernel')), join(root, 'packages/api-contract/node_modules/@cueframe/kernel'));
   ok('git', ['init', '--quiet', '-b', 'main']);
   ok('git', ['add', '-A']);
   ok('git', ['commit', '--quiet', '-m', 'main']);

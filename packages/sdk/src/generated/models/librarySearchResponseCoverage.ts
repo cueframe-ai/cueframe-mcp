@@ -7,6 +7,7 @@
  * See: https://docs.cueframe.ai
  * OpenAPI spec version: v1
  */
+import type { LibrarySearchResponseCoverageFailedMediaItem } from './librarySearchResponseCoverageFailedMediaItem';
 import type { LibrarySearchResponseCoverageScope } from './librarySearchResponseCoverageScope';
 
 /**
@@ -24,4 +25,6 @@ export type LibrarySearchResponseCoverage = {
   membershipComplete: boolean;
   analysisComplete: false;
   scopedIndexReady: boolean;
+  /** @maxItems 1000 */
+  failedMedia?: LibrarySearchResponseCoverageFailedMediaItem[];
 };

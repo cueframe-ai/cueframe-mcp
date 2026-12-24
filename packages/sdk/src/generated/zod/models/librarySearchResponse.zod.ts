@@ -13,6 +13,13 @@ import { LibrarySearchResult } from './librarySearchResult.zod';
 export const librarySearchResponseCoverageExaminedMediaMin = 0;
 export const librarySearchResponseCoverageExaminedMediaMax = 9007199254740991;
 
+export const librarySearchResponseCoverageFailedMediaItemMediaIdMin = 1;
+export const librarySearchResponseCoverageFailedMediaItemMediaIdMax = 128;
+
+export const librarySearchResponseCoverageFailedMediaItemReasonMax = 1000;
+
+export const librarySearchResponseCoverageFailedMediaMax = 1000;
+
 
 
 export const LibrarySearchResponse = zod.strictObject({
@@ -25,7 +32,11 @@ export const LibrarySearchResponse = zod.strictObject({
   "examinedMedia": zod.int().min(librarySearchResponseCoverageExaminedMediaMin).max(librarySearchResponseCoverageExaminedMediaMax),
   "membershipComplete": zod.boolean(),
   "analysisComplete": zod.literal(false),
-  "scopedIndexReady": zod.boolean()
+  "scopedIndexReady": zod.boolean(),
+  "failedMedia": zod.array(zod.strictObject({
+  "mediaId": zod.string().min(librarySearchResponseCoverageFailedMediaItemMediaIdMin).max(librarySearchResponseCoverageFailedMediaItemMediaIdMax),
+  "reason": zod.string().max(librarySearchResponseCoverageFailedMediaItemReasonMax)
+})).max(librarySearchResponseCoverageFailedMediaMax).optional()
 }).describe('Declared scope and bounded membership evidence. Legacy chunk existence cannot certify complete interval or generation coverage.')
 }).describe('Semantic retrieval over authorized footage; explicit media scope applies before candidate truncation.');
 

@@ -335,6 +335,8 @@ export type CompositionOp = {
   toClipId?: string;
   handlePolicy?: 'outgoing-overrun-at-cut-v1';
 };
+  /** @minimum 0 */
+  visualFadeOut?: number;
   /** @minLength 1 */
   linkGroupId?: string;
   tweens?: ({
@@ -487,6 +489,24 @@ export type CompositionOp = {
      * @maximum 4294967295
      */
   seed: number;
+};
+  key?: {
+  enabled: boolean;
+  /**
+     * @minItems 3
+     * @maxItems 3
+     */
+  color: [number, number, number];
+  /**
+     * @minimum 0
+     * @maximum 1
+     */
+  tolerance: number;
+  /**
+     * @minimum 0
+     * @maximum 1
+     */
+  softness: number;
 };
 };
   legacyKeyframes?: {
@@ -767,6 +787,24 @@ export type CompositionOp = {
      */
   seed: number;
 };
+  key?: {
+  enabled: boolean;
+  /**
+     * @minItems 3
+     * @maxItems 3
+     */
+  color: [number, number, number];
+  /**
+     * @minimum 0
+     * @maximum 1
+     */
+  tolerance: number;
+  /**
+     * @minimum 0
+     * @maximum 1
+     */
+  softness: number;
+};
 } | null;
 } | {
   type: 'setCaptionStyle';
@@ -996,6 +1034,14 @@ export type CompositionOp = {
      * @exclusiveMinimum 0
      */
   maxWidthPercent?: number;
+};
+  /** @minLength 1 */
+  dialogueTrackId?: string;
+  generation?: {
+  automatic: boolean;
+  inputSignature: string;
+  contentSignature: string;
+  wordKeys: string[][];
 };
 } | {
   type: 'setCaptionLayouts';

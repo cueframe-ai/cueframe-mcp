@@ -90,6 +90,11 @@ export interface ComponentUpdateResponse {
   placement: ComponentPlacement;
   /** Non-blocking save-time advisories — the create/update SUCCEEDED. Currently: a `fontFamily` string literal referencing a NON-vendored font (a bare CSS generic like 'serif', or an unknown named family like 'Arial') whose LIVE-lane pixels vary by render host — re-author with a vendored family or 'Georgia'. Omitted when there is nothing to flag; only present on the create/update responses. */
   warnings?: string[];
+  /**
+     * The exact immutable source pin of the updated component.
+     * @pattern ^[a-f0-9]{64}$
+     */
+  sourceVersionId: string;
   /** Present when the update named `projectId`: the composition whose placements moved to the new version. */
   repinned?: ComponentUpdateResponseRepinned;
   /**
