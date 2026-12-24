@@ -1,5 +1,0 @@
----
-"@cueframe/api-contract": patch
----
-
-The contract manifest's source provenance now names the merged API commit the contract was synced from. The OpenAPI document, scene schema and examples are byte-identical.
