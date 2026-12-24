@@ -1,4 +1,6 @@
 # CueFrame — MCP, CLI and video API
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cueframe-ai-cueframe-mcp-547109f3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cueframe-ai-cueframe-mcp-547109f3)
+
 
 [![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable_HTTP-2563eb)](https://api.cueframe.ai/v1/mcp) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-18-15803d)](skills/) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE) [![Documentation](https://img.shields.io/badge/Docs-CueFrame-6d28d9)](https://docs.cueframe.ai)
 
