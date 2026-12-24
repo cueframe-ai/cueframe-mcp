@@ -152,6 +152,8 @@ export const compositionOpFourPatchTransitionInFromClipIdMin = 1;
 
 export const compositionOpFourPatchTransitionInToClipIdMin = 1;
 
+export const compositionOpFourPatchVisualFadeOutMin = 0;
+
 export const compositionOpFourPatchLinkGroupIdMin = 1;
 
 export const compositionOpFourPatchTweensItemIdMin = 1;
@@ -223,6 +225,21 @@ export const compositionOpFourPatchColorGrainSizeMax = 4;
 
 export const compositionOpFourPatchColorGrainSeedMin = 0;
 export const compositionOpFourPatchColorGrainSeedMax = 4294967295;
+
+export const compositionOpFourPatchColorKeyColor0ItemMin = 0;
+export const compositionOpFourPatchColorKeyColor0ItemMax = 1;
+
+export const compositionOpFourPatchColorKeyColor1ItemMin = 0;
+export const compositionOpFourPatchColorKeyColor1ItemMax = 1;
+
+export const compositionOpFourPatchColorKeyColor2ItemMin = 0;
+export const compositionOpFourPatchColorKeyColor2ItemMax = 1;
+
+export const compositionOpFourPatchColorKeyToleranceMin = 0;
+export const compositionOpFourPatchColorKeyToleranceMax = 1;
+
+export const compositionOpFourPatchColorKeySoftnessMin = 0;
+export const compositionOpFourPatchColorKeySoftnessMax = 1;
 
 export const compositionOpSevenMarkerIdMin = 1;
 
@@ -334,6 +351,21 @@ export const compositionOpOnethreeColorOneGrainSizeMax = 4;
 
 export const compositionOpOnethreeColorOneGrainSeedMin = 0;
 export const compositionOpOnethreeColorOneGrainSeedMax = 4294967295;
+
+export const compositionOpOnethreeColorOneKeyColor0ItemMin = 0;
+export const compositionOpOnethreeColorOneKeyColor0ItemMax = 1;
+
+export const compositionOpOnethreeColorOneKeyColor1ItemMin = 0;
+export const compositionOpOnethreeColorOneKeyColor1ItemMax = 1;
+
+export const compositionOpOnethreeColorOneKeyColor2ItemMin = 0;
+export const compositionOpOnethreeColorOneKeyColor2ItemMax = 1;
+
+export const compositionOpOnethreeColorOneKeyToleranceMin = 0;
+export const compositionOpOnethreeColorOneKeyToleranceMax = 1;
+
+export const compositionOpOnethreeColorOneKeySoftnessMin = 0;
+export const compositionOpOnethreeColorOneKeySoftnessMax = 1;
 
 export const compositionOpOnefourStyleFontFamilyOneMin = 1;
 
@@ -450,6 +482,8 @@ export const compositionOpOnesixStyleAnnotationStrokeWidthMax = 12;
 
 export const compositionOpOnesixStyleMaxWidthPercentExclusiveMin = 0;
 export const compositionOpOnesixStyleMaxWidthPercentMax = 100;
+
+export const compositionOpOnesixDialogueTrackIdMin = 1;
 
 export const compositionOpOnesevenLayoutsItemSegmentIndexMin = 0;
 export const compositionOpOnesevenLayoutsItemSegmentIndexMax = 9007199254740991;
@@ -768,6 +802,7 @@ export const CompositionOp = zod.union([zod.strictObject({
   "toClipId": zod.string().min(compositionOpFourPatchTransitionInToClipIdMin).optional(),
   "handlePolicy": zod.literal("outgoing-overrun-at-cut-v1").optional()
 }).optional(),
+  "visualFadeOut": zod.number().min(compositionOpFourPatchVisualFadeOutMin).optional(),
   "linkGroupId": zod.string().min(compositionOpFourPatchLinkGroupIdMin).optional(),
   "tweens": zod.array(zod.strictObject({
   "id": zod.string().min(compositionOpFourPatchTweensItemIdMin),
@@ -844,6 +879,14 @@ zod.number().min(compositionOpFourPatchColorHalationTint2ItemMin).max(compositio
   "amount": zod.number().min(compositionOpFourPatchColorGrainAmountMin).max(compositionOpFourPatchColorGrainAmountMax),
   "size": zod.number().min(compositionOpFourPatchColorGrainSizeMin).max(compositionOpFourPatchColorGrainSizeMax),
   "seed": zod.int().min(compositionOpFourPatchColorGrainSeedMin).max(compositionOpFourPatchColorGrainSeedMax)
+}).optional(),
+  "key": zod.strictObject({
+  "enabled": zod.boolean(),
+  "color": zod.tuple([zod.number().min(compositionOpFourPatchColorKeyColor0ItemMin).max(compositionOpFourPatchColorKeyColor0ItemMax),
+zod.number().min(compositionOpFourPatchColorKeyColor1ItemMin).max(compositionOpFourPatchColorKeyColor1ItemMax),
+zod.number().min(compositionOpFourPatchColorKeyColor2ItemMin).max(compositionOpFourPatchColorKeyColor2ItemMax)]),
+  "tolerance": zod.number().min(compositionOpFourPatchColorKeyToleranceMin).max(compositionOpFourPatchColorKeyToleranceMax),
+  "softness": zod.number().min(compositionOpFourPatchColorKeySoftnessMin).max(compositionOpFourPatchColorKeySoftnessMax)
 }).optional()
 }).optional(),
   "legacyKeyframes": zod.strictObject({
@@ -996,9 +1039,17 @@ zod.number().min(compositionOpOnethreeColorOneHalationTint2ItemMin).max(composit
   "amount": zod.number().min(compositionOpOnethreeColorOneGrainAmountMin).max(compositionOpOnethreeColorOneGrainAmountMax),
   "size": zod.number().min(compositionOpOnethreeColorOneGrainSizeMin).max(compositionOpOnethreeColorOneGrainSizeMax),
   "seed": zod.int().min(compositionOpOnethreeColorOneGrainSeedMin).max(compositionOpOnethreeColorOneGrainSeedMax)
+}).optional(),
+  "key": zod.strictObject({
+  "enabled": zod.boolean(),
+  "color": zod.tuple([zod.number().min(compositionOpOnethreeColorOneKeyColor0ItemMin).max(compositionOpOnethreeColorOneKeyColor0ItemMax),
+zod.number().min(compositionOpOnethreeColorOneKeyColor1ItemMin).max(compositionOpOnethreeColorOneKeyColor1ItemMax),
+zod.number().min(compositionOpOnethreeColorOneKeyColor2ItemMin).max(compositionOpOnethreeColorOneKeyColor2ItemMax)]),
+  "tolerance": zod.number().min(compositionOpOnethreeColorOneKeyToleranceMin).max(compositionOpOnethreeColorOneKeyToleranceMax),
+  "softness": zod.number().min(compositionOpOnethreeColorOneKeySoftnessMin).max(compositionOpOnethreeColorOneKeySoftnessMax)
 }).optional()
 }),zod.null()])
-}).describe('Set (or CLEAR, with `color: null`) a video media clip\'s color correction, WHOLESALE: `{version: 1, enabled, grade, looks, display?, creative?}`. `grade` holds every primary control: `exposure` in stops (-4..4) and `contrast`, `highlights`, `shadows`, `whites`, `blacks`, `temperature`, `tint`, `vibrance`, `saturation` each -1..1 (0 = neutral). `looks` (at most 2), `display` and `creative` name uploaded .cube LUTs as `{mediaId, sha256, enabled}`; `creative` adds `strength` 0..1. `display` may instead name a bundled film look as `{bundled, enabled}`, `bundled` one of daylight-negative, tungsten-negative, soft-negative, slide, black-and-white. `halation?: {enabled, amount 0..0.5, radius (picture heights) 0.0005..0.02, threshold 0..16, tint [r,g,b] 0..1}`; `grain?: {enabled, profile (a film look id), gauge super8|super16|super35|65mm, amount 0..2, size 0.5..4, seed uint32}`. Film presets are whole values, applied by replacing `display`, `halation` and `grain` with exactly what the preset names (absent = removed), writing only the grade keys it names, `display` as `{bundled, enabled: true}`, `halation`/`grain` with `enabled: true`, and grain `seed` kept or any uint32. Presets: {"id":"daylight-negative","name":"Daylight Negative","display":"daylight-negative","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"daylight-negative","gauge":"super35","amount":1,"size":1}}; {"id":"tungsten-negative","name":"Tungsten Negative","display":"tungsten-negative","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"tungsten-negative","gauge":"super35","amount":1,"size":1}}; {"id":"soft-negative","name":"Soft Negative","display":"soft-negative","halation":{"amount":0.015,"radius":0.0034833869239013935,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"soft-negative","gauge":"super35","amount":1,"size":1}}; {"id":"slide","name":"Slide","display":"slide","halation":{"amount":0.015,"radius":0.0034833869239013935,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"slide","gauge":"super35","amount":1,"size":1}}; {"id":"black-and-white","name":"Black and White","display":"black-and-white","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"black-and-white","gauge":"super35","amount":1,"size":1}}; {"id":"grain-only-fine","name":"Fine grain","grain":{"profile":"daylight-negative","gauge":"65mm","amount":1,"size":1}}; {"id":"halation-only","name":"Halation","halation":{"amount":0.08,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.25,0]}}. `enabled: false` bypasses the whole correction. Only a media clip on a video track takes color.'),zod.strictObject({
+}).describe('Set (or CLEAR, with `color: null`) a video or image media clip\'s color correction, WHOLESALE: `{version: 1, enabled, grade, looks, display?, creative?}`. `grade` holds every primary control: `exposure` in stops (-4..4) and `contrast`, `highlights`, `shadows`, `whites`, `blacks`, `temperature`, `tint`, `vibrance`, `saturation` each -1..1 (0 = neutral). `looks` (at most 2), `display` and `creative` name uploaded .cube LUTs as `{mediaId, sha256, enabled}`; `creative` adds `strength` 0..1. `display` may instead name a bundled film look as `{bundled, enabled}`, `bundled` one of daylight-negative, tungsten-negative, soft-negative, slide, black-and-white. `halation?: {enabled, amount 0..0.5, radius (picture heights) 0.0005..0.02, threshold 0..16, tint [r,g,b] 0..1}`; `grain?: {enabled, profile (a film look id), gauge super8|super16|super35|65mm, amount 0..2, size 0.5..4, seed uint32}`. `key?: {enabled, color [r,g,b] 0..1 (display code), tolerance 0..1, softness 0..1}` is a chroma key: where the graded picture\'s Rec.709 CbCr is within `tolerance` of `color`\'s, the clip is transparent and the tracks below show through; opacity rises to full across the next `softness` (e.g. green screen `{enabled: true, color: [0, 1, 0], tolerance: 0.25, softness: 0.1}`). Film presets are whole values, applied by replacing `display`, `halation` and `grain` with exactly what the preset names (absent = removed), writing only the grade keys it names, `display` as `{bundled, enabled: true}`, `halation`/`grain` with `enabled: true`, and grain `seed` kept or any uint32. Presets: {"id":"daylight-negative","name":"Daylight Negative","display":"daylight-negative","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"daylight-negative","gauge":"super35","amount":1,"size":1}}; {"id":"tungsten-negative","name":"Tungsten Negative","display":"tungsten-negative","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"tungsten-negative","gauge":"super35","amount":1,"size":1}}; {"id":"soft-negative","name":"Soft Negative","display":"soft-negative","halation":{"amount":0.015,"radius":0.0034833869239013935,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"soft-negative","gauge":"super35","amount":1,"size":1}}; {"id":"slide","name":"Slide","display":"slide","halation":{"amount":0.015,"radius":0.0034833869239013935,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"slide","gauge":"super35","amount":1,"size":1}}; {"id":"black-and-white","name":"Black and White","display":"black-and-white","halation":{"amount":0.015,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.33333333333333337,0]},"grain":{"profile":"black-and-white","gauge":"super35","amount":1,"size":1}}; {"id":"grain-only-fine","name":"Fine grain","grain":{"profile":"daylight-negative","gauge":"65mm","amount":1,"size":1}}; {"id":"halation-only","name":"Halation","halation":{"amount":0.08,"radius":0.0026795284030010718,"threshold":0,"tint":[1,0.25,0]}}. `enabled: false` bypasses the whole correction. Only a media clip on a video or image track takes color.'),zod.strictObject({
   "type": zod.literal("setCaptionStyle"),
   "style": zod.strictObject({
   "fontFamily": zod.union([zod.string().min(compositionOpOnefourStyleFontFamilyOneMin),zod.null()]).optional(),
@@ -1105,8 +1156,15 @@ zod.number().min(compositionOpOnethreeColorOneHalationTint2ItemMin).max(composit
   "annotationStrokeWidth": zod.number().min(compositionOpOnesixStyleAnnotationStrokeWidthMin).max(compositionOpOnesixStyleAnnotationStrokeWidthMax).optional().describe('Annotation stroke width in its 100×100 SVG coordinate system; default 4.'),
   "annotationTexture": zod.enum(['clean', 'pencil']).optional().describe('Native annotation stroke finish; default clean.'),
   "maxWidthPercent": zod.number().gt(compositionOpOnesixStyleMaxWidthPercentExclusiveMin).max(compositionOpOnesixStyleMaxWidthPercentMax).optional()
+}).optional(),
+  "dialogueTrackId": zod.string().min(compositionOpOnesixDialogueTrackIdMin).optional(),
+  "generation": zod.strictObject({
+  "automatic": zod.boolean(),
+  "inputSignature": zod.string(),
+  "contentSignature": zod.string(),
+  "wordKeys": zod.array(zod.array(zod.string()))
 }).optional()
-}).describe('Replace the caption SEGMENTS wholesale — author the word-timed caption layer directly (each segment = one sentence/page of `words` with timeline-ms `startMs`/`endMs`, optional `emphasis`). This is how a client with its OWN word timings (e.g. a generated VO take) gets word-synced captions without a source transcript; the compose lane\'s transcript slice writes the same layer. `style`, when given, merges with setCaptionStyle semantics; an omitted style keeps the existing one. Renderer paginates within a segment and never pools words across two — keep segments sentence-bounded.'),zod.strictObject({
+}).describe('Replace the caption SEGMENTS wholesale — author the word-timed caption layer directly (each segment = one sentence/page of `words` with timeline-ms `startMs`/`endMs`, optional `emphasis`). This is how a client with its OWN word timings (e.g. a generated VO take) gets word-synced captions without a source transcript; the compose lane\'s transcript slice writes the same layer. `style`, when given, merges with setCaptionStyle semantics; an omitted style keeps the existing one. Renderer paginates within a segment and never pools words across two — keep segments sentence-bounded. `dialogueTrackId`, when given, names the track the words follow: later timing edits to that track mark the captions `stale`, edits elsewhere do not; without it any dialogue edit marks them stale. Replacing the captions clears `stale`.'),zod.strictObject({
   "type": zod.literal("setCaptionLayouts"),
   "layouts": zod.array(zod.strictObject({
   "segmentIndex": zod.int().min(compositionOpOnesevenLayoutsItemSegmentIndexMin).max(compositionOpOnesevenLayoutsItemSegmentIndexMax),

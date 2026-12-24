@@ -12,6 +12,7 @@ import type { TimelineClipColorDisplay } from './timelineClipColorDisplay';
 import type { TimelineClipColorGrade } from './timelineClipColorGrade';
 import type { TimelineClipColorGrain } from './timelineClipColorGrain';
 import type { TimelineClipColorHalation } from './timelineClipColorHalation';
+import type { TimelineClipColorKey } from './timelineClipColorKey';
 import type { TimelineClipColorLooksItem } from './timelineClipColorLooksItem';
 
 export type TimelineClipColor = {
@@ -24,4 +25,5 @@ export type TimelineClipColor = {
   creative?: TimelineClipColorCreative;
   halation?: TimelineClipColorHalation;
   grain?: TimelineClipColorGrain;
+  key?: TimelineClipColorKey;
 };

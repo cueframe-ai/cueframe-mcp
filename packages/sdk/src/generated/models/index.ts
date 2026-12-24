@@ -925,6 +925,7 @@ export * from './timelineClipColorGrain';
 export * from './timelineClipColorGrainGauge';
 export * from './timelineClipColorGrainProfile';
 export * from './timelineClipColorHalation';
+export * from './timelineClipColorKey';
 export * from './timelineClipColorLooksItem';
 export * from './timelineClipEffectsItem';
 export * from './timelineClipEffectsItemParams';

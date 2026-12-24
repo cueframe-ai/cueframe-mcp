@@ -144,6 +144,8 @@ export const timelineClipTransitionInFromClipIdMin = 1;
 
 export const timelineClipTransitionInToClipIdMin = 1;
 
+export const timelineClipVisualFadeOutMin = 0;
+
 export const timelineClipLinkGroupIdMin = 1;
 
 export const timelineClipTweensItemIdMin = 1;
@@ -215,6 +217,21 @@ export const timelineClipColorGrainSizeMax = 4;
 
 export const timelineClipColorGrainSeedMin = 0;
 export const timelineClipColorGrainSeedMax = 4294967295;
+
+export const timelineClipColorKeyColor0ItemMin = 0;
+export const timelineClipColorKeyColor0ItemMax = 1;
+
+export const timelineClipColorKeyColor1ItemMin = 0;
+export const timelineClipColorKeyColor1ItemMax = 1;
+
+export const timelineClipColorKeyColor2ItemMin = 0;
+export const timelineClipColorKeyColor2ItemMax = 1;
+
+export const timelineClipColorKeyToleranceMin = 0;
+export const timelineClipColorKeyToleranceMax = 1;
+
+export const timelineClipColorKeySoftnessMin = 0;
+export const timelineClipColorKeySoftnessMax = 1;
 
 
 
@@ -372,6 +389,7 @@ export const TimelineClip = zod.strictObject({
   "toClipId": zod.string().min(timelineClipTransitionInToClipIdMin).optional(),
   "handlePolicy": zod.literal("outgoing-overrun-at-cut-v1").optional()
 }).optional(),
+  "visualFadeOut": zod.number().min(timelineClipVisualFadeOutMin).optional(),
   "linkGroupId": zod.string().min(timelineClipLinkGroupIdMin).optional(),
   "tweens": zod.array(zod.strictObject({
   "id": zod.string().min(timelineClipTweensItemIdMin),
@@ -448,6 +466,14 @@ zod.number().min(timelineClipColorHalationTint2ItemMin).max(timelineClipColorHal
   "amount": zod.number().min(timelineClipColorGrainAmountMin).max(timelineClipColorGrainAmountMax),
   "size": zod.number().min(timelineClipColorGrainSizeMin).max(timelineClipColorGrainSizeMax),
   "seed": zod.int().min(timelineClipColorGrainSeedMin).max(timelineClipColorGrainSeedMax)
+}).optional(),
+  "key": zod.strictObject({
+  "enabled": zod.boolean(),
+  "color": zod.tuple([zod.number().min(timelineClipColorKeyColor0ItemMin).max(timelineClipColorKeyColor0ItemMax),
+zod.number().min(timelineClipColorKeyColor1ItemMin).max(timelineClipColorKeyColor1ItemMax),
+zod.number().min(timelineClipColorKeyColor2ItemMin).max(timelineClipColorKeyColor2ItemMax)]),
+  "tolerance": zod.number().min(timelineClipColorKeyToleranceMin).max(timelineClipColorKeyToleranceMax),
+  "softness": zod.number().min(timelineClipColorKeySoftnessMin).max(timelineClipColorKeySoftnessMax)
 }).optional()
 }).optional(),
   "legacyKeyframes": zod.strictObject({

@@ -46,6 +46,8 @@ export interface TimelineClip {
   captionVisibility?: TimelineClipCaptionVisibility;
   effects?: TimelineClipEffectsItem[];
   transitionIn?: TimelineClipTransitionIn;
+  /** @minimum 0 */
+  visualFadeOut?: number;
   /** @minLength 1 */
   linkGroupId?: string;
   tweens?: TimelineClipTweensItem[];

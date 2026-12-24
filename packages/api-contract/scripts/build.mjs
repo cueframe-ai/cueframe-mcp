@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 import { checkApiInputs } from "../../../tools/check-api-inputs.mjs";
 import { checkPublicOpenAPI } from "../../../tools/check-openapi-public.mjs";
 import { kernelComponentProblems } from "../../../tools/check-kernel-components.mjs";
-import { createRequire } from "node:module";
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = join(packageRoot, "..", "..");
@@ -25,9 +24,10 @@ const sync = JSON.parse(api("contract-manifest.json"));
 const spec = JSON.parse(specBytes);
 const surface = JSON.parse(surfaceBytes);
 
-// The embedded kernel components must be exactly the pinned kernel's.
+// The embedded kernel components must be exactly those of the kernel the contract was synced from. Its schema
+// file is committed, unmodified, because the kernel package is restricted and this repository installs without credentials.
 const kernelArtifact = JSON.parse(
-  readFileSync(createRequire(join(packageRoot, "package.json")).resolve("@cueframe/kernel/composition-ops/openapi-components.json"), "utf8"),
+  readFileSync(join(packageRoot, "kernel-openapi-components.json"), "utf8"),
 );
 const kernelProblems = kernelComponentProblems(spec, kernelArtifact, sync.kernelVersion);
 if (kernelProblems.length) throw new Error(kernelProblems.join("\n"));

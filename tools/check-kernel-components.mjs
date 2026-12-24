@@ -1,5 +1,5 @@
 // The contract embeds the kernel's own OpenAPI components verbatim. The kernel that generates them is
-// the one pinned for the contract build (packages/api-contract devDependency @cueframe/kernel), and its
+// the one whose schema file is committed at packages/api-contract/kernel-openapi-components.json, and its
 // version must be the manifest's kernelVersion: a contract that embeds another kernel's components, or
 // a pin that disagrees with the manifest, fails here instead of shipping (contract 4.0.0 shipped
 // pre-0.7.0 components under kernel 0.7.0).

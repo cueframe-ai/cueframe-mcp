@@ -165,6 +165,8 @@ export const compositionCaptionsOneLayoutsItemWordMarksItemWordIndexMin = 0;
 export const compositionCaptionsOneLayoutsItemWordMarksItemWordIndexMax = 9007199254740991;
 
 export const compositionCaptionsOneLayoutsItemWordSignatureRegExp = new RegExp('^[a-f0-9]{64}$');
+export const compositionCaptionsOneDialogueTrackIdMin = 1;
+
 export const compositionCaptionsTwoSegmentsItemWordsItemTextMin = 1;
 
 export const compositionCaptionsTwoSegmentsItemWordsItemStartMsMin = 0;
@@ -300,6 +302,8 @@ export const compositionCaptionsTwoLayoutsItemWordMarksItemWordIndexMin = 0;
 export const compositionCaptionsTwoLayoutsItemWordMarksItemWordIndexMax = 9007199254740991;
 
 export const compositionCaptionsTwoLayoutsItemWordSignatureRegExp = new RegExp('^[a-f0-9]{64}$');
+export const compositionCaptionsTwoDialogueTrackIdMin = 1;
+
 export const compositionLicenseTypeMin = 1;
 
 
@@ -444,7 +448,15 @@ export const Composition = zod.strictObject({
 })).optional(),
   "wordSignature": zod.string().regex(compositionCaptionsOneLayoutsItemWordSignatureRegExp)
 })).optional(),
-  "zPlane": zod.enum(['front', 'behind-subject']).optional()
+  "zPlane": zod.enum(['front', 'behind-subject']).optional(),
+  "stale": zod.literal(true).optional().describe('Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.'),
+  "dialogueTrackId": zod.string().min(compositionCaptionsOneDialogueTrackIdMin).optional().describe('The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.'),
+  "generation": zod.strictObject({
+  "automatic": zod.boolean(),
+  "inputSignature": zod.string(),
+  "contentSignature": zod.string(),
+  "wordKeys": zod.array(zod.array(zod.string()))
+}).optional()
 }),zod.strictObject({
   "source": zod.literal("authored"),
   "segments": zod.array(zod.strictObject({
@@ -559,7 +571,15 @@ export const Composition = zod.strictObject({
 })).optional(),
   "wordSignature": zod.string().regex(compositionCaptionsTwoLayoutsItemWordSignatureRegExp)
 })).optional(),
-  "zPlane": zod.enum(['front', 'behind-subject']).optional()
+  "zPlane": zod.enum(['front', 'behind-subject']).optional(),
+  "stale": zod.literal(true).optional().describe('Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it.'),
+  "dialogueTrackId": zod.string().min(compositionCaptionsTwoDialogueTrackIdMin).optional().describe('The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.'),
+  "generation": zod.strictObject({
+  "automatic": zod.boolean(),
+  "inputSignature": zod.string(),
+  "contentSignature": zod.string(),
+  "wordKeys": zod.array(zod.array(zod.string()))
+}).optional()
 })]).optional(),
   "sourceSuggestionId": zod.string().optional(),
   "license": zod.strictObject({

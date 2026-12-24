@@ -301,6 +301,19 @@ export type CompositionCaptions = {
   wordSignature: string;
 })[];
   zPlane?: 'front' | 'behind-subject';
+  /** Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it. */
+  stale?: true;
+  /**
+     * The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.
+     * @minLength 1
+     */
+  dialogueTrackId?: string;
+  generation?: {
+  automatic: boolean;
+  inputSignature: string;
+  contentSignature: string;
+  wordKeys: string[][];
+};
 } | {
   source: 'authored';
   segments: ({
@@ -591,4 +604,17 @@ export type CompositionCaptions = {
   wordSignature: string;
 })[];
   zPlane?: 'front' | 'behind-subject';
+  /** Present when a later edit changed dialogue clip timing, so caption words, emphasis and layouts may no longer match the audio. Regenerate captions (captions.fromComposition or setCaptions) to clear it. */
+  stale?: true;
+  /**
+     * The track captions.fromComposition read these words from. When present, only edits to that track mark the captions stale; otherwise any dialogue edit does.
+     * @minLength 1
+     */
+  dialogueTrackId?: string;
+  generation?: {
+  automatic: boolean;
+  inputSignature: string;
+  contentSignature: string;
+  wordKeys: string[][];
+};
 };
