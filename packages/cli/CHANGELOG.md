@@ -1,5 +1,11 @@
 # cueframe
 
+## 0.12.21
+
+### Patch Changes
+
+- e3d984b: Update the CLI's Better Auth dependency to 1.7.31.
+
 ## 0.12.20
 
 ### Patch Changes

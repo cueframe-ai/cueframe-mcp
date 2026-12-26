@@ -1,6 +1,6 @@
 {
   "name": "cueframe",
-  "version": "0.12.20",
+  "version": "0.12.21",
   "description": "CueFrame video editing CLI: manage media, edit compositions and render MP4s from terminals and scripts.",
   "keywords": [
     "cueframe",
@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "add-mcp": "^2.8.0",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.31",
     "commander": "^15.1.0",
     "open": "^11.0.4",
     "ora": "^10.0.0",
