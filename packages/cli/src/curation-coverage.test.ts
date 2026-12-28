@@ -125,6 +125,7 @@ createUploadToken:
   newComposition: 'expert-only: composition mint via MCP new_composition / cueframe api; the CLI composes via compose',
   listCompositions: 'expert-only: composition history via MCP list_compositions / cueframe api',
   deriveComposition: 'expert-only: format siblings via MCP derive_composition / cueframe api',
+  duplicateComposition: 'expert-only: same-format sibling copy via the generated SDK or cueframe api POST /v1/projects/:id/compositions/duplicate --json',
   commitComposeSession: 'mcp-only-session-op',
   getComposeSessionComposition: 'mcp-only-session-op',
   extractBrandKit: 'expert-only: brand extraction via MCP extract_brand_kit / cueframe api',

@@ -98,6 +98,8 @@ export * from './criticResponse.zod';
 export * from './criticSummary.zod';
 export * from './deriveCompositionRequest.zod';
 export * from './deriveCompositionResponse.zod';
+export * from './duplicateCompositionRequest.zod';
+export * from './duplicateCompositionResponse.zod';
 export * from './editorialAdoptRequest.zod';
 export * from './editorialApplyRequest.zod';
 export * from './editorialBriefCreateRequest.zod';

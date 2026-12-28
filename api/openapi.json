@@ -215656,6 +215656,44 @@
         "additionalProperties": false,
         "description": "POST /projects/:id/compositions/derive response."
       },
+      "DuplicateCompositionRequest": {
+        "type": "object",
+        "properties": {
+          "fromCompositionId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Source composition to copy."
+          },
+          "if_match": {
+            "description": "Required: the source composition's strong etag the caller last saw. Missing is refused with 428 precondition_required; a source that changed since is 409 stale_etag.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "fromCompositionId"
+        ],
+        "additionalProperties": false,
+        "description": "Duplicate a composition as an independent sibling in the same project, with the same format, tracks, captions, cards and scenes."
+      },
+      "DuplicateCompositionResponse": {
+        "type": "object",
+        "properties": {
+          "compositionId": {
+            "type": "string",
+            "description": "The copy's composition id."
+          }
+        },
+        "required": [
+          "compositionId"
+        ],
+        "additionalProperties": false,
+        "description": "POST /projects/:id/compositions/duplicate response."
+      },
       "MediaProcessingStatus": {
         "type": "object",
         "properties": {
@@ -360909,6 +360947,156 @@
             }
           ]
         }
+      }
+    },
+    "/v1/projects/{id}/compositions/duplicate": {
+      "post": {
+        "operationId": "duplicateComposition",
+        "tags": [
+          "compositions"
+        ],
+        "summary": "Duplicate a composition in its project",
+        "description": "Create an independent copy of a composition in the same project and format, to try an alternative edit without touching the original. Send the source's ETag as if_match; the copy is not made active, so pass its id when editing or rendering.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "projects:write"
+            ]
+          },
+          {
+            "x402": []
+          }
+        ],
+        "x-permissions": {
+          "projects": [
+            "write"
+          ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateCompositionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Copy created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateCompositionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request — validation_error / invalid_cursor / invalid_query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — permission insufficient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable — invalid_composition / media_in_use / session_in_use / render_not_cancellable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Precondition required: the write names no revision it observed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. Retry-After header present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ]
       }
     },
     "/v1/composition/validate": {

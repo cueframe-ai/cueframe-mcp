@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
   "kernelVersion": "0.11.0",
-  "privateCommit": "907c9b2cc5139e6ff0b84dcfc0b7e61bd733c45b",
+  "privateCommit": "a890fba088855a552427c424958ac781f9da3d7c",
   "privateSource": {
     "kind": "commit",
-    "baseCommit": "907c9b2cc5139e6ff0b84dcfc0b7e61bd733c45b",
-    "lockfileSha256": "049d55b0be6f6721dc178607517c0bfa00794f7ae570bb2ae670573ce539bdaa"
+    "baseCommit": "a890fba088855a552427c424958ac781f9da3d7c",
+    "lockfileSha256": "9f4c89745526c81ded2b73e42ed54cd42fd5d85617b3b9ebe9634d5512a1c5df"
   },
   "kernelArtifact": {
     "version": "0.11.0",
     "sha256": "7cd7f5cade3f28772ebf5f602fb9224782b46158a96dc30155975a046b51e5f2"
   },
   "files": {
-    "openapi.json": "6b8b5797d0ab322789d2440fdefcbc237c5fb9d808f363dacd819f82ccf041e9",
+    "openapi.json": "d11411a0145bda544e261dc7f075a6a60e903c8ae02cc64f3f40144d5e9cc3f0",
     "scene-schema.json": "2d06da9c75e0d5c515927f0a26c60f6bb64283f5b4350994a85e4d9fc5af6084",
     "scene-examples.json": "1725fbe9b88defdb0606d071bce188f7847b22b89613d670647d22f30e0c0a2c"
   },
