@@ -251,7 +251,7 @@ export const TimelineClip = zod.strictObject({
   "end": zod.number().min(timelineClipSourceOneExcludedRangesItemEndMin),
   "reason": zod.string().optional()
 })).optional(),
-  "volume": zod.number().min(timelineClipSourceOneVolumeMin).max(timelineClipSourceOneVolumeMax).optional(),
+  "volume": zod.number().min(timelineClipSourceOneVolumeMin).max(timelineClipSourceOneVolumeMax).optional().describe('Linear clip gain, 0 to 4: 1 plays the source at its own level, 2 is about +6 dB and 4 about +12 dB. Fades and ducking multiply on top.'),
   "muted": zod.boolean().optional(),
   "playbackRate": zod.number().gt(timelineClipSourceOnePlaybackRateExclusiveMin).optional(),
   "sync": zod.enum(['video', 'independent']).optional(),
