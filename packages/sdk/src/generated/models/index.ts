@@ -482,6 +482,8 @@ export * from './criticSummary';
 export * from './criticSummaryTier';
 export * from './deriveCompositionRequest';
 export * from './deriveCompositionResponse';
+export * from './duplicateCompositionRequest';
+export * from './duplicateCompositionResponse';
 export * from './editorialAdoptRequest';
 export * from './editorialApplyRequest';
 export * from './editorialApplyRequestComposition';
