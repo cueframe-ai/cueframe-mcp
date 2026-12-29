@@ -1,5 +1,16 @@
 # @cueframe/api-contract
 
+## 11.2.0
+
+### Minor Changes
+
+- 08b5478: Add the duplicate composition operation (`POST /v1/projects/{id}/compositions/duplicate`) to the API contract and generated clients. It copies a composition as an independent sibling in the same project, with the same format, tracks, captions, cards and scenes.
+
+### Patch Changes
+
+- 08b5478: Document the `402` payment-required response and `x-payment-info` price for the duplicate composition operation (`POST /v1/projects/{id}/compositions/duplicate`).
+- 08b5478: Describe the linear gain scale of a clip's `volume` in the composition schema, matching `@cueframe/kernel` 0.12.0.
+
 ## 11.1.0
 
 ### Minor Changes
