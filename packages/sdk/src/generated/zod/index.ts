@@ -83,6 +83,8 @@ export { ApplyCompositionParams as applyCompositionParams } from "./compositions
 export { ApplyCompositionBody as applyCompositionBody } from "./compositions/compositions";
 export { DeriveCompositionParams as deriveCompositionParams } from "./compositions/compositions";
 export { DeriveCompositionBody as deriveCompositionBody } from "./compositions/compositions";
+export { DuplicateCompositionParams as duplicateCompositionParams } from "./compositions/compositions";
+export { DuplicateCompositionBody as duplicateCompositionBody } from "./compositions/compositions";
 export { ValidateCompositionBody as validateCompositionBody } from "./compositions/compositions";
 export { DeleteCompositionParams as deleteCompositionParams } from "./compositions/compositions";
 export * from "./consult/consult";

@@ -17,6 +17,8 @@ import type {
   CompositionReplaceRequest,
   DeriveCompositionRequest,
   DeriveCompositionResponse,
+  DuplicateCompositionRequest,
+  DuplicateCompositionResponse,
   GetCompositionParams,
   ValidateComposition200
 } from '../models';
@@ -256,6 +258,31 @@ export const deriveComposition = async (id: string,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(deriveCompositionRequest)
+  }
+);}
+
+
+export const getDuplicateCompositionUrl = (id: string,) => {
+
+
+
+
+  return `/v1/projects/${id}/compositions/duplicate`
+}
+
+/**
+ * Create an independent copy of a composition in the same project and format, to try an alternative edit without touching the original. Send the source's ETag as if_match; the copy is not made active, so pass its id when editing or rendering.
+ * @summary Duplicate a composition in its project
+ */
+export const duplicateComposition = async (id: string,
+    duplicateCompositionRequest: DuplicateCompositionRequest, options?: Parameters<typeof request>[1]): Promise<DuplicateCompositionResponse> => {
+
+  return request<DuplicateCompositionResponse>(getDuplicateCompositionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(duplicateCompositionRequest)
   }
 );}
 

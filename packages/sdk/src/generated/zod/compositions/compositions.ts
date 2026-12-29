@@ -14,7 +14,8 @@ import {
   CompositionCreateRequest,
   CompositionOp,
   CompositionReplaceRequest,
-  DeriveCompositionRequest
+  DeriveCompositionRequest,
+  DuplicateCompositionRequest
 } from '../models';
 
 
@@ -100,6 +101,16 @@ export const DeriveCompositionParams = zod.object({
 })
 
 export const DeriveCompositionBody = DeriveCompositionRequest
+
+/**
+ * Create an independent copy of a composition in the same project and format, to try an alternative edit without touching the original. Send the source's ETag as if_match; the copy is not made active, so pass its id when editing or rendering.
+ * @summary Duplicate a composition in its project
+ */
+export const DuplicateCompositionParams = zod.object({
+  "id": zod.string()
+})
+
+export const DuplicateCompositionBody = DuplicateCompositionRequest
 
 /**
  * Dry-run the FULL save-time authoring guard set against a Composition body WITHOUT persisting it and without a project. Runs the same pure, DB-free guards saveComposition enforces — wire shape, primitive membership (unknown_primitive / custom_missing_sourcecode), required-param shape (invalid_primitive_params), clip↔track family (clip_source_track_mismatch), reframe coverage (reframe_coverage_gap), and font admission (font_not_reproducible: a caption/param face that is neither bundled nor sealed in a brand font asset) — and returns ONE shape, `200 { valid, errors[] }`, for BOTH wire-shape and deep-invariant failures (no 400-vs-200 split). `valid:false` lists every authoring error (sanitized envelopes) to fix before save/render. The ONLY checks NOT run here are the two DB-bound ones — trim-bounds (media duration) and image/asset-on-video-track (media kind) — which can only be caught at save/render.

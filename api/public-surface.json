@@ -136,6 +136,7 @@
     "POST /v1/projects/{id}/composition/ops applyCompositionOp",
     "POST /v1/projects/{id}/compositions newComposition",
     "POST /v1/projects/{id}/compositions/derive deriveComposition",
+    "POST /v1/projects/{id}/compositions/duplicate duplicateComposition",
     "POST /v1/projects/{id}/consult consult",
     "POST /v1/projects/{id}/exports/fcpxml createFcpxmlExport",
     "POST /v1/projects/{id}/exports/premiere createPremiereExport",

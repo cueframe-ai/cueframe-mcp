@@ -26,6 +26,7 @@ export type TimelineClipSource = {
   reason?: string;
 }[];
   /**
+     * Linear clip gain, 0 to 4: 1 plays the source at its own level, 2 is about +6 dB and 4 about +12 dB. Fades and ducking multiply on top.
      * @minimum 0
      * @maximum 4
      */
