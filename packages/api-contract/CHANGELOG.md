@@ -1,5 +1,11 @@
 # @cueframe/api-contract
 
+## 11.3.0
+
+### Minor Changes
+
+- 2891796: Publishing a template (`POST /v1/templates`) documents a `409` conflict when an active library import has reserved the template's slug.
+
 ## 11.2.0
 
 ### Minor Changes
