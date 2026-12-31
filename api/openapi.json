@@ -359472,7 +359472,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -359865,7 +359865,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -360345,7 +360345,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -360508,7 +360508,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -360707,7 +360707,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -360877,7 +360877,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -361057,7 +361057,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -361446,7 +361446,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -361652,7 +361652,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -361810,7 +361810,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -361973,7 +361973,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -362144,7 +362144,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -362323,7 +362323,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -364476,7 +364476,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -364792,7 +364792,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -364954,7 +364954,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -365306,7 +365306,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -366553,7 +366553,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -366761,7 +366761,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -366921,7 +366921,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -367223,7 +367223,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -367376,7 +367376,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -367745,7 +367745,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -368242,7 +368242,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -369363,7 +369363,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -370725,7 +370725,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -370906,7 +370906,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -371087,7 +371087,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -371287,7 +371287,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -371468,7 +371468,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -372067,7 +372067,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -372619,7 +372619,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -372802,7 +372802,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -373873,7 +373873,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374024,7 +374024,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374167,7 +374167,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374328,7 +374328,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374511,7 +374511,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374662,7 +374662,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374815,7 +374815,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -374988,7 +374988,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375141,7 +375141,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375312,7 +375312,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375455,7 +375455,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375637,7 +375637,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375790,7 +375790,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -375953,7 +375953,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376116,7 +376116,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376279,7 +376279,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376442,7 +376442,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376622,7 +376622,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376775,7 +376775,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -376938,7 +376938,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -377101,7 +377101,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -377569,7 +377569,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -377729,7 +377729,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -377906,7 +377906,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -378083,7 +378083,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -378260,7 +378260,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -378440,7 +378440,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -379150,7 +379150,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -379310,7 +379310,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -379488,7 +379488,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -380907,7 +380907,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -382880,7 +382880,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -383030,7 +383030,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -383761,7 +383761,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -384715,7 +384715,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
@@ -385166,7 +385166,7 @@
             }
           },
           "409": {
-            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete.",
+            "description": "Conflict — stale_etag / idempotency_conflict / suggestions_already_complete / conflict. For template publication, conflict means the slug is reserved by an active library import.",
             "content": {
               "application/json": {
                 "schema": {
