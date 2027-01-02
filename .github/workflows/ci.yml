@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   node:
+    # Candidates are exposed only after both validation jobs have succeeded.
+    needs: hygiene
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -66,9 +68,19 @@ jobs:
         run: pnpm build:plugin:openai && pnpm check:plugin:openai
       - run: pnpm test
       - name: pack and install the four packages into an empty consumer
+        env:
+          CLI_CANDIDATE_DIR: ${{ runner.temp }}/cli-candidate
+          CANDIDATE_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/pack-install-smoke.mjs
       - name: a package whose content changed is not still at a published version
         run: pnpm check:published-versions
+      - name: retain the smoke-tested CLI consumer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cli-candidate/
+          if-no-files-found: error
+          retention-days: 7
 
   hygiene:
     runs-on: ubuntu-latest

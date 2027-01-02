@@ -9,6 +9,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSyn
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { retainCliCandidate } from "./retain-cli-candidate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = ["packages/api-contract", "packages/sdk", "packages/skills", "packages/cli"];
@@ -49,7 +50,7 @@ try {
   console.log(`packed ${tgzs.join(", ")}`);
 
   run("npm", ["init", "-y"], { cwd: dir, stdio: "ignore" });
-  run("npm", ["install", "--no-audit", "--no-fund", ...tgzs.map((f) => `./${f}`)], { cwd: dir, stdio: "inherit" });
+  run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", ...tgzs.map((f) => `./${f}`)], { cwd: dir, stdio: "inherit" });
 
   // Every @cueframe package must have come from a tarball, not the registry. No package here depends
   // on another at runtime today (the CLI bundles the SDK at build time), but if one ever does, npm
@@ -125,12 +126,23 @@ try {
     if (JSON.stringify(skills) !== JSON.stringify(EXPECTED_SKILLS)) throw new Error(`found ${JSON.stringify(skills)} vs canonical ${JSON.stringify(EXPECTED_SKILLS)}`);
     return `${skills.length} skills`;
   });
+  if (failures.length) throw new Error(`smoke failed: ${failures.join("; ")}`);
+  if (process.env.CLI_CANDIDATE_DIR) {
+    retainCliCandidate({
+      directory: dir,
+      destination: process.env.CLI_CANDIDATE_DIR,
+      tarballs: tgzs,
+      provenance: {
+        repository: process.env.GITHUB_REPOSITORY,
+        sourceSha: process.env.CANDIDATE_SOURCE_SHA,
+        checkoutSha: run("git", ["rev-parse", "HEAD"], { cwd: ROOT }).trim(),
+        runId: process.env.GITHUB_RUN_ID,
+        runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+      },
+    });
+  }
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
 
-if (failures.length) {
-  console.error(`smoke failed: ${failures.join("; ")}`);
-  process.exit(1);
-}
 console.log("smoke ok");
