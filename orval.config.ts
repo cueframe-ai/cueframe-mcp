@@ -20,6 +20,14 @@ export default defineConfig({
       httpClient: "fetch",
       baseUrl: "",
       override: {
+        operations: Object.fromEntries(["streamCompose", "streamRender"].map((operation) => [operation, {
+          // These SDK methods return the complete SSE body; live events use the handwritten SSE client.
+          mutator: {
+            path: join(ROOT, "packages", "sdk", "src", "client.ts"),
+            name: "requestText",
+            inferred: true,
+          },
+        }])),
         mutator: {
           path: join(ROOT, "packages", "sdk", "src", "client.ts"),
           name: "request",

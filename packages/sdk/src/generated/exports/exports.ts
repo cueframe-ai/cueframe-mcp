@@ -35,6 +35,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getCreateFcpxmlExportUrl = (id: string,) => {
 
 
@@ -53,9 +59,7 @@ export const createFcpxmlExport = async (id: string,
   return request<ExportResponse>(getCreateFcpxmlExportUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(exportCreateRequest)
+    ...jsonRequestOptions('POST', exportCreateRequest, options?.headers)
   }
 );}
 
@@ -78,9 +82,7 @@ export const createPremiereExport = async (id: string,
   return request<ExportResponse>(getCreatePremiereExportUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(exportCreateRequest)
+    ...jsonRequestOptions('POST', exportCreateRequest, options?.headers)
   }
 );}
 
@@ -103,9 +105,7 @@ export const createVideoClipExport = async (id: string,
   return request<ExportResponse>(getCreateVideoClipExportUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(videoClipExportCreateRequest)
+    ...jsonRequestOptions('POST', videoClipExportCreateRequest, options?.headers)
   }
 );}
 

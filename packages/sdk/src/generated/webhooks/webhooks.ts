@@ -41,6 +41,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getListWebhooksUrl = (params?: ListWebhooksParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -89,9 +95,7 @@ export const createWebhook = async (webhookCreateRequest: WebhookCreateRequest, 
   return request<WebhookCreateResponse>(getCreateWebhookUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(webhookCreateRequest)
+    ...jsonRequestOptions('POST', webhookCreateRequest, options?.headers)
   }
 );}
 
@@ -162,9 +166,7 @@ export const patchWebhook = async (id: string,
   return request<WebhookResponse>(getPatchWebhookUrl(id),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(webhookPatchRequest)
+    ...jsonRequestOptions('PATCH', webhookPatchRequest, options?.headers)
   }
 );}
 
