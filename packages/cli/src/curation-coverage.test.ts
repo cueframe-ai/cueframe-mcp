@@ -14,6 +14,27 @@ describe('cli destructive parity', () => {
 });
 
 
+function discoverSdkOperations(source: string): string[] {
+  const declarations = new Set([...source.matchAll(/^export const ([a-zA-Z0-9_]+) = (?:async )?\(/gm)].map((match) => match[1]));
+  // Every generated operation has a paired URL builder; builders and request helpers do not.
+  return [...declarations].filter((name) => declarations.has(`get${name[0].toUpperCase()}${name.slice(1)}Url`));
+}
+
+describe('generated SDK operation discovery', () => {
+  it('recognizes async and inferred declarations without counting helpers', () => {
+    const source = `
+export const getGetMediaDownloadUrlUrl = (id: string) => '/media/' + id;
+export const getMediaDownloadUrl = async (id: string) => request(getGetMediaDownloadUrlUrl(id));
+export const getStreamRenderUrl = (id: string) => '/renders/' + id;
+export const streamRender = (id: string) => requestText(getStreamRenderUrl(id));
+export const getHeaders = () => ({});
+export const jsonRequestOptions = (body: unknown) => ({body});
+const internalHelper = async () => {};
+`;
+    expect(discoverSdkOperations(source)).toEqual(['getMediaDownloadUrl', 'streamRender']);
+  });
+});
+
 function enumerateSdkOperations(): string[] {
   const here = dirname(fileURLToPath(import.meta.url)); // .../packages/cli/src
   const generatedDir = resolve(here, '..', '..', 'sdk', 'src', 'generated');
@@ -25,8 +46,8 @@ function enumerateSdkOperations(): string[] {
     for (const file of readdirSync(tagDir)) {
       if (!file.endsWith('.ts')) continue;
       const src = readFileSync(join(tagDir, file), 'utf8');
-      for (const m of src.matchAll(/export const ([a-zA-Z0-9_]+) = async/g)) {
-        ops.add(m[1]);
+      for (const operation of discoverSdkOperations(src)) {
+        ops.add(operation);
       }
     }
   }
