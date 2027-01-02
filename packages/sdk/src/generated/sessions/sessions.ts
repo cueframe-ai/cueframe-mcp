@@ -39,6 +39,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getListSessionsUrl = (params?: ListSessionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -87,9 +93,7 @@ export const createSession = async (sessionCreateRequest: SessionCreateRequest, 
   return request<SessionResponse>(getCreateSessionUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(sessionCreateRequest)
+    ...jsonRequestOptions('POST', sessionCreateRequest, options?.headers)
   }
 );}
 
@@ -160,9 +164,7 @@ export const triggerMuxJob = async (id: string,
   return request<MuxJobResponse>(getTriggerMuxJobUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(muxJobRequest)
+    ...jsonRequestOptions('POST', muxJobRequest, options?.headers)
   }
 );}
 
@@ -209,8 +211,6 @@ export const cancelMuxJob = async (id: string,
   return request<MuxJobResponse>(getCancelMuxJobUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(muxCancelRequest)
+    ...jsonRequestOptions('POST', muxCancelRequest, options?.headers)
   }
 );}

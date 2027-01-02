@@ -37,6 +37,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getCreateBriefUrl = () => {
 
 
@@ -54,9 +60,7 @@ export const createBrief = async (briefCreateRequest: BriefCreateRequest, option
   return request<BriefResponse>(getCreateBriefUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(briefCreateRequest)
+    ...jsonRequestOptions('POST', briefCreateRequest, options?.headers)
   }
 );}
 
@@ -134,9 +138,7 @@ export const updateBrief = async (id: string,
   return request<BriefResponse>(getUpdateBriefUrl(id),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(briefPatchRequest)
+    ...jsonRequestOptions('PATCH', briefPatchRequest, options?.headers)
   }
 );}
 

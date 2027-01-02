@@ -18,6 +18,7 @@ import type {
 } from '../models';
 
 import { request } from '../../client';
+import { requestText } from '../../client';
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -39,6 +40,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getComposeUrl = (id: string,) => {
 
 
@@ -57,9 +64,7 @@ export const compose = async (id: string,
   return request<ComposeCreateResponse>(getComposeUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(composeCreateRequest)
+    ...jsonRequestOptions('POST', composeCreateRequest, options?.headers)
   }
 );}
 
@@ -77,10 +82,10 @@ export const getStreamComposeUrl = (id: string,
  * Server-Sent Events stream emitting typed `compose_event` frames (per `2026-05-23-compose-api-contract.md` § SSE event types — job_started, candidate_phase_started, candidate_phase_evaluated, candidate_completed, critique_retry_started, winner_selected, job_completed, job_failed). The stream closes once the compose job reaches a terminal status. Required scope: projects:read
  * @summary Stream compose progress (SSE)
  */
-export const streamCompose = async (id: string,
-    composeJobId: string, options?: Parameters<typeof request>[1]): Promise<string> => {
+export const streamCompose = (id: string,
+    composeJobId: string, options?: Parameters<typeof requestText>[1]) => {
 
-  return request<string>(getStreamComposeUrl(id,composeJobId),
+  return requestText<string>(getStreamComposeUrl(id,composeJobId),
   {
     ...options,
     method: 'GET'
@@ -110,9 +115,7 @@ export const selectComposeCandidate = async (id: string,
   return request<ComposeSelectResponse>(getSelectComposeCandidateUrl(id,composeJobId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(composeSelectRequest)
+    ...jsonRequestOptions('POST', composeSelectRequest, options?.headers)
   }
 );}
 

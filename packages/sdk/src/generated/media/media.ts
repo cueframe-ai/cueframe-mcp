@@ -67,6 +67,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getSearchLibraryUrl = (params: SearchLibraryParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -124,9 +130,7 @@ export const startHostedProcessingRun = async (id: string,
   return request<void>(getStartHostedProcessingRunUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(hostedProcessingRunStartRequest)
+    ...jsonRequestOptions('POST', hostedProcessingRunStartRequest, options?.headers)
   }
 );}
 
@@ -228,9 +232,7 @@ export const createUploadToken = async (uploadTokenRequest: UploadTokenRequest, 
   return request<UploadTokenResponse>(getCreateUploadTokenUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(uploadTokenRequest)
+    ...jsonRequestOptions('POST', uploadTokenRequest, options?.headers)
   }
 );}
 
@@ -252,9 +254,7 @@ export const createMediaUpload = async (mediaUploadRequest: MediaUploadRequest, 
   return request<MediaDirectUploadResponse>(getCreateMediaUploadUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(mediaUploadRequest)
+    ...jsonRequestOptions('POST', mediaUploadRequest, options?.headers)
   }
 );}
 
@@ -308,9 +308,7 @@ export const finalizeMedia = async (id: string,
   return request<MediaFinalizeResponse>(getFinalizeMediaUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(mediaFinalizeRequest)
+    ...jsonRequestOptions('POST', mediaFinalizeRequest, options?.headers)
   }
 );}
 
@@ -332,9 +330,7 @@ export const generateMedia = async (mediaGenerateRequest: MediaGenerateRequest, 
   return request<MediaGenerateResponse>(getGenerateMediaUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(mediaGenerateRequest)
+    ...jsonRequestOptions('POST', mediaGenerateRequest, options?.headers)
   }
 );}
 
@@ -356,9 +352,7 @@ export const importMedia = async (mediaImportRequest: MediaImportRequest, option
   return request<MediaImportResponse>(getImportMediaUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(mediaImportRequest)
+    ...jsonRequestOptions('POST', mediaImportRequest, options?.headers)
   }
 );}
 
@@ -570,9 +564,7 @@ export const triggerMatteBake = async (id: string,
   return request<MatteBakeTriggerResponse>(getTriggerMatteBakeUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(matteBakeRequest)
+    ...jsonRequestOptions('POST', matteBakeRequest, options?.headers)
   }
 );}
 
@@ -628,9 +620,7 @@ export const purchaseMediaFact = async (id: string,
   return request<MediaFactPurchaseResponse>(getPurchaseMediaFactUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(mediaFactPurchaseRequest)
+    ...jsonRequestOptions('POST', mediaFactPurchaseRequest, options?.headers)
   }
 );}
 
@@ -653,9 +643,7 @@ export const analyzeTranscript = async (id: string,
   return request<TranscriptAnalyzeResponse>(getAnalyzeTranscriptUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(transcriptAnalyzeRequest)
+    ...jsonRequestOptions('POST', transcriptAnalyzeRequest, options?.headers)
   }
 );}
 
@@ -677,8 +665,6 @@ export const analyzeTimeline = async (timelineAnalysisRequest: TimelineAnalysisR
   return request<TimelineAnalysisResponse>(getAnalyzeTimelineUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(timelineAnalysisRequest)
+    ...jsonRequestOptions('POST', timelineAnalysisRequest, options?.headers)
   }
 );}

@@ -137,6 +137,10 @@ export async function requestRaw(
   }
 }
 
+export function requestText<T extends string = string>(url: string, init: RequestInit = {}): Promise<T> {
+  return request<T>(url, init);
+}
+
 export async function request<T>(
   url: string,
   init: RequestInit = {},

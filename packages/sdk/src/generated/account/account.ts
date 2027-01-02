@@ -41,6 +41,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export const getGetAccountUrl = () => {
 
 
@@ -130,9 +136,7 @@ export const createTasteEntry = async (tasteCreateRequest: TasteCreateRequest, o
   return request<TasteCreateResponse>(getCreateTasteEntryUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(tasteCreateRequest)
+    ...jsonRequestOptions('POST', tasteCreateRequest, options?.headers)
   }
 );}
 
@@ -155,9 +159,7 @@ export const updateTasteEntry = async (tasteId: string,
   return request<TasteEntry>(getUpdateTasteEntryUrl(tasteId),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(tasteUpdateRequest)
+    ...jsonRequestOptions('PATCH', tasteUpdateRequest, options?.headers)
   }
 );}
 
@@ -203,8 +205,6 @@ export const updateTasteSettings = async (tasteSettingsRequest: TasteSettingsReq
   return request<TasteSettingsResponse>(getUpdateTasteSettingsUrl(),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(tasteSettingsRequest)
+    ...jsonRequestOptions('PUT', tasteSettingsRequest, options?.headers)
   }
 );}
